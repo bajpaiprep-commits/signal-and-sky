@@ -1,0 +1,250 @@
+import { useState } from 'react';
+import { ArrowRight, ChevronDown, ChevronUp, ExternalLink, ShieldCheck, Sparkles, Telescope, Cpu, AlertTriangle } from 'lucide-react';
+import {
+  COMPACT_MARKETS_SNAPSHOT,
+  DAILY_BRIEF_BY_DATE,
+  DIGITAL_PRODUCT_IDEAS,
+  UPCOMING_DEADLINES,
+  VERIFIED_PANCHANG_OVERLAY,
+  WORLD_FORECAST_AUDIT,
+} from '../data/forecastData';
+import type { EphemerisReport } from '../lib/ephemeris';
+import { countdownLabel, formatReadableDate, type KpPoint } from '../lib/liveSignals';
+
+interface DailyViewProps {
+  selectedDate: string;
+  todayIso: string;
+  ephemeris: EphemerisReport;
+  kpData: KpPoint[];
+  kpLive: boolean;
+  onNavigate: (route: string) => void;
+}
+
+export function DailyView({ selectedDate, todayIso, ephemeris, kpData, kpLive, onNavigate }: DailyViewProps) {
+  const [showMarkets, setShowMarkets] = useState(false);
+
+  const brief = DAILY_BRIEF_BY_DATE[selectedDate];
+  const overlay = VERIFIED_PANCHANG_OVERLAY[selectedDate];
+  const maxKp = kpData.length ? Math.max(...kpData.map((k) => k.kp)) : 3.67;
+
+  const hits = WORLD_FORECAST_AUDIT.filter((a) => a.verdict === 'hit').length;
+  const blockedTrue = WORLD_FORECAST_AUDIT.filter((a) => a.verdict === 'blocked_actually_true').length;
+  const misses = WORLD_FORECAST_AUDIT.filter((a) => a.verdict === 'miss').length;
+
+  const fallbackHighlights = [
+    {
+      domain: 'Astronomy',
+      tone: 'gold' as const,
+      title: `${ephemeris.moonPhaseName} (${ephemeris.moonIlluminationPct}% lit)`,
+      summary: `Lunar age ${ephemeris.lunarAgeDays} days. Sun in ${ephemeris.planets[0].tropicalSign}, Moon in ${ephemeris.planets[1].tropicalSign}. Sunrise ${ephemeris.panchang.sunriseLocal}, sunset ${ephemeris.panchang.sunsetLocal}.`,
+      action: 'Open Astronomy tab to inspect the live zodiac wheel and visibility timings.',
+    },
+    {
+      domain: 'Vedic Panchang',
+      tone: 'coral' as const,
+      title: `${ephemeris.panchang.paksha} ${ephemeris.panchang.tithiName} · ${ephemeris.panchang.nakshatra}`,
+      summary: `Yoga: ${ephemeris.panchang.yoga} (${ephemeris.panchang.yogaQuality}). Abhijit Muhurta: ${ephemeris.panchang.abhijitMuhurta}. Rahu Kaal: ${ephemeris.panchang.rahuKaal}.`,
+      action: 'Computed live using pure-JS Lahiri sidereal ephemeris for your selected city.',
+    },
+    {
+      domain: 'Western Aspects',
+      tone: 'blue' as const,
+      title: ephemeris.aspects[0]
+        ? `${ephemeris.aspects[0].planetA} ${ephemeris.aspects[0].aspectName} ${ephemeris.aspects[0].planetB}`
+        : 'Quiet aspect field',
+      summary: ephemeris.aspects[0]
+        ? `Orb ${ephemeris.aspects[0].orb}° — ${ephemeris.aspects[0].note}`
+        : 'No tight major aspects inside orb today; steady background conditions.',
+      action: 'Check Astrology tab for all active aspects and sign guidance.',
+    },
+    {
+      domain: 'Digital Ecosystem',
+      tone: 'teal' as const,
+      title: 'Top builder signals remain active',
+      summary: 'SIM-binding watchdog, sub-₹500 UPI reconciler, MeitY AI compliance kit, and model cost-router remain highest-urgency product opportunities.',
+      action: 'Jump to AI & Builders to filter weekend MVPs.',
+    },
+  ];
+
+  const highlights = brief ? brief.highlights : fallbackHighlights;
+
+  return (
+    <div>
+      {/* Hero */}
+      <section className="hero">
+        <div className="eyebrow">DAILY MULTI-FACTOR BRIEF · {formatReadableDate(selectedDate).toUpperCase()}</div>
+        <h1>
+          {brief
+            ? brief.headline
+            : `Live sky & digital forecast for ${formatReadableDate(selectedDate)}`}
+        </h1>
+        <p className="hero-lead">
+          {brief
+            ? brief.lead
+            : `Dynamically computed ephemeris, Panchang, and planetary aspects for ${ephemeris.city.label}, paired with December 2026 AI releases and digital builder signals.`}
+        </p>
+      </section>
+
+      {/* Audit Alert Banner on world-forecast-six.vercel.app */}
+      <div className="callout warn" style={{ marginBottom: '1.6rem', justifyContent: 'space-between', flexWrap: 'wrap', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start', maxWidth: '74ch' }}>
+          <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: '0.18rem', color: 'var(--amber-warn)' }} />
+          <div>
+            <div className="callout-title">Original app audit: world-forecast-six.vercel.app stopped updating on 20 Dec 2026 (7 days stale)</div>
+            <div>
+              Its cron missed both the 21 Dec daily and 27 Dec weekly runs. Yet its predictions held up remarkably well:
+              {' '}<strong>{hits} verified hits</strong>, <strong>{blockedTrue} source-blocked calls that actually came true</strong> (H3 Gulf, H4 BTC), and only <strong>{misses} surprise miss</strong> (A2 MeitY AI paper at 25%).
+            </div>
+          </div>
+        </div>
+        <button className="link-btn" onClick={() => onNavigate('audit')}>
+          Full audit &amp; ledger <ArrowRight size={14} />
+        </button>
+      </div>
+
+      {/* KPI Cards */}
+      <div className="kpi-grid">
+        <div className="kpi-card">
+          <div className="kpi-label"><ShieldCheck size={14} color="var(--teal)" /> WF Dec 20–21 Audit</div>
+          <div className="kpi-value">{hits + blockedTrue} / {WORLD_FORECAST_AUDIT.length}</div>
+          <div className="kpi-sub">9 of 10 leaned right in reality (incl. H3 &amp; H4)</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label"><Telescope size={14} color="var(--gold)" /> Moon &amp; Space Weather</div>
+          <div className="kpi-value">{ephemeris.moonIlluminationPct}% lit</div>
+          <div className="kpi-sub">{ephemeris.moonPhaseName} · Kp ≤ {maxKp.toFixed(1)} ({kpLive ? 'live' : 'verified'})</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label"><Sparkles size={14} color="var(--coral)" /> Panchang Snapshot</div>
+          <div className="kpi-value" style={{ fontSize: '1.22rem', marginTop: '0.25rem' }}>{ephemeris.panchang.nakshatra}</div>
+          <div className="kpi-sub">{ephemeris.panchang.paksha} {ephemeris.panchang.tithiName}</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label"><Cpu size={14} color="var(--blue)" /> Top Build Ideas</div>
+          <div className="kpi-value">{DIGITAL_PRODUCT_IDEAS.length} active</div>
+          <div className="kpi-sub">3 weekend MVPs · zero stock dependency</div>
+        </div>
+      </div>
+
+      {/* 4-Domain Highlights */}
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <h2>Four-Lens Signal Readout</h2>
+            <p className="section-desc">Focused on AI, digital products, real-time astronomy, and astrology — kept grounded with clear sources.</p>
+          </div>
+          <div style={{ display: 'flex', gap: '0.75rem' }}>
+            <button className="link-btn" onClick={() => onNavigate('digital')}>Explore AI &amp; Builds <ArrowRight size={14} /></button>
+          </div>
+        </div>
+        <div className="grid-2">
+          {highlights.map((h, i) => (
+            <article className="card" key={i}>
+              <div className="card-meta">
+                <span className={`badge badge-${h.tone}`}>{h.domain}</span>
+                <span className="mono">{selectedDate}</span>
+              </div>
+              <h3>{h.title}</h3>
+              <p style={{ fontSize: '0.88rem', color: 'var(--text-soft)' }}>{h.summary}</p>
+              <div style={{ marginTop: 'auto', paddingTop: '0.5rem', borderTop: '1px solid var(--line)', fontSize: '0.82rem', color: 'var(--text-soft)' }}>
+                <strong style={{ color: 'var(--text)' }}>Action:</strong> {h.action}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Verified Panchang Highlight Strip (when Dec 28 or Dec 29 selected) */}
+      {overlay && (
+        <section className="section">
+          <div className="section-head">
+            <div>
+              <h2>Vedic Timing Window ({formatReadableDate(selectedDate)})</h2>
+              <p className="section-desc">Cross-checked against Drik Panchang &amp; KundliGPT for New Delhi (IST); switch city above for local solar times.</p>
+            </div>
+            <button className="link-btn" onClick={() => onNavigate('astrology')}>All 12 signs &amp; aspects <ArrowRight size={14} /></button>
+          </div>
+          <div className="grid-3">
+            <div className="card">
+              <div className="kpi-label">Tithi &amp; Nakshatra</div>
+              <div style={{ fontSize: '0.9rem', color: 'var(--text)', fontWeight: 600 }}>{overlay.tithiNote}</div>
+              <div style={{ fontSize: '0.83rem', color: 'var(--text-soft)' }}>{overlay.nakshatraNote}</div>
+            </div>
+            <div className="card">
+              <div className="kpi-label">Abhijit Muhurta (Auspicious)</div>
+              <div style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--teal)' }}>{overlay.abhijitDelhi}</div>
+              <div style={{ fontSize: '0.82rem', color: 'var(--muted)' }}>
+                Local {ephemeris.city.label} solar window: {ephemeris.panchang.abhijitMuhurta}
+              </div>
+            </div>
+            <div className="card">
+              <div className="kpi-label">Rahu Kaal (Avoid New Starts)</div>
+              <div style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--coral)' }}>{overlay.rahuKaalDelhi}</div>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-soft)' }}>{overlay.specialNote}</div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Dynamic Countdowns (fixes world-forecast's hardcoded "11 days" bug) */}
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <h2>Upcoming Deadlines &amp; Windows</h2>
+            <p className="section-desc">Countdowns are calculated dynamically relative to today ({todayIso}) — never frozen in a static snapshot.</p>
+          </div>
+        </div>
+        <div className="grid-3">
+          {UPCOMING_DEADLINES.map((dl) => {
+            const label = countdownLabel(dl.dateIso, todayIso);
+            const urgent = label === 'Today' || label === 'Tomorrow' || /^\d+ days/.test(label) && parseInt(label, 10) <= 5;
+            return (
+              <div className="card" key={dl.id}>
+                <div className="card-meta">
+                  <span className={`badge ${urgent ? 'badge-coral' : 'badge-blue'}`}>{dl.category}</span>
+                  <span className="mono" style={{ color: urgent ? 'var(--coral)' : 'var(--gold-ink)', fontWeight: 600 }}>
+                    {label}
+                  </span>
+                </div>
+                <h3 style={{ fontSize: '0.96rem' }}>{dl.title}</h3>
+                <p style={{ fontSize: '0.83rem', color: 'var(--text-soft)' }}>{dl.action}</p>
+                <div className="card-meta" style={{ marginTop: 'auto' }}>
+                  <span className="mono">{dl.dateIso}</span>
+                  <a href={dl.sourceUrl} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                    Source <ExternalLink size={12} />
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Optional Compact Markets Strip (kept minimized since user isn't focused on stocks) */}
+      <section className="section">
+        <button
+          className="collapse-toggle"
+          onClick={() => setShowMarkets((s) => !s)}
+          aria-expanded={showMarkets}
+        >
+          <span>Optional: Markets &amp; Crypto Quick Snapshot (minimized by default)</span>
+          {showMarkets ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+        </button>
+        {showMarkets && (
+          <div className="grid-3" style={{ marginTop: '0.75rem' }}>
+            {COMPACT_MARKETS_SNAPSHOT.map((m) => (
+              <div className="card" key={m.label}>
+                <div className="card-meta">
+                  <span>{m.label}</span>
+                  <span className="badge badge-muted">{m.change}</span>
+                </div>
+                <div className="kpi-value" style={{ fontSize: '1.35rem' }}>{m.value}</div>
+                <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>{m.note}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

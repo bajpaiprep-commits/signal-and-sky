@@ -1,0 +1,284 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  Compass,
+  Cpu,
+  Moon,
+  Radio,
+  ShieldCheck,
+  Sparkles,
+  Sun,
+  Telescope,
+  X,
+} from 'lucide-react';
+import { FALLBACK_AI_STORIES, FALLBACK_KP_DATA } from './data/forecastData';
+import { CITIES, computeEphemeris } from './lib/ephemeris';
+import {
+  addDaysIso,
+  fetchLiveAiStories,
+  fetchNoaaKpForecast,
+  getTodayIstIso,
+  type KpPoint,
+  type LiveAiStory,
+} from './lib/liveSignals';
+import { DailyView } from './components/DailyView';
+import { DigitalView } from './components/DigitalView';
+import { AstronomyView } from './components/AstronomyView';
+import { AstrologyView } from './components/AstrologyView';
+import { AuditView } from './components/AuditView';
+
+type RouteId = 'daily' | 'digital' | 'astronomy' | 'astrology' | 'audit';
+
+const ROUTES: Array<{ id: RouteId; label: string; icon: typeof Compass }> = [
+  { id: 'daily', label: 'Daily Pulse', icon: Compass },
+  { id: 'digital', label: 'AI & Builders', icon: Cpu },
+  { id: 'astronomy', label: 'Astronomy', icon: Telescope },
+  { id: 'astrology', label: 'Astrology', icon: Sparkles },
+  { id: 'audit', label: 'Audit & Ledger', icon: ShieldCheck },
+];
+
+const VALID_IDS = new Set<RouteId>(ROUTES.map((r) => r.id));
+
+function parseHashRoute(): { route: RouteId; unknownHash: string | null } {
+  const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim().toLowerCase();
+  if (!raw || raw === '') return { route: 'daily', unknownHash: null };
+  if (VALID_IDS.has(raw as RouteId)) return { route: raw as RouteId, unknownHash: null };
+  return { route: 'daily', unknownHash: raw };
+}
+
+export default function App() {
+  const todayIso = useMemo(() => getTodayIstIso(), []);
+  const tomorrowIso = useMemo(() => addDaysIso(todayIso, 1), [todayIso]);
+
+  const initialRoute = useMemo(() => parseHashRoute(), []);
+  const [route, setRoute] = useState<RouteId>(initialRoute.route);
+  const [unknownNotice, setUnknownNotice] = useState<string | null>(initialRoute.unknownHash);
+
+  const [selectedDate, setSelectedDate] = useState<string>(todayIso);
+  const [cityId, setCityId] = useState<string>(() => {
+    try {
+      return localStorage.getItem('ss_city') || 'delhi';
+    } catch {
+      return 'delhi';
+    }
+  });
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      return (localStorage.getItem('ss_theme') as 'dark' | 'light') || 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  const [kpData, setKpData] = useState<KpPoint[]>(FALLBACK_KP_DATA);
+  const [kpLive, setKpLive] = useState(false);
+  const [aiStories, setAiStories] = useState<LiveAiStory[]>(FALLBACK_AI_STORIES);
+  const [aiLive, setAiLive] = useState(false);
+
+  const city = useMemo(() => CITIES.find((c) => c.id === cityId) ?? CITIES[0], [cityId]);
+  const ephemeris = useMemo(() => computeEphemeris(selectedDate, city), [selectedDate, city]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('ss_theme', theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ss_city', cityId);
+    } catch {
+      // ignore
+    }
+  }, [cityId]);
+
+  useEffect(() => {
+    const onHash = () => {
+      const parsed = parseHashRoute();
+      setRoute(parsed.route);
+      setUnknownNotice(parsed.unknownHash);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetchNoaaKpForecast().then((res) => {
+      if (active && res.live && res.data.length > 0) {
+        setKpData(res.data);
+        setKpLive(true);
+      }
+    });
+    fetchLiveAiStories().then((res) => {
+      if (active && res.live && res.data.length > 0) {
+        setAiStories(res.data);
+        setAiLive(true);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const navigate = (target: string) => {
+    const id = target as RouteId;
+    if (VALID_IDS.has(id)) {
+      window.location.hash = `#/${id}`;
+      setRoute(id);
+      setUnknownNotice(null);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="app-shell">
+      <header className="site-header">
+        <div className="header-inner">
+          <a
+            href="#/daily"
+            className="brand"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('daily');
+            }}
+          >
+            <span className="brand-mark" aria-hidden="true">
+              <img src="/favicon.svg" alt="" width="24" height="24" style={{ display: 'block' }} />
+            </span>
+            <span>
+              Signal &amp; Sky
+              <span className="brand-sub">AI · Digital · Astronomy · Astrology</span>
+            </span>
+          </a>
+
+          <nav className="nav-pills" aria-label="Primary navigation">
+            {ROUTES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  id={`nav-${item.id}`}
+                  className={`nav-btn ${route === item.id ? 'active' : ''}`}
+                  onClick={() => navigate(item.id)}
+                  aria-current={route === item.id ? 'page' : undefined}
+                >
+                  <Icon size={14} />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="header-actions">
+            <button
+              id="theme-toggle"
+              className="icon-btn"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="container">
+        {unknownNotice && (
+          <div className="toast" role="status">
+            <span>
+              Unknown route <code>#/{unknownNotice}</code> — redirected safely to <strong>Daily Pulse</strong>.
+            </span>
+            <button className="icon-btn" style={{ width: '26px', height: '26px' }} onClick={() => setUnknownNotice(null)} aria-label="Dismiss notice">
+              <X size={13} />
+            </button>
+          </div>
+        )}
+
+        {/* Shared Date, City & Telemetry Control Strip */}
+        <div className="control-strip">
+          <div className="control-group">
+            <button
+              className={`seg-btn ${selectedDate === todayIso ? 'active' : ''}`}
+              onClick={() => setSelectedDate(todayIso)}
+            >
+              Today ({todayIso.slice(5)})
+            </button>
+            <button
+              className={`seg-btn ${selectedDate === tomorrowIso ? 'active' : ''}`}
+              onClick={() => setSelectedDate(tomorrowIso)}
+            >
+              Day After ({tomorrowIso.slice(5)})
+            </button>
+            <input
+              type="date"
+              className="ctrl-input"
+              aria-label="Pick forecast date"
+              value={selectedDate}
+              onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
+            />
+            <select
+              className="ctrl-input"
+              aria-label="Select city for sunrise and Panchang"
+              value={cityId}
+              onChange={(e) => setCityId(e.target.value)}
+            >
+              {CITIES.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.label}, {c.country}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="status-row">
+            <span className="status-chip live">
+              <Radio size={11} /> EPHEMERIS LIVE
+            </span>
+            <span className={`status-chip ${kpLive ? 'live' : 'warn'}`}>
+              NOAA {kpLive ? 'LIVE' : 'SNAPSHOT'}
+            </span>
+            <span className={`status-chip ${aiLive ? 'live' : 'warn'}`}>
+              AI FEED {aiLive ? 'LIVE' : 'SNAPSHOT'}
+            </span>
+          </div>
+        </div>
+
+        {route === 'daily' && (
+          <DailyView
+            selectedDate={selectedDate}
+            todayIso={todayIso}
+            ephemeris={ephemeris}
+            kpData={kpData}
+            kpLive={kpLive}
+            onNavigate={navigate}
+          />
+        )}
+        {route === 'digital' && <DigitalView aiStories={aiStories} aiLive={aiLive} />}
+        {route === 'astronomy' && <AstronomyView ephemeris={ephemeris} kpData={kpData} kpLive={kpLive} />}
+        {route === 'astrology' && <AstrologyView ephemeris={ephemeris} kpData={kpData} />}
+        {route === 'audit' && <AuditView />}
+      </main>
+
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <div>
+            <strong>Signal &amp; Sky</strong> · Built as a live-computed, AI/digital-first upgrade to{' '}
+            <a href="https://world-forecast-six.vercel.app/#/daily" target="_blank" rel="noreferrer">
+              world-forecast-six.vercel.app
+            </a>
+            . Ephemeris computed client-side via <code>astronomy-engine</code>; astrology layers are traditional symbolic interpretations, not financial, medical, or legal advice.
+          </div>
+          <div className="footer-links">
+            <a href="https://github.com/bajpaiprep-commits/signal-and-sky" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://services.swpc.noaa.gov/" target="_blank" rel="noreferrer">NOAA SWPC</a>
+            <a href="https://innovateindia.mygov.in/ai-consultation/" target="_blank" rel="noreferrer">MeitY AI Paper</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

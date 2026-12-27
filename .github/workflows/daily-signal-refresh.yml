@@ -1,0 +1,55 @@
+name: Daily Signal Refresh
+
+on:
+  schedule:
+    # Runs daily at 03:30 UTC (09:00 IST) — fixes the stale-cron issue of world-forecast
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch live NOAA SWPC & HN AI pulse snapshot
+        run: |
+          mkdir -p public/data
+          node -e '
+            const fs = require("fs");
+            (async () => {
+              const out = { updatedAt: new Date().toISOString(), noaa: null, aiStories: null };
+              try {
+                const r = await fetch("https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json");
+                if (r.ok) out.noaa = (await r.json()).slice(-16);
+              } catch (e) { console.warn("NOAA fetch skipped:", e.message); }
+              try {
+                const r = await fetch("https://hn.algolia.com/api/v1/search?query=AI%20OR%20LLM%20OR%20agent&tags=story&numericFilters=points%3E40&hitsPerPage=10");
+                if (r.ok) out.aiStories = ((await r.json()).hits || []).map(h => ({
+                  id: h.objectID, title: h.title, url: h.url, points: h.points, comments: h.num_comments, createdAt: h.created_at
+                }));
+              } catch (e) { console.warn("HN fetch skipped:", e.message); }
+              fs.writeFileSync("public/data/latest.json", JSON.stringify(out, null, 2));
+            })();
+          '
+
+      - name: Commit updated snapshot if changed
+        run: |
+          git config user.name "signal-and-sky-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add public/data/latest.json
+          if git diff --cached --quiet; then
+            echo "No snapshot changes to commit."
+          else
+            git commit -m "chore(data): daily signal refresh $(date -u +%Y-%m-%d)"
+            git push
+          fi
