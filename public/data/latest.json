@@ -1,0 +1,271 @@
+{
+  "updatedAt": "2026-12-27T19:19:56.024Z",
+  "todayIst": "2026-12-28",
+  "dayAfterIst": "2026-12-29",
+  "scheduleUtc": "03:30 UTC daily (09:00 IST)",
+  "sourcesOk": {
+    "noaa": true,
+    "hn": true,
+    "techcrunch": true,
+    "btc": true
+  },
+  "noaa": [
+    {
+      "timeTag": "2026-12-28T03:00:00",
+      "label": "12-28 03Z",
+      "kp": 1.33,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-28T06:00:00",
+      "label": "12-28 06Z",
+      "kp": 1.33,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-28T09:00:00",
+      "label": "12-28 09Z",
+      "kp": 1.33,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-28T12:00:00",
+      "label": "12-28 12Z",
+      "kp": 1.33,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-28T15:00:00",
+      "label": "12-28 15Z",
+      "kp": 1.33,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-28T18:00:00",
+      "label": "12-28 18Z",
+      "kp": 1.67,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-28T21:00:00",
+      "label": "12-28 21Z",
+      "kp": 1.67,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-29T00:00:00",
+      "label": "12-29 00Z",
+      "kp": 1.67,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-29T03:00:00",
+      "label": "12-29 03Z",
+      "kp": 1.67,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-29T06:00:00",
+      "label": "12-29 06Z",
+      "kp": 1.67,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-29T09:00:00",
+      "label": "12-29 09Z",
+      "kp": 1.33,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-29T12:00:00",
+      "label": "12-29 12Z",
+      "kp": 0.67,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-29T15:00:00",
+      "label": "12-29 15Z",
+      "kp": 0.67,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-29T18:00:00",
+      "label": "12-29 18Z",
+      "kp": 1.67,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-29T21:00:00",
+      "label": "12-29 21Z",
+      "kp": 1.67,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-30T00:00:00",
+      "label": "12-30 00Z",
+      "kp": 1.67,
+      "status": "predicted"
+    }
+  ],
+  "maxKp": 1.67,
+  "aiStories": [
+    {
+      "id": "50891739",
+      "title": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+      "url": "https://news.ycombinator.com/item?id=50891739",
+      "points": 84,
+      "comments": 53,
+      "createdAt": "2026-12-14T15:50:47Z",
+      "author": "4architmehta"
+    },
+    {
+      "id": "50549188",
+      "title": "Launch HN: Maritime (YC F26) – A managed cloud for production AI agents",
+      "url": "https://news.ycombinator.com/item?id=50549188",
+      "points": 60,
+      "comments": 71,
+      "createdAt": "2026-11-18T17:26:28Z",
+      "author": "ashriv"
+    },
+    {
+      "id": "50533270",
+      "title": "Show HN: TrnRT – An open-source LLM inference engine for AWS Trainium",
+      "url": "https://github.com/RunanywhereAI/trnrt",
+      "points": 54,
+      "comments": 8,
+      "createdAt": "2026-11-17T16:01:04Z",
+      "author": "sanchitmonga22"
+    },
+    {
+      "id": "50471281",
+      "title": "Show HN: Kapso – Iterative learning from enterprise data",
+      "url": "https://news.ycombinator.com/item?id=50471281",
+      "points": 61,
+      "comments": 19,
+      "createdAt": "2026-11-12T17:51:23Z",
+      "author": "alirezamshi"
+    },
+    {
+      "id": "50368804",
+      "title": "Launch HN: Kino AI (YC S23) – AI media manager and video editor",
+      "url": "https://news.ycombinator.com/item?id=50368804",
+      "points": 112,
+      "comments": 37,
+      "createdAt": "2026-11-04T17:31:53Z",
+      "author": "lukeigel"
+    },
+    {
+      "id": "50339913",
+      "title": "Launch HN: Momentic (YC W24) – Agents that catch bugs by using your app",
+      "url": "https://momentic.ai/",
+      "points": 168,
+      "comments": 136,
+      "createdAt": "2026-11-02T17:05:25Z",
+      "author": "wuweiweiwu"
+    },
+    {
+      "id": "50167583",
+      "title": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
+      "url": "https://news.ycombinator.com/item?id=50167583",
+      "points": 53,
+      "comments": 23,
+      "createdAt": "2026-10-20T15:09:29Z",
+      "author": "Andydy25"
+    },
+    {
+      "id": "50154029",
+      "title": "Launch HN: Laminar (YC S24) – RL-trained model that finds errors in agent traces",
+      "url": "https://news.ycombinator.com/item?id=50154029",
+      "points": 59,
+      "comments": 35,
+      "createdAt": "2026-10-19T16:00:18Z",
+      "author": "skull8888888"
+    }
+  ],
+  "aiHeadlines": [
+    {
+      "title": "Asia-Pacific ends 2026 on high cyber alert",
+      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "pubDate": "Sun, 27 Dec 2026 17:00:00 +0000"
+    },
+    {
+      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "pubDate": "Sat, 26 Dec 2026 21:30:32 +0000"
+    },
+    {
+      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "pubDate": "Sat, 26 Dec 2026 18:25:12 +0000"
+    },
+    {
+      "title": "2026 was the year AI pace-quitting became a thing",
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "pubDate": "Fri, 25 Dec 2026 23:25:29 +0000"
+    },
+    {
+      "title": "In defense of OpenAI's anti-capitalist poet AI agents",
+      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+      "pubDate": "Thu, 24 Dec 2026 22:32:42 +0000"
+    },
+    {
+      "title": "Why tech made us feel insane this year",
+      "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+      "pubDate": "Thu, 24 Dec 2026 16:01:28 +0000"
+    }
+  ],
+  "btcUsd": {
+    "price": 50116,
+    "change24hPct": 1.35,
+    "updatedAt": "2026-12-27T19:19:56.024Z"
+  },
+  "skyToday": {
+    "dateIso": "2026-12-28",
+    "paksha": "Krishna Paksha",
+    "tithi": "Panchami",
+    "nakshatra": "Magha",
+    "moonIllumPct": 76,
+    "sunSign": "Capricorn",
+    "moonSign": "Virgo"
+  },
+  "skyNext": {
+    "dateIso": "2026-12-29",
+    "paksha": "Krishna Paksha",
+    "tithi": "Shashthi",
+    "nakshatra": "Purva Phalguni",
+    "moonIllumPct": 66,
+    "sunSign": "Capricorn",
+    "moonSign": "Virgo"
+  },
+  "autoForecasts": [
+    {
+      "id": "AUTO-KP-2026-12-29",
+      "domain": "Space & Astronomy",
+      "prediction": "Geomagnetic activity stays below G1 storm (Kp < 5.0) through 2026-12-29 UTC.",
+      "chancePct": 88,
+      "resolvesOn": "2026-12-29",
+      "basis": "NOAA SWPC live forecast peak Kp is 1.67.",
+      "criteria": "Verified via NOAA SWPC observed planetary Kp archive."
+    },
+    {
+      "id": "AUTO-AI-2026-12-29",
+      "domain": "AI & Models",
+      "prediction": "AI developer chatter remains centered on \"Asia-Pacific ends 2026 on high cyber alert\" and agent tooling over the next 24h.",
+      "chancePct": 68,
+      "resolvesOn": "2026-12-29",
+      "basis": "Lead headline from TechCrunch AI RSS.",
+      "criteria": "Appears in next day’s top-10 HN AI / TechCrunch AI pulse."
+    }
+  ],
+  "history": [
+    {
+      "dateIst": "2026-12-28",
+      "updatedAt": "2026-12-27T19:19:56.024Z",
+      "maxKp": 1.67,
+      "aiCount": 14,
+      "nakshatra": "Magha",
+      "tithi": "Krishna Paksha Panchami",
+      "btcPrice": 50116
+    }
+  ]
+}

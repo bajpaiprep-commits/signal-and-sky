@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import { ExternalLink, MessageSquare, ArrowUpRight, Radio } from 'lucide-react';
 import { DEC_2026_AI_RELEASES, DIGITAL_PRODUCT_IDEAS } from '../data/forecastData';
-import type { LiveAiStory } from '../lib/liveSignals';
+import type { AiHeadline, LiveAiStory } from '../lib/liveSignals';
 
 interface DigitalViewProps {
   aiStories: LiveAiStory[];
   aiLive: boolean;
+  aiHeadlines: AiHeadline[];
 }
 
 const EFFORTS = ['All', 'Weekend', '1–2 Weeks', 'Month'] as const;
 const CATEGORIES = ['All', 'AI Agents', 'Compliance', 'Cyber Safety', 'DevTools', 'Consumer'] as const;
 
-export function DigitalView({ aiStories, aiLive }: DigitalViewProps) {
+export function DigitalView({ aiStories, aiLive, aiHeadlines }: DigitalViewProps) {
   const [effort, setEffort] = useState<(typeof EFFORTS)[number]>('All');
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('All');
 
@@ -93,6 +94,42 @@ export function DigitalView({ aiStories, aiLive }: DigitalViewProps) {
           ))}
         </div>
       </section>
+
+      {/* Daily TechCrunch AI Headlines (refreshed by GitHub Actions) */}
+      {aiHeadlines.length > 0 && (
+        <section className="section">
+          <div className="section-head">
+            <div>
+              <h2>Daily AI Headlines (TechCrunch RSS)</h2>
+              <p className="section-desc">Refreshed automatically every morning at 09:00 IST by GitHub Actions.</p>
+            </div>
+            <span className="status-chip live">
+              <Radio size={12} /> DAILY RSS
+            </span>
+          </div>
+          <div className="grid-3">
+            {aiHeadlines.map((h, i) => (
+              <a
+                key={i}
+                href={h.url}
+                target="_blank"
+                rel="noreferrer"
+                className="card"
+                style={{ textDecoration: 'none', color: 'inherit' }}
+              >
+                <div className="card-meta">
+                  <span className="badge badge-blue">AI Press</span>
+                  <span className="mono">{h.pubDate.slice(0, 16)}</span>
+                </div>
+                <h3 style={{ fontSize: '0.94rem', display: 'flex', justifyContent: 'space-between', gap: '0.4rem' }}>
+                  <span>{h.title}</span>
+                  <ArrowUpRight size={15} style={{ flexShrink: 0, color: 'var(--gold-ink)' }} />
+                </h3>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Live HN AI Pulse */}
       <section className="section">

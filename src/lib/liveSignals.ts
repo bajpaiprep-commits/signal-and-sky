@@ -15,6 +15,48 @@ export interface LiveAiStory {
   author: string;
 }
 
+export interface AiHeadline {
+  title: string;
+  url: string;
+  pubDate: string;
+}
+
+export interface AutoForecastItem {
+  id: string;
+  domain: 'AI & Models' | 'Space & Astronomy';
+  prediction: string;
+  chancePct: number;
+  resolvesOn: string;
+  basis: string;
+  criteria: string;
+}
+
+export interface DailyRefreshSnapshot {
+  updatedAt: string;
+  todayIst: string;
+  dayAfterIst: string;
+  scheduleUtc: string;
+  sourcesOk: { noaa: boolean; hn: boolean; techcrunch: boolean; btc: boolean };
+  noaa: KpPoint[];
+  maxKp: number | null;
+  aiStories: LiveAiStory[];
+  aiHeadlines: AiHeadline[];
+  btcUsd: { price: number; change24hPct: number; updatedAt: string } | null;
+  autoForecasts: AutoForecastItem[];
+  history: Array<{
+    dateIst: string;
+    updatedAt: string;
+    maxKp: number | null;
+    aiCount: number;
+    nakshatra: string;
+    tithi: string;
+    btcPrice: number | null;
+  }>;
+}
+
+export const GITHUB_RAW_SNAPSHOT_URL =
+  'https://raw.githubusercontent.com/bajpaiprep-commits/signal-and-sky/main/public/data/latest.json';
+
 export function getTodayIstIso(): string {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Kolkata',
@@ -42,6 +84,27 @@ export function formatReadableDate(dateIso: string): string {
   }).format(dt);
 }
 
+export function formatIstTimestamp(iso: string): string {
+  try {
+    return new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    }).format(new Date(iso)) + ' IST';
+  } catch {
+    return iso;
+  }
+}
+
+export function isSnapshotFresh(iso: string, maxAgeHours = 26): boolean {
+  const ts = Date.parse(iso);
+  if (!Number.isFinite(ts)) return false;
+  return Date.now() - ts <= maxAgeHours * 3600000;
+}
+
 export function daysUntil(targetIso: string, fromIso: string): number {
   const [ty, tm, td] = targetIso.split('-').map(Number);
   const [fy, fm, fd] = fromIso.split('-').map(Number);
@@ -65,6 +128,31 @@ export function calcBrier(probabilityPct: number, outcome: boolean): number {
   return Number(((p - o) ** 2).toFixed(3));
 }
 
+export async function fetchDailySnapshot(): Promise<{ data: DailyRefreshSnapshot | null; source: 'github' | 'local' | 'none' }> {
+  const bust = Math.floor(Date.now() / 300000); // 5-min cache bust
+  const sources: Array<{ url: string; source: 'github' | 'local' }> = [
+    { url: `${GITHUB_RAW_SNAPSHOT_URL}?t=${bust}`, source: 'github' },
+    { url: `/data/latest.json?t=${bust}`, source: 'local' },
+  ];
+  for (const s of sources) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    try {
+      const res = await fetch(s.url, { signal: controller.signal });
+      if (!res.ok) continue;
+      const json = (await res.json()) as DailyRefreshSnapshot;
+      if (json && json.updatedAt) {
+        return { data: json, source: s.source };
+      }
+    } catch {
+      // try next source
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  return { data: null, source: 'none' };
+}
+
 export async function fetchNoaaKpForecast(): Promise<{ data: KpPoint[]; live: boolean }> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5000);
@@ -73,23 +161,29 @@ export async function fetchNoaaKpForecast(): Promise<{ data: KpPoint[]; live: bo
       signal: controller.signal,
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const rows = (await res.json()) as Array<string[]>;
-    // Header row: ["time_tag", "kp", "observed", "noaa_scale"]
-    const parsed: KpPoint[] = rows
-      .slice(1)
-      .filter((r) => r && r.length >= 3)
-      .slice(-16)
-      .map((r) => {
-        const raw = r[0];
-        const short = raw.slice(5, 16).replace(' ', ' · ');
-        return {
-          timeTag: raw,
-          label: short,
-          kp: Number(r[1]),
-          status: r[2] || 'predicted',
-        };
-      });
-    if (parsed.length === 0) throw new Error('Empty NOAA payload');
+    const raw = (await res.json()) as Array<unknown>;
+    if (!Array.isArray(raw) || raw.length === 0) throw new Error('Empty NOAA payload');
+
+    const normalized: KpPoint[] =
+      typeof raw[0] === 'object' && raw[0] !== null && !Array.isArray(raw[0])
+        ? (raw as Array<{ time_tag?: string; kp?: number | string; observed?: string }>)
+            .map((r) => ({
+              timeTag: String(r.time_tag || ''),
+              label: String(r.time_tag || '').replace('T', ' ').slice(5, 13) + 'Z',
+              kp: Number(r.kp),
+              status: String(r.observed || 'predicted'),
+            }))
+        : (raw.slice(1) as Array<string[]>)
+            .filter((r) => Array.isArray(r) && r.length >= 3)
+            .map((r) => ({
+              timeTag: String(r[0]),
+              label: String(r[0]).slice(5, 13).replace(' ', ' · ') + 'Z',
+              kp: Number(r[1]),
+              status: String(r[2] || 'predicted'),
+            }));
+
+    const parsed = normalized.filter((p) => p.timeTag && Number.isFinite(p.kp)).slice(-16);
+    if (parsed.length === 0) throw new Error('Empty parsed NOAA payload');
     return { data: parsed, live: true };
   } catch {
     return { data: [], live: false };
@@ -103,7 +197,7 @@ export async function fetchLiveAiStories(): Promise<{ data: LiveAiStory[]; live:
   const timeout = setTimeout(() => controller.abort(), 5000);
   try {
     const res = await fetch(
-      'https://hn.algolia.com/api/v1/search?query=AI%20OR%20LLM%20OR%20agent&tags=story&numericFilters=points%3E40&hitsPerPage=8',
+      'https://hn.algolia.com/api/v1/search_by_date?query=AI%20OR%20LLM%20OR%20agent&tags=story&numericFilters=points%3E20&hitsPerPage=8',
       { signal: controller.signal },
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

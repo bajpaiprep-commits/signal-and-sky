@@ -18,9 +18,13 @@ import {
   WF_DAILY_HISTORY,
   WORLD_FORECAST_AUDIT,
 } from '../data/forecastData';
-import { calcBrier } from '../lib/liveSignals';
+import { calcBrier, formatIstTimestamp, type DailyRefreshSnapshot } from '../lib/liveSignals';
 
-export function AuditView() {
+interface AuditViewProps {
+  snapshot: DailyRefreshSnapshot | null;
+}
+
+export function AuditView({ snapshot }: AuditViewProps) {
   const [filter, setFilter] = useState<'all' | 'hit' | 'blocked_actually_true' | 'miss'>('all');
 
   // Interactive Brier calculator
@@ -29,6 +33,7 @@ export function AuditView() {
 
   const filteredAudit = WORLD_FORECAST_AUDIT.filter((row) => filter === 'all' || row.verdict === filter);
   const avgBrier = (WORLD_FORECAST_AUDIT.reduce((sum, r) => sum + r.brier, 0) / WORLD_FORECAST_AUDIT.length).toFixed(3);
+  const combinedPredictions = [...(snapshot?.autoForecasts || []), ...OPEN_PREDICTIONS_DEC29_31];
 
   return (
     <div>
@@ -59,8 +64,10 @@ export function AuditView() {
         </div>
         <div className="kpi-card">
           <div className="kpi-label">Registered Ahead</div>
-          <div className="kpi-value">{OPEN_PREDICTIONS_DEC29_31.length}</div>
-          <div className="kpi-sub">AI, Digital, Space, Timing &amp; Optional</div>
+          <div className="kpi-value">{combinedPredictions.length}</div>
+          <div className="kpi-sub">
+            {snapshot ? `Last cron: ${formatIstTimestamp(snapshot.updatedAt)}` : 'AI, Digital, Space, Timing & Optional'}
+          </div>
         </div>
       </div>
 
@@ -179,12 +186,12 @@ export function AuditView() {
         </div>
       </section>
 
-      {/* New Open Predictions for 29–31 Dec 2026 */}
+      {/* New Open Predictions (auto-refreshed + pre-registered) */}
       <section className="section">
         <div className="section-head">
           <div>
-            <h2>Pre-Registered Predictions (29–31 Dec 2026)</h2>
-            <p className="section-desc">Broadened beyond stocks into AI, digital ecosystem, space weather, astronomy, and clearly labeled timing hypotheses.</p>
+            <h2>Pre-Registered &amp; Auto-Refreshed Predictions</h2>
+            <p className="section-desc">Rows prefixed <code>AUTO-</code> regenerate every day at 09:00 IST from live NOAA SWPC &amp; AI press feeds via GitHub Actions.</p>
           </div>
         </div>
         <div className="table-wrap">
@@ -199,9 +206,9 @@ export function AuditView() {
               </tr>
             </thead>
             <tbody>
-              {OPEN_PREDICTIONS_DEC29_31.map((p) => (
+              {combinedPredictions.map((p) => (
                 <tr key={p.id}>
-                  <td className="mono" style={{ fontWeight: 700, color: 'var(--text)' }}>{p.id}</td>
+                  <td className="mono" style={{ fontWeight: 700, color: 'var(--text)', whiteSpace: 'nowrap' }}>{p.id}</td>
                   <td>
                     <span className={`badge ${p.domain.includes('AI') ? 'badge-blue' : p.domain.includes('Digital') ? 'badge-teal' : p.domain.includes('Space') ? 'badge-gold' : p.domain.includes('Astrology') ? 'badge-coral' : 'badge-muted'}`}>
                       {p.domain}

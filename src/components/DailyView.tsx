@@ -9,7 +9,7 @@ import {
   WORLD_FORECAST_AUDIT,
 } from '../data/forecastData';
 import type { EphemerisReport } from '../lib/ephemeris';
-import { countdownLabel, formatReadableDate, type KpPoint } from '../lib/liveSignals';
+import { countdownLabel, formatReadableDate, type DailyRefreshSnapshot, type KpPoint } from '../lib/liveSignals';
 
 interface DailyViewProps {
   selectedDate: string;
@@ -17,10 +17,11 @@ interface DailyViewProps {
   ephemeris: EphemerisReport;
   kpData: KpPoint[];
   kpLive: boolean;
+  snapshot: DailyRefreshSnapshot | null;
   onNavigate: (route: string) => void;
 }
 
-export function DailyView({ selectedDate, todayIso, ephemeris, kpData, kpLive, onNavigate }: DailyViewProps) {
+export function DailyView({ selectedDate, todayIso, ephemeris, kpData, kpLive, snapshot, onNavigate }: DailyViewProps) {
   const [showMarkets, setShowMarkets] = useState(false);
 
   const brief = DAILY_BRIEF_BY_DATE[selectedDate];
@@ -232,16 +233,27 @@ export function DailyView({ selectedDate, todayIso, ephemeris, kpData, kpLive, o
         </button>
         {showMarkets && (
           <div className="grid-3" style={{ marginTop: '0.75rem' }}>
-            {COMPACT_MARKETS_SNAPSHOT.map((m) => (
-              <div className="card" key={m.label}>
-                <div className="card-meta">
-                  <span>{m.label}</span>
-                  <span className="badge badge-muted">{m.change}</span>
+            {COMPACT_MARKETS_SNAPSHOT.map((m) => {
+              const isBtc = m.label.includes('Bitcoin') && snapshot?.btcUsd;
+              return (
+                <div className="card" key={m.label}>
+                  <div className="card-meta">
+                    <span>{m.label}</span>
+                    <span className="badge badge-muted">
+                      {isBtc
+                        ? `${snapshot!.btcUsd!.change24hPct >= 0 ? '+' : ''}${snapshot!.btcUsd!.change24hPct}% (24h)`
+                        : m.change}
+                    </span>
+                  </div>
+                  <div className="kpi-value" style={{ fontSize: '1.35rem' }}>
+                    {isBtc ? `$${snapshot!.btcUsd!.price.toLocaleString('en-US')}` : m.value}
+                  </div>
+                  <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
+                    {isBtc ? 'Updated automatically by daily CoinGecko refresh.' : m.note}
+                  </p>
                 </div>
-                <div className="kpi-value" style={{ fontSize: '1.35rem' }}>{m.value}</div>
-                <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>{m.note}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>

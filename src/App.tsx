@@ -14,9 +14,13 @@ import { FALLBACK_AI_STORIES, FALLBACK_KP_DATA } from './data/forecastData';
 import { CITIES, computeEphemeris } from './lib/ephemeris';
 import {
   addDaysIso,
+  fetchDailySnapshot,
   fetchLiveAiStories,
   fetchNoaaKpForecast,
+  formatIstTimestamp,
   getTodayIstIso,
+  isSnapshotFresh,
+  type DailyRefreshSnapshot,
   type KpPoint,
   type LiveAiStory,
 } from './lib/liveSignals';
@@ -73,6 +77,8 @@ export default function App() {
   const [kpLive, setKpLive] = useState(false);
   const [aiStories, setAiStories] = useState<LiveAiStory[]>(FALLBACK_AI_STORIES);
   const [aiLive, setAiLive] = useState(false);
+  const [snapshot, setSnapshot] = useState<DailyRefreshSnapshot | null>(null);
+  const [snapshotSource, setSnapshotSource] = useState<'github' | 'local' | 'none'>('none');
 
   const city = useMemo(() => CITIES.find((c) => c.id === cityId) ?? CITIES[0], [cityId]);
   const ephemeris = useMemo(() => computeEphemeris(selectedDate, city), [selectedDate, city]);
@@ -106,6 +112,17 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
+    fetchDailySnapshot().then((res) => {
+      if (!active || !res.data) return;
+      setSnapshot(res.data);
+      setSnapshotSource(res.source);
+      if (res.data.noaa?.length) {
+        setKpData((prev) => (prev === FALLBACK_KP_DATA ? res.data!.noaa : prev));
+      }
+      if (res.data.aiStories?.length) {
+        setAiStories((prev) => (prev === FALLBACK_AI_STORIES ? res.data!.aiStories : prev));
+      }
+    });
     fetchNoaaKpForecast().then((res) => {
       if (active && res.live && res.data.length > 0) {
         setKpData(res.data);
@@ -122,6 +139,8 @@ export default function App() {
       active = false;
     };
   }, []);
+
+  const cronFresh = snapshot ? isSnapshotFresh(snapshot.updatedAt, 26) : false;
 
   const navigate = (target: string) => {
     const id = target as RouteId;
@@ -238,12 +257,20 @@ export default function App() {
             <span className="status-chip live">
               <Radio size={11} /> EPHEMERIS LIVE
             </span>
-            <span className={`status-chip ${kpLive ? 'live' : 'warn'}`}>
-              NOAA {kpLive ? 'LIVE' : 'SNAPSHOT'}
+            <span className={`status-chip ${kpLive || snapshot?.sourcesOk.noaa ? 'live' : 'warn'}`}>
+              NOAA {kpLive ? 'LIVE' : snapshot?.sourcesOk.noaa ? 'DAILY' : 'SNAPSHOT'}
             </span>
-            <span className={`status-chip ${aiLive ? 'live' : 'warn'}`}>
-              AI FEED {aiLive ? 'LIVE' : 'SNAPSHOT'}
+            <span className={`status-chip ${aiLive || snapshot?.sourcesOk.hn ? 'live' : 'warn'}`}>
+              AI {aiLive ? 'LIVE' : snapshot?.sourcesOk.hn ? 'DAILY' : 'SNAPSHOT'}
             </span>
+            {snapshot && (
+              <span
+                className={`status-chip ${cronFresh ? 'live' : 'warn'}`}
+                title={`Source: ${snapshotSource} · Scheduled daily 09:00 IST`}
+              >
+                CRON {cronFresh ? 'FRESH' : 'STALE'} · {formatIstTimestamp(snapshot.updatedAt)}
+              </span>
+            )}
           </div>
         </div>
 
@@ -254,13 +281,20 @@ export default function App() {
             ephemeris={ephemeris}
             kpData={kpData}
             kpLive={kpLive}
+            snapshot={snapshot}
             onNavigate={navigate}
           />
         )}
-        {route === 'digital' && <DigitalView aiStories={aiStories} aiLive={aiLive} />}
+        {route === 'digital' && (
+          <DigitalView
+            aiStories={aiStories}
+            aiLive={aiLive}
+            aiHeadlines={snapshot?.aiHeadlines || []}
+          />
+        )}
         {route === 'astronomy' && <AstronomyView ephemeris={ephemeris} kpData={kpData} kpLive={kpLive} />}
         {route === 'astrology' && <AstrologyView ephemeris={ephemeris} kpData={kpData} />}
-        {route === 'audit' && <AuditView />}
+        {route === 'audit' && <AuditView snapshot={snapshot} />}
       </main>
 
       <footer className="site-footer">

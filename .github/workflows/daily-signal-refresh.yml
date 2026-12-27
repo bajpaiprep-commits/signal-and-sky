@@ -2,7 +2,7 @@ name: Daily Signal Refresh
 
 on:
   schedule:
-    # Runs daily at 03:30 UTC (09:00 IST) — fixes the stale-cron issue of world-forecast
+    # Runs every day at 03:30 UTC (09:00 IST)
     - cron: '30 3 * * *'
   workflow_dispatch:
 
@@ -20,29 +20,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - name: Fetch live NOAA SWPC & HN AI pulse snapshot
-        run: |
-          mkdir -p public/data
-          node -e '
-            const fs = require("fs");
-            (async () => {
-              const out = { updatedAt: new Date().toISOString(), noaa: null, aiStories: null };
-              try {
-                const r = await fetch("https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json");
-                if (r.ok) out.noaa = (await r.json()).slice(-16);
-              } catch (e) { console.warn("NOAA fetch skipped:", e.message); }
-              try {
-                const r = await fetch("https://hn.algolia.com/api/v1/search?query=AI%20OR%20LLM%20OR%20agent&tags=story&numericFilters=points%3E40&hitsPerPage=10");
-                if (r.ok) out.aiStories = ((await r.json()).hits || []).map(h => ({
-                  id: h.objectID, title: h.title, url: h.url, points: h.points, comments: h.num_comments, createdAt: h.created_at
-                }));
-              } catch (e) { console.warn("HN fetch skipped:", e.message); }
-              fs.writeFileSync("public/data/latest.json", JSON.stringify(out, null, 2));
-            })();
-          '
+      - name: Install astronomy-engine only (fast refresh)
+        run: npm install --no-save astronomy-engine
 
-      - name: Commit updated snapshot if changed
+      - name: Run daily refresh script
+        run: node scripts/refresh-daily.mjs
+
+      - name: Commit and push updated daily JSON
         run: |
           git config user.name "signal-and-sky-bot"
           git config user.email "bot@users.noreply.github.com"
