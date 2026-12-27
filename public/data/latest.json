@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T19:19:56.024Z",
+  "updatedAt": "2026-12-27T19:21:47.590Z",
   "todayIst": "2026-12-28",
   "dayAfterIst": "2026-12-29",
   "scheduleUtc": "03:30 UTC daily (09:00 IST)",
@@ -215,9 +215,9 @@
     }
   ],
   "btcUsd": {
-    "price": 50116,
-    "change24hPct": 1.35,
-    "updatedAt": "2026-12-27T19:19:56.024Z"
+    "price": 50127,
+    "change24hPct": 1.33,
+    "updatedAt": "2026-12-27T19:21:47.590Z"
   },
   "skyToday": {
     "dateIso": "2026-12-28",
@@ -260,12 +260,12 @@
   "history": [
     {
       "dateIst": "2026-12-28",
-      "updatedAt": "2026-12-27T19:19:56.024Z",
+      "updatedAt": "2026-12-27T19:21:47.590Z",
       "maxKp": 1.67,
       "aiCount": 14,
       "nakshatra": "Magha",
       "tithi": "Krishna Paksha Panchami",
-      "btcPrice": 50116
+      "btcPrice": 50127
     }
   ]
 }
