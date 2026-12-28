@@ -1,21 +1,22 @@
 {
-  "updatedAt": "2026-12-28T12:15:52.808Z",
+  "version": 2,
+  "updatedAt": "2026-12-28T12:52:20.987Z",
   "todayIst": "2026-12-28",
   "dayAfterIst": "2026-12-29",
   "scheduleUtc": "Every 4 hours (00:00, 04:00, 08:00, 12:00, 16:00, 20:00 UTC)",
   "sourcesOk": {
     "guardian_world": true,
-    "bbc_world": true,
-    "gnews_india": true,
-    "gnews_lucknow": true,
-    "the_hindu": true,
-    "arxiv_ai": true,
     "aljazeera": true,
-    "techcrunch_ai": true,
+    "the_hindu": true,
+    "gnews_india": true,
     "verge_ai": true,
-    "gnews_ai": true,
+    "techcrunch_ai": true,
+    "bbc_world": true,
+    "arxiv_ai": true,
     "gnews_geo": true,
     "gnews_up": true,
+    "gnews_ai": true,
+    "gnews_lucknow": true,
     "noaa": true,
     "hn": true,
     "lucknow_weather": true,
@@ -126,6 +127,2381 @@
     }
   ],
   "maxKp": 2.33,
+  "lucknowWeather": {
+    "tempC": 20.3,
+    "feelsLikeC": 22.6,
+    "humidityPct": 87,
+    "windKmh": 4.5,
+    "weatherCode": 0,
+    "daily": [
+      {
+        "date": "2026-12-28",
+        "maxC": 24,
+        "minC": 16,
+        "rainProbPct": 69
+      },
+      {
+        "date": "2026-12-29",
+        "maxC": 22,
+        "minC": 15.9,
+        "rainProbPct": 59
+      },
+      {
+        "date": "2026-12-30",
+        "maxC": 21.3,
+        "minC": 10.9,
+        "rainProbPct": 0
+      }
+    ],
+    "updatedAt": "2026-12-28T12:52:20.987Z"
+  },
+  "lucknowAqi": {
+    "pm25": 64,
+    "pm10": 65.7,
+    "usAqi": 183,
+    "updatedAt": "2026-12-28T12:52:20.987Z"
+  },
+  "earthquakes": [
+    {
+      "id": "us7000u8wl",
+      "mag": 5.8,
+      "place": "234 km WSW of Kavieng, Papua New Guinea",
+      "time": "2026-12-27T21:43:33.640Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wl",
+      "tsunami": false
+    },
+    {
+      "id": "us7000u8z1",
+      "mag": 5.6,
+      "place": "295 km E of Levuka, Fiji",
+      "time": "2026-12-28T07:08:44.591Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8z1",
+      "tsunami": false
+    },
+    {
+      "id": "us7000u8wr",
+      "mag": 5.3,
+      "place": "43 km NW of Fry, Greece",
+      "time": "2026-12-27T22:04:06.382Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wr",
+      "tsunami": false
+    },
+    {
+      "id": "us7000u8wk",
+      "mag": 5.1,
+      "place": "133 km SW of Merizo Village, Guam",
+      "time": "2026-12-27T21:40:07.858Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wk",
+      "tsunami": false
+    },
+    {
+      "id": "us7000u8zz",
+      "mag": 5,
+      "place": "29 km W of Fry, Greece",
+      "time": "2026-12-28T11:26:32.865Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8zz",
+      "tsunami": false
+    },
+    {
+      "id": "us7000u8zv",
+      "mag": 5,
+      "place": "37 km WNW of Fry, Greece",
+      "time": "2026-12-28T10:27:14.919Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8zv",
+      "tsunami": false
+    },
+    {
+      "id": "us7000u8wt",
+      "mag": 5,
+      "place": "31 km SW of Ashkāsham, Afghanistan",
+      "time": "2026-12-27T22:11:38.834Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wt",
+      "tsunami": false
+    },
+    {
+      "id": "us7000u8ww",
+      "mag": 4.9,
+      "place": "31 km WNW of Fry, Greece",
+      "time": "2026-12-27T22:30:36.739Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ww",
+      "tsunami": false
+    },
+    {
+      "id": "us7000u8y8",
+      "mag": 4.6,
+      "place": "24 km WSW of Apongo, Peru",
+      "time": "2026-12-28T02:10:39.402Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8y8",
+      "tsunami": false
+    },
+    {
+      "id": "us7000u8y2",
+      "mag": 4.6,
+      "place": "Chagos Archipelago region",
+      "time": "2026-12-28T01:37:14.901Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8y2",
+      "tsunami": false
+    },
+    {
+      "id": "us7000u8zy",
+      "mag": 4.5,
+      "place": "289 km ESE of Attu Station, Alaska",
+      "time": "2026-12-28T11:03:54.130Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8zy",
+      "tsunami": false
+    },
+    {
+      "id": "us7000u8z2",
+      "mag": 4.5,
+      "place": "27 km NNW of Coquimbo, Chile",
+      "time": "2026-12-28T07:21:05.135Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8z2",
+      "tsunami": false
+    }
+  ],
+  "breakingAlerts": [
+    {
+      "id": "global-SXJhbiBkaXNtaX",
+      "title": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’ - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOZlc4a0pERC11dUlsei1zd1l3VDZSRFZmVlBMYXk2RDdLR05JVXFBQUVqM0xmT0QyWTFvOC12aWVvR3IwY1ZuXzU0aWhoUF85Wmp4TzZKaGxhd1pKcGJSUUxLdzlkcEpNT3QzY2txN2l5bGphNm11M0xEOFZUUmJKSDRNTUpnX3JsRVNtRGVTZDI2dw?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:22:00 GMT",
+      "summary": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’ &nbsp;&nbsp; The Guardian",
+      "severity": "high",
+      "regions": [
+        "Gulf / Iran"
+      ]
+    },
+    {
+      "id": "global-V2h5IGhhcyB0aG",
+      "title": "Why has the US attacked Cuba, and what might happen next?",
+      "url": "https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:15:53 GMT",
+      "summary": "US strike on a military facility in Havana follows year-long pressure campaign by Trump administration • US attacks Cuba - live updates Donald Trump has said the US military launched a “precision strike” against Cuba , m",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VS5TLi1DdWJhIH",
+      "title": "U.S.-Cuba relations timeline: From 1950s revolution to 2026 strikes - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPcWE2d0oxZkJZRjF2MVBhcnI3Ym1PMUpuNlZEcHZJMTJhTjRPN0xscklNcVNGdW5sMlBzWmZXdlZpZnlFM1JXQVJqTWxHTjhWSEFhZXcxNUpqSHhXV09hdUxFY3puSkgtZEU1ZzhpeXNWSWtFM0x0QVBMRm9KRWRhV2dlVGRiS0xNSUEwakVMY1BhY3hKMUFnb2docHppcjlhYVA3ejU5NU5CamRDRmNRczZEbTNFczZQSjhTbjhxRFgxNDhabEU40gHOAUFVX3lxTFBtWFNIUTMyNFpTQXlPVVhXV3Q1SHRoMUhJZV92bTF4Q1lXYmJLd3ZqZFd0Ny0tT3pGcmVTRXFYOHFYSzUza1pOTlVuaFI4eGhUU1QxSkdKSU1DdWxiVDhZNW15d3JDNXRaR01iVnAwVEFUdUxJTnBINmlrcGYtR094cWdoZ25ja3JYcm5hdFFEUEVLM2J3V0pfUjIydFBPRHJrQnhjLVhnbVd2bkJMR3ZKbm9JRGp3SVZRQVFaeC1nb05DSHE5VHZnSHdnN1p3?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:07:19 GMT",
+      "summary": "U.S.-Cuba relations timeline: From 1950s revolution to 2026 strikes &nbsp;&nbsp; The Hindu",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "india-RWlnaHQgQXNzYW",
+      "title": "Eight Assam workers killed in explosion at illegal Meghalaya coal mine",
+      "url": "https://www.thehindu.com/elections/meghalaya-assembly/meghalaya-coal-mine-workers-trapped/article71856166.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 17:36:10 +0530",
+      "summary": "Many workers trapped are from Assam; the incident happened in the same area where 33 miners were killed in a similar incident on February 5",
+      "severity": "high",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "global-T2lsIFJpc2VzIE",
+      "title": "Oil Rises After U.S. Strike on Cuba - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYVhIeFd3TWdoWE5jOW40VDktZ1dSSnlseXJzNUh5dExoY2pCU3hGWVU4QU1GMWpZNHBMV0dnZ0NGV2J3WnlMLXdUN2hrR2tqRDJ1SWktRDB6YXRkQUdGU3owOG9SVmJJd0JmOW5ZSEJkczVVUnJyNHQwTnROOFZPLUgtZVZ6OE1fY0c3ZUp2VURJVUhOc2kweEFHUGZfV25J?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:00:00 GMT",
+      "summary": "Oil Rises After U.S. Strike on Cuba &nbsp;&nbsp; WSJ",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-V2h5IGhhcyB0aG",
+      "title": "Why has the US attacked Cuba, and what might happen next? - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTmo0VHJVbmYzaDNsUHhnYVh6a0pleUFmbE1WNEcwVEZpWHVNaFhpUzVSTU9EWGEtWTRRSW9FcXpLWVhVdWx6dy1ZcHNlRUlNNWdSV2pBREl0OE14N1hJcGRDSlVhYWdqZkYxUUFmd3lqVkpnS0VoQjdNNnFLOUtWOFcxejdVUG9zakZMbUhHMjVSOGxwWWQ3RURHdWRhdElFaU9v?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:54:00 GMT",
+      "summary": "Why has the US attacked Cuba, and what might happen next? &nbsp;&nbsp; The Guardian",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-V29ybGQgcmVhY3",
+      "title": "World reacts to US military attack on Cuba",
+      "url": "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:43:04 +0000",
+      "summary": "US strikes condemned as a violation of international law and an attack on Cuba&#039;s sovereignty.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-U21va2UgcmlzZX",
+      "title": "Smoke rises and explosions heard above Cuba after US strikes - Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZS1odGFURzlJR043NVFYY0ZJMm9FbGh0SFZyeUtmTldUZUQ2eHZ0bnVoQVFVQThjSXRwZjFsWHROQjdSWm5sM0E2LVJtT2taQW9LTFdEV0dGNjkwb2kwdFliM1VYSFpEU1VfS25remFjMW00cmpXLU5nVEs4cUJLb1N3b1R0R05QWkVFaU84enVRVDhKX3ZyZHN6cWZYUmVnbFN4TzMyQ2FBS1phUFVZakd30gG3AUFVX3lxTE5WVWYybXhDLUw4Ym5ieDNzRW5RUFNFNGE0SVVpVzYybGU5REU1WkozcWEydDdYLW9hMW1sSXU4UUZDSFlNalo5TlpWeEtBWjJudlhvRlZhQ01HSUVXd3pIS0NuSmNVcEFld1JMblFXaGpJdEkyWkg3ZVhZVXlNTmdlcHpDbTJUV0VLN25DWDRlcVBEOVd6SENXcnNPMzJMOEcwY3ZtN1ZrSHg4R1BnUlFES0VYTFIwbw?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:26:23 GMT",
+      "summary": "Smoke rises and explosions heard above Cuba after US strikes &nbsp;&nbsp; Al Jazeera",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "india-T2lsIGZ1dHVyZX",
+      "title": "Oil futures stabilise after spike from US strike on Cuba - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 11:21:04 GMT",
+      "summary": "Oil futures stabilise after spike from US strike on Cuba &nbsp;&nbsp; Reuters Live Updates: Trump Says U.S. Has Launched Military Strike on Cuba &nbsp;&nbsp; The New York Times Cuban President rejects U.S. justification ",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VHJ1bXAgZG91Ym",
+      "title": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
+      "url": "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:09:04 GMT",
+      "summary": "Havana has signalled it will defy the US as Trump’s language lays the groundwork for a broader intervention US attacks Cuba – latest updates Donald Trump is ready for a war with Cuba, saying the US is “locked and loaded”",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-S3JlbWxpbiBjb2",
+      "title": "Kremlin condemns US strike on Cuba, calling it ‘unprovoked’",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/kremlin-condemns-us-strike-on-cuba-calling-it?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:00:17 +0000",
+      "summary": "Kremlin aide Yuri Ushakov has called the US strikes on Cuba ‘unprecedented’.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-VVMgbGF1bmNoZX",
+      "title": "US launches ‘precision strike’ against Cuba, Trump says",
+      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:49:45 GMT",
+      "summary": "Washington previously imposed an oil blockade and sanctions, devastating Cuba’s health systems and public services US attacks Cuba – latest updates Donald Trump has said the ⁠US ​military launched a precision strike on C",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-RnJvbSB0aGUgQm",
+      "title": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions",
+      "url": "https://www.aljazeera.com/news/2026/12/28/from-the-bay-of-pigs-to-havana-air-strikes-a-timeline-of-us-cuba-tensions?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:44:34 +0000",
+      "summary": "US-Cuba ties were snapped after Fidel Castro led Cuba&#039;s 1959 Communist revolution that toppled US-backed dictator.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-Q3ViYeKAmXMgYW",
+      "title": "Cuba’s ambassador to Qatar strongly condemns US attack on Cuba",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubas-ambassador-to-qatar-strongly-condemns-us-attack-on-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:29:32 +0000",
+      "summary": "Cuba’s ambassador to Qatar tells Al Jazeera he strongly condemns US military strikes on Cuba as a ‘crime&#039;.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-QXMgWWVtZW7igJ",
+      "title": "As Yemen’s war escalates, consumers cut spending and businesses suffer",
+      "url": "https://www.aljazeera.com/features/2026/12/28/as-yemens-war-escalates-consumers-cut-spending-and-businesses-suffer?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:15:52 +0000",
+      "summary": "Yemen&#039;s purchasing power collapses as war and economic challenges push basic goods and services out of reach for many.",
+      "severity": "high",
+      "regions": [
+        "Gulf / Iran"
+      ]
+    },
+    {
+      "id": "global-VVMgc3RyaWtlcy",
+      "title": "US strikes Cuba: The Caribbean island explained in maps and charts",
+      "url": "https://www.aljazeera.com/news/2026/12/28/us-strikes-cuba-the-caribbean-island-explained-in-maps-and-charts?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 09:50:18 +0000",
+      "summary": "After US strikes on Havana, we break down the island&#039;s people, economy, leadership and long feud with Washington.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    }
+  ],
+  "newsFeed": [
+    {
+      "id": "global-SXJhbiBkaXNtaX",
+      "title": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’ - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOZlc4a0pERC11dUlsei1zd1l3VDZSRFZmVlBMYXk2RDdLR05JVXFBQUVqM0xmT0QyWTFvOC12aWVvR3IwY1ZuXzU0aWhoUF85Wmp4TzZKaGxhd1pKcGJSUUxLdzlkcEpNT3QzY2txN2l5bGphNm11M0xEOFZUUmJKSDRNTUpnX3JsRVNtRGVTZDI2dw?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:22:00 GMT",
+      "summary": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’ &nbsp;&nbsp; The Guardian",
+      "severity": "high",
+      "regions": [
+        "Gulf / Iran"
+      ]
+    },
+    {
+      "id": "global-V2h5IGhhcyB0aG",
+      "title": "Why has the US attacked Cuba, and what might happen next?",
+      "url": "https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:15:53 GMT",
+      "summary": "US strike on a military facility in Havana follows year-long pressure campaign by Trump administration • US attacks Cuba - live updates Donald Trump has said the US military launched a “precision strike” against Cuba , m",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VS5TLi1DdWJhIH",
+      "title": "U.S.-Cuba relations timeline: From 1950s revolution to 2026 strikes - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPcWE2d0oxZkJZRjF2MVBhcnI3Ym1PMUpuNlZEcHZJMTJhTjRPN0xscklNcVNGdW5sMlBzWmZXdlZpZnlFM1JXQVJqTWxHTjhWSEFhZXcxNUpqSHhXV09hdUxFY3puSkgtZEU1ZzhpeXNWSWtFM0x0QVBMRm9KRWRhV2dlVGRiS0xNSUEwakVMY1BhY3hKMUFnb2docHppcjlhYVA3ejU5NU5CamRDRmNRczZEbTNFczZQSjhTbjhxRFgxNDhabEU40gHOAUFVX3lxTFBtWFNIUTMyNFpTQXlPVVhXV3Q1SHRoMUhJZV92bTF4Q1lXYmJLd3ZqZFd0Ny0tT3pGcmVTRXFYOHFYSzUza1pOTlVuaFI4eGhUU1QxSkdKSU1DdWxiVDhZNW15d3JDNXRaR01iVnAwVEFUdUxJTnBINmlrcGYtR094cWdoZ25ja3JYcm5hdFFEUEVLM2J3V0pfUjIydFBPRHJrQnhjLVhnbVd2bkJMR3ZKbm9JRGp3SVZRQVFaeC1nb05DSHE5VHZnSHdnN1p3?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:07:19 GMT",
+      "summary": "U.S.-Cuba relations timeline: From 1950s revolution to 2026 strikes &nbsp;&nbsp; The Hindu",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "india-RWlnaHQgQXNzYW",
+      "title": "Eight Assam workers killed in explosion at illegal Meghalaya coal mine",
+      "url": "https://www.thehindu.com/elections/meghalaya-assembly/meghalaya-coal-mine-workers-trapped/article71856166.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 17:36:10 +0530",
+      "summary": "Many workers trapped are from Assam; the incident happened in the same area where 33 miners were killed in a similar incident on February 5",
+      "severity": "high",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "global-T2lsIFJpc2VzIE",
+      "title": "Oil Rises After U.S. Strike on Cuba - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYVhIeFd3TWdoWE5jOW40VDktZ1dSSnlseXJzNUh5dExoY2pCU3hGWVU4QU1GMWpZNHBMV0dnZ0NGV2J3WnlMLXdUN2hrR2tqRDJ1SWktRDB6YXRkQUdGU3owOG9SVmJJd0JmOW5ZSEJkczVVUnJyNHQwTnROOFZPLUgtZVZ6OE1fY0c3ZUp2VURJVUhOc2kweEFHUGZfV25J?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:00:00 GMT",
+      "summary": "Oil Rises After U.S. Strike on Cuba &nbsp;&nbsp; WSJ",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-V2h5IGhhcyB0aG",
+      "title": "Why has the US attacked Cuba, and what might happen next? - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTmo0VHJVbmYzaDNsUHhnYVh6a0pleUFmbE1WNEcwVEZpWHVNaFhpUzVSTU9EWGEtWTRRSW9FcXpLWVhVdWx6dy1ZcHNlRUlNNWdSV2pBREl0OE14N1hJcGRDSlVhYWdqZkYxUUFmd3lqVkpnS0VoQjdNNnFLOUtWOFcxejdVUG9zakZMbUhHMjVSOGxwWWQ3RURHdWRhdElFaU9v?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:54:00 GMT",
+      "summary": "Why has the US attacked Cuba, and what might happen next? &nbsp;&nbsp; The Guardian",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-V29ybGQgcmVhY3",
+      "title": "World reacts to US military attack on Cuba",
+      "url": "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:43:04 +0000",
+      "summary": "US strikes condemned as a violation of international law and an attack on Cuba&#039;s sovereignty.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-U21va2UgcmlzZX",
+      "title": "Smoke rises and explosions heard above Cuba after US strikes - Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZS1odGFURzlJR043NVFYY0ZJMm9FbGh0SFZyeUtmTldUZUQ2eHZ0bnVoQVFVQThjSXRwZjFsWHROQjdSWm5sM0E2LVJtT2taQW9LTFdEV0dGNjkwb2kwdFliM1VYSFpEU1VfS25remFjMW00cmpXLU5nVEs4cUJLb1N3b1R0R05QWkVFaU84enVRVDhKX3ZyZHN6cWZYUmVnbFN4TzMyQ2FBS1phUFVZakd30gG3AUFVX3lxTE5WVWYybXhDLUw4Ym5ieDNzRW5RUFNFNGE0SVVpVzYybGU5REU1WkozcWEydDdYLW9hMW1sSXU4UUZDSFlNalo5TlpWeEtBWjJudlhvRlZhQ01HSUVXd3pIS0NuSmNVcEFld1JMblFXaGpJdEkyWkg3ZVhZVXlNTmdlcHpDbTJUV0VLN25DWDRlcVBEOVd6SENXcnNPMzJMOEcwY3ZtN1ZrSHg4R1BnUlFES0VYTFIwbw?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:26:23 GMT",
+      "summary": "Smoke rises and explosions heard above Cuba after US strikes &nbsp;&nbsp; Al Jazeera",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "india-T2lsIGZ1dHVyZX",
+      "title": "Oil futures stabilise after spike from US strike on Cuba - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 11:21:04 GMT",
+      "summary": "Oil futures stabilise after spike from US strike on Cuba &nbsp;&nbsp; Reuters Live Updates: Trump Says U.S. Has Launched Military Strike on Cuba &nbsp;&nbsp; The New York Times Cuban President rejects U.S. justification ",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VHJ1bXAgZG91Ym",
+      "title": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
+      "url": "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:09:04 GMT",
+      "summary": "Havana has signalled it will defy the US as Trump’s language lays the groundwork for a broader intervention US attacks Cuba – latest updates Donald Trump is ready for a war with Cuba, saying the US is “locked and loaded”",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-S3JlbWxpbiBjb2",
+      "title": "Kremlin condemns US strike on Cuba, calling it ‘unprovoked’",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/kremlin-condemns-us-strike-on-cuba-calling-it?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:00:17 +0000",
+      "summary": "Kremlin aide Yuri Ushakov has called the US strikes on Cuba ‘unprecedented’.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-VVMgbGF1bmNoZX",
+      "title": "US launches ‘precision strike’ against Cuba, Trump says",
+      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:49:45 GMT",
+      "summary": "Washington previously imposed an oil blockade and sanctions, devastating Cuba’s health systems and public services US attacks Cuba – latest updates Donald Trump has said the ⁠US ​military launched a precision strike on C",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-RnJvbSB0aGUgQm",
+      "title": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions",
+      "url": "https://www.aljazeera.com/news/2026/12/28/from-the-bay-of-pigs-to-havana-air-strikes-a-timeline-of-us-cuba-tensions?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:44:34 +0000",
+      "summary": "US-Cuba ties were snapped after Fidel Castro led Cuba&#039;s 1959 Communist revolution that toppled US-backed dictator.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-Q3ViYeKAmXMgYW",
+      "title": "Cuba’s ambassador to Qatar strongly condemns US attack on Cuba",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubas-ambassador-to-qatar-strongly-condemns-us-attack-on-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:29:32 +0000",
+      "summary": "Cuba’s ambassador to Qatar tells Al Jazeera he strongly condemns US military strikes on Cuba as a ‘crime&#039;.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-QXMgWWVtZW7igJ",
+      "title": "As Yemen’s war escalates, consumers cut spending and businesses suffer",
+      "url": "https://www.aljazeera.com/features/2026/12/28/as-yemens-war-escalates-consumers-cut-spending-and-businesses-suffer?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:15:52 +0000",
+      "summary": "Yemen&#039;s purchasing power collapses as war and economic challenges push basic goods and services out of reach for many.",
+      "severity": "high",
+      "regions": [
+        "Gulf / Iran"
+      ]
+    },
+    {
+      "id": "global-VVMgc3RyaWtlcy",
+      "title": "US strikes Cuba: The Caribbean island explained in maps and charts",
+      "url": "https://www.aljazeera.com/news/2026/12/28/us-strikes-cuba-the-caribbean-island-explained-in-maps-and-charts?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 09:50:18 +0000",
+      "summary": "After US strikes on Havana, we break down the island&#039;s people, economy, leadership and long feud with Washington.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-UnVzc2lhIGNvbm",
+      "title": "Russia condemns US strike on Cuba as \"unprovoked act of aggression\", warns of \"Pandora's Box\" - ANI News",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPVHljX2FBNV9sNl9FdmYyTnJuMXVnUXAtaEpTaFJsSGpkQk1aNUZ1YzZscVVxajRFeUZtemFYWHFTTHlicmVxSHFZTWZ5V3NHdWZRTkx3WUVkWGx3bWJ3MkxxVTMwVTRnU0ttTjNFMkgzb0dBdTFhLTdWNkphNTNNMGx3MUx3T2lSMFkyTjJBNTVadTUtM0VpcXFFVjk2ZS0zZE9jaThCbkhKQUc5d19DNjJFSzlGTlJMb21kbzB1TWEzeHJSM0J0c19EemRmVzgxcDJ5Yzl2QUliTm8?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 09:35:00 GMT",
+      "summary": "Russia condemns US strike on Cuba as \"unprovoked act of aggression\", warns of \"Pandora's Box\" &nbsp;&nbsp; ANI News",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "Ukraine / Russia"
+      ]
+    },
+    {
+      "id": "global-VVMgc3RyaWtlcy",
+      "title": "US strikes Cuba, Trump shares pictures of 'weapons buildup': What we know so far - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQQ2otUkpHa0JkLVBNdEFkeF9NQXZ4dXQwZFpZdW91VEtiQ3hfS2d3ZGxTUm9jVmtFZHp5aG96RW9NZ2tZLWJfQlFQZmlIY1BTNW5DMTlOOFl1al9ybmhqZ25FM0xCczYtVF80TXU2bU1sckFST2c0eDhFSlFVSm4xVkU3OExWLVRhWkwxY0ZuUlE0YS1iYjFIakwzTVFqcVF1bWI3Z2F1LTF1SG9WQkFxUm9GVDJMUFdaX0RrMzJLd2NBazdWUk5uRVZ6RWV3Q01IMlBkV3djM1hndVZWWHpoLU9VejJON0NhRFpF0gHwAUFVX3lxTE1iaW1EZHNYU1U4UDJqLVl4OE1QYUItYkpHcXl5U3pRVld0czdtNTBNdmx1YlRhRFJjMjZmRGV6UDFodWYzdnJKZVFxNEhmRmFwUzBHSWdIYjFka3Q0VjVXWkRDU0ZRdFYzWkpPWDN3b1RyMUFUZ3BYenpKQXR4TkppdjRLRkJvSUFBc2djOUVDbTRueTRVb1JLRW1EWFUzY0JxN18zR1U3cVZVOGR1b0M3cEhhTXJzdUxDa21mMlBfTkFfRWhJV3E0czc3QVhjT1ZYS1BrdWR0UEZHR2RGVGN2dWVETlZ5eTc0dmFvRDc2bw?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 08:36:00 GMT",
+      "summary": "US strikes Cuba, Trump shares pictures of 'weapons buildup': What we know so far &nbsp;&nbsp; The Times of India",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "India",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VVMgYXR0YWNrcy",
+      "title": "US attacks Cuba: Trump says precision strike destroyed military facility, shipyard - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOUnFEOUZpMXZxVkZyNFFKWk4ya1Z3YnBaamh6dDI2cVYwSndvMjYwQWE3N3N4TXk4eEZhNzJ5dHUwcm5QdFFqcmhRMlBnREEtM2piX2lFWkdEc3JTYkk1QTRvUXdzWjhuZlNkU1lzTjR3Y1c1R0dSVzhXNDljbTlyN3NIdXJYb0N5R2R3bGtONzMwZExLd1F2N3VVR3lDRThGNGQyUkxEY3B1emczUm9PeGc1eGFOV0lGaW5MOUFwR1BfTjFKS3FidDdOVU1Fc2xGcWMwQWc0dG16eG4yTEQwTzFKaUlBUWwwZEJnTW02dy1iNjY4WHFsQUt3c2p1SlhHcXfSAYcCQVVfeXFMUFpRVVRyYkVMM3Ytem1JRFRyV2VlZFQ4OE1najZHUEt3UVY4ZFVzQjdjYmVlVEZzWkpibXA4Y2stNGpfN3J3ajVWTWR2VV9idGxqd0dHaDFtZV9JNi03bWhlUUhqLWpvSmtCc3U4OVA3Q2RxcTM4SWxlUFlqWnZIMHNIUVJVRDVhUWpxemxsbWtuakdiYUp6N2hMeFE5Q0FTaWxXc1Jka1VjVWNqeFlQTGF0eEMzenY0SXRmRHpZMy1XZGFRZElPTXJTTloxNlFUc082VzdqOGJJaXpUeG44TE9UdVR0OWVVc2FyVlo0VlM2WWdmWW92b2xKSWNxMjQ4ekZ3U1NBYVk?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 07:26:00 GMT",
+      "summary": "US attacks Cuba: Trump says precision strike destroyed military facility, shipyard &nbsp;&nbsp; The Times of India",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "India",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VVMgY2Fycmllcy",
+      "title": "US carries out strikes on Cuba, destroys Havana naval shipyard; Trump warns against 'offensive move' | World News - Hindustan Times",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNcDI0S1lBbkpGNEZJZ2RuNk5xaTluX0dTQ1RsMmpZcV9URW53TjNJdmdRbHlYNDNNWkxKWFdNTFh3LXhJdWFBRGpLSFh2WEQyZFpRSk8ybDN4X1VTWnE3VjJZYnJkT0FhVEhpM2tSQ2lhN21oOWNpNnBnbnJnclJuODdPdElOWVlhUUxkOFpZclgtX2VxT2ZEeDZtZzZlaWc1ckwwYmxCUU5fa3dUenNzZ08xejlLNmlGZGd2dFQ4UW93SnJqTld4eGpoODJNUmFVNWxMQ0h2UzZjNE3SAeABQVVfeXFMTlIwdUpLaFVQYlFVN1Rva0hqX3l5SHdpQWhIR3ItWDhZTDBoY2ZENEZ3X3Z3UHl6MDVJR3VaRnpGWldZZ1gzeWNPdDVPdHl4cHN1ZnRERUNoeE1IUjMzTmZDSTJld0FCN2lJVklTbXNnN2dmcmNxUkdLdFFyZE9Ic0hDeHl1dWlvRThYamRDb005VzFJTzg4d2lFdVVzWFRRMTJEbG9kS25nWFU3V2FuRGcyaXNQTnNkMTB6MGxhQzhKOG83VDRYTExuSHNBaEpRbHcyZTZ3dkZmUkxiZGdHSVA?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 07:11:53 GMT",
+      "summary": "US carries out strikes on Cuba, destroys Havana naval shipyard; Trump warns against 'offensive move' | World News &nbsp;&nbsp; Hindustan Times",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "india-RG9uYWxkIFRydW",
+      "title": "Donald Trump won’t sign China AI chip Bill but will let it become law - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNYlpnOW5naUgwaG1hcEE3OHhjN3QtRXBCaTg1NVhISjJBd2VlMUlVcHpHQXdPSkJkWVNtZXpRdFZUUmlub2VwRGgzeVZTZ2FIZUNxVjdKcVNvZENzSjhXNzRabHRreEkzaG1SUmVuNWVMQk9CbXhSVWlOMkFoVE9hcExLc0JSYzVCRkRMUE9mMEx2YVVkb1VmN3lVWWV3QUJ5UGZfMy1SNndhT09peEdFVUVhOUVHRmYyTDlwd2c5WFh5T2oweTBfcEF0UkrSAdMBQVVfeXFMTlhDRGR0Tmc1UUZlNTF0LTV1MFNuZENfOUJMcjRvbm4wOXVoU09xRkpJM3NSUGtndElIUDJVZFU0SWtlRUdvUG1nRW5WTjN0S3duMDdYU0RXZXloc2gzX0xZTVZVLXJEUXJ1TmJIZzhnUHpkUGg5Tm90OHkwVTRjMEJadUY0YUxtZG05ck1ISXdxNWlXUTRmWmxERG5Dbi1nREhLdXowUlQ1R3BlODRHLTZYWFNOMkxOSnNQbV8tbWhGOUx1UFdRMWU4VEJ5VHI1M3lPbw?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 01:21:47 GMT",
+      "summary": "Donald Trump won’t sign China AI chip Bill but will let it become law &nbsp;&nbsp; The Hindu Trump says he will not sign bill that puts tight limits on AI chip exports &nbsp;&nbsp; BBC Trump Warns Chinese Attack on Taiwa",
+      "severity": "high",
+      "regions": [
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-WmVsZW5za3kgaG",
+      "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+      "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Sun, 27 Dec 2026 23:05:52 GMT",
+      "summary": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
+      "severity": "high",
+      "regions": [
+        "Ukraine / Russia"
+      ]
+    },
+    {
+      "id": "ai-VHJ1bXAgd2Fybn",
+      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+      "source": "TechCrunch AI",
+      "bucket": "ai",
+      "pubDate": "Sun, 27 Dec 2026 22:15:00 +0000",
+      "summary": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
+      "severity": "high",
+      "regions": [
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-4oCYV2UgaGF2ZS",
+      "title": "‘We have a chance to free Cuba,’ Trump says amid warnings from US lawmakers",
+      "url": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Sun, 27 Dec 2026 21:47:29 GMT",
+      "summary": "Trump is reportedly angry after alleging Cuba is building more drones and missiles, according to call with Fox Donald Trump reportedly cast Cuba ’s drones and missiles as a direct threat to the United States during a pho",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-RnVuZXJhbCBoZW",
+      "title": "Funeral held for Hezbollah commander killed in Israeli strike",
+      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Sun, 27 Dec 2026 17:51:10 GMT",
+      "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
+      "severity": "high",
+      "regions": [
+        "Gulf / Iran"
+      ]
+    },
+    {
+      "id": "ai-QXNpYS1QYWNpZm",
+      "title": "Asia-Pacific ends 2026 on high cyber alert",
+      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "source": "TechCrunch AI",
+      "bucket": "ai",
+      "pubDate": "Sun, 27 Dec 2026 17:00:00 +0000",
+      "summary": "Asia ends 2026 on high cyber alert as a suspected AI-assisted attack hits China’s payment sector and a string of data breaches puts millions of people’s personal information at risk across the region.",
+      "severity": "high",
+      "regions": [
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-RWwgTmnDsW8tbG",
+      "title": "El Niño-linked heatwave in Bolivia kills 13, president says",
+      "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Sun, 27 Dec 2026 13:34:38 GMT",
+      "summary": "President Rodrigo Paz says he's \"deeply saddened\" by the deaths, as temperatures reached 40C.",
+      "severity": "high",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "global-Qm9rbyBIYXJhbS",
+      "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
+      "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Sat, 26 Dec 2026 07:15:27 GMT",
+      "summary": "Army says it killed more than 200 of jihadist group’s fighters in clash in Lake Chad area An attack by Boko Haram militants on a Chadian military patrol killed 56 soldiers and wounded 145 in the Lake Chad region, the cou",
+      "severity": "high",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "lucknow-VVAgb24gYWxlcn",
+      "title": "UP on alert as raging Cyclone Arnab likely to bring unseasonal rain to Lucknow | India News - Hindustan Times",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOd0RWNG9OTUJvM3dIa0ZDYU5xVHAxdnNOY2lkdDBUeS1CQUhFSU94WGFKMGNyT2RPQUl0QU1SYTZvMl81NDF4SVpiYXc2N0thbW50ZkRSTk1sdmdYTFM3eWZMeFZkX0xfdWM0MVFVdEJfa2NYQWo5cFRHMzBGcThqSS1lUHEwa1B4MDNmZ1otYThrcXlicnhnbGdsSE16aVFrSTFHS3hYaGw3bkdUSnkzRDdiemtNNWNVVlRwYUMtc1d6MmlqZTgzdlBUbzF2alJNSVVZQ3hvbGTSAd4BQVVfeXFMUGE5WmxTdXYyMDl5NGhFTmIwMERBdHZCeTBKeHhWM3NJaklLLWVFUGk3eF9ZZXQ0akVQNG9KdUpHMmxoOWUyWW5lYTdwQzhNSDd3d0NtLVpTcVpYel9rVkNPdHp2cXdNcjJsQm5GeDdpQkRrXzhWTy1iRWkyNU1zMHdfVW1ENFd0bU5zOWlraERqQ1JjV3NINnlBWl9oZmVpY0lNOUlPZXN0Tllla0wtMEtEckxXclNjWG9sY0c4NlBhUUd2cnVVa05RVXpzRlpEblFTWmtIdnBMMzlDU2pB?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Tue, 27 Oct 2026 07:00:00 GMT",
+      "summary": "UP on alert as raging Cyclone Arnab likely to bring unseasonal rain to Lucknow | India News &nbsp;&nbsp; Hindustan Times",
+      "severity": "high",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "india-UmFpbHdheSBlbX",
+      "title": "Railway employees to observe nationwide protest week from January 4",
+      "url": "https://www.thehindu.com/news/national/railway-employees-to-observe-nationwide-protest-week-from-january-4/article71864801.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 17:55:03 +0530",
+      "summary": "National Federation of Indian Railwaymen (NFIR) demands restoration of the Old Pension Scheme (OPS), creation of additional posts to maintain newly developed railway assets and operate new services, and an end to outsour",
+      "severity": "medium",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "global-RG9uYWxkIFRydW",
+      "title": "Donald Trump’s justification for bombing Cuba does not add up - The Economist",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTHpZd0dCUHg4bmRsVm4yY0VwQmdqaURnVG1XOVc4TUJ2Rzlkdl9CbGR6ZFpZajdTSVVXSWVjeC1KVG1fNS1rU3NkM1hlejUxd0lJY0xOTTY3aEpPdWdEanVhMXJPZHJ2ZnlSUG1XY3BiVm1NUWhWc1RPVzBITm11VEZ0aWZ5Q2V1UFZXNHhRQmo2OF9fVTVwd0VXODdubXVtalZqRDd3Z1dHNGZ5Wndz?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:04:43 GMT",
+      "summary": "Donald Trump’s justification for bombing Cuba does not add up &nbsp;&nbsp; The Economist",
+      "severity": "medium",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-SXNyYWVsaSBhdH",
+      "title": "Israeli attacks on Gaza kill one person as hospital generators fail",
+      "url": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:53:44 +0000",
+      "summary": "Lack of fuel shuts off generators at two of enclave&#039;s main hospitals, putting patients at risk.",
+      "severity": "medium",
+      "regions": [
+        "Gulf / Iran"
+      ]
+    },
+    {
+      "id": "global-V2h5IGhhcyB0aG",
+      "title": "Why has the US struck Cuba and what do we know so far? - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1vOFhlaUQyNHBWS01lSmk5OUNNdjNza1dMc1BfLVJwOU02Yk1fWmhDZkQ0UzlSXzNOZERaOXB6TXlacHVyNU81Qm50WXFSQVpQRlFxVFVlNDQzOU0?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:41:32 GMT",
+      "summary": "Why has the US struck Cuba and what do we know so far? &nbsp;&nbsp; BBC",
+      "severity": "medium",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-QmVybmllIFNhbm",
+      "title": "Bernie Sanders calls for urgent guardrails on AI",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/bernie-sanders-calls-for-urgent-guardrails-on-ai?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:24:12 +0000",
+      "summary": "Senator Bernie Sanders has renewed his calls for the US Congress to pass an immediate AI ‘guardrail regulation’ bill.",
+      "severity": "medium",
+      "regions": [
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VHJ1bXAgc2F5cy",
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 08:29:23 GMT",
+      "summary": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
+      "severity": "medium",
+      "regions": [
+        "China / US"
+      ]
+    },
+    {
+      "id": "india-TW90b3IgVmVoaW",
+      "title": "Motor Vehicles Amendment Bill 2026: What could change for drivers and vehicle owners - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOcDdTejdTUjlMbWpUS0laU2RHZmc5a29IMjUtallqYkU4a1NkdHZxWHBnOXE0TW1yQ3hLV2F0STZlOGY2TjgxNFFUX1c1blNIc3JwWW0xVGt1RmZUSEt0NG4zVmdSUTRsQkxCQUoySEZsRWI2b1FoeEdySmcza1dGeHVTZkZFQTZST2FFbjZxQnM0eC1SVmo0UW0xbEhUb3doUDZrQVRBRHlTZXdkYTREalpibElqN3RQSTBlYjZJN2NNTk9DVnJGREZTUml3R192MkE4a0puSU05azlTY1owM0FoaUI0dw?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 08:23:00 GMT",
+      "summary": "Motor Vehicles Amendment Bill 2026: What could change for drivers and vehicle owners &nbsp;&nbsp; The Times of India Road transport law overhaul: Govt proposes licence points, double fines for severe speeding &nbsp;&nbsp",
+      "severity": "medium",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-TG9oaWEgV29ybG",
+      "title": "Lohia Worldspace to invest ₹1,100 cr in Lucknow, Delhi residential projects - Construction Week India",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPa0FoaW9UMzdrRlVvNmtCdE5DX1U2a2lveGdaZkFCUmh6R0lIODNQT2RPUWlCRjQ5OVRsclV5cjl2Z3pyUV9iQzFlYTZYYnVNSDhMTDkzS0Uydk9xaTV5NzVsVjMzcUlvcGFHSFJrdkVDTkFHVng2X0lobl93dHZlYzFIWGx4cTNzWDNGRDN3eEE5NXdBY2NmVktlZW9mTGpKdkpQQWtUSGhmZ3NWZEJSTDFvUkxhRzVvS0l1T1hQLTJjSFJXa2dHeWEycWNkUVhIZlE?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Mon, 28 Dec 2026 07:48:59 GMT",
+      "summary": "Lohia Worldspace to invest ₹1,100 cr in Lucknow, Delhi residential projects &nbsp;&nbsp; Construction Week India",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-TmlnYW0gYW5ub3",
+      "title": "Nigam announces 2027 as 50th stage year at Lucknow show - NewsBytes",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQamV0WWM3dVYtZHpRVVBpTDVEcHl1a2JtVjRmTFMtVjE2MDB1M2hOc3NiT3JEclBHaGRlQU5obTBzaEF6Q2tRZk1uUUdsa3dObUVSWmYtUEVYdnJrOUVELVFrMmc4LWlpdGplTGgzOHVXZk94bzc3QXpqQmpDRUdfU2lWNEhhR2UtUFExdUR3NHY4ZWdkcTdsX2p1WW1sTV9LNzZZVFhpUGJPUFJL?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Mon, 28 Dec 2026 06:43:52 GMT",
+      "summary": "Nigam announces 2027 as 50th stage year at Lucknow show &nbsp;&nbsp; NewsBytes",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-THVja25vdyByZW",
+      "title": "Lucknow records a third day of moderate air quality as AQI reaches 162 - NYOOOZ",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2JqUzF2NC16bk5RSXRTR1JJVFRJdnFzUDNQMHBJYUxqcGo4dXplck4yZ0tkQ25TdWxsSWl1azloUlVUSmk2dmpBYmNQUVRkbVllS3M1ZlhqZVl5bWwtUEVMWTgyTlFZdmJuX29TNG4xZ3UyNGh1ZGp5d1V1QXFXSklza1pJLUUwRnQzb1RLMm91SjZyZ240YVNaMHdMREYyRXc?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Mon, 28 Dec 2026 02:25:34 GMT",
+      "summary": "Lucknow records a third day of moderate air quality as AQI reaches 162 &nbsp;&nbsp; NYOOOZ",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-Q00gS0FNQUwgZH",
+      "title": "CM KAMAL draws 3.62 crore applications across Uttar Pradesh — Lucknow - NYOOOZ",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOS3lDT0tDRWZ0UnA5VkJ3RjJIZVhIU0NVN2dUdUpZZS16VEZwbjd5WlhYV0F0aldzaDJnc2RtWFZXWFRGMklHVXZPTzJDSWw5akFXcDBMYjdqVUhMdVFDb3pMeVcxd2wtVl9BeXdEZUxHY3RJRzZDTkh4NHMybGF2YllOdS1HTnBJSzA4NDVoT3p6a3AzTWJvaFQ3SUFZVTRWSUE?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Mon, 28 Dec 2026 02:25:34 GMT",
+      "summary": "CM KAMAL draws 3.62 crore applications across Uttar Pradesh — Lucknow &nbsp;&nbsp; NYOOOZ",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-QXNwaXJpbmcgbW",
+      "title": "Aspiring model ‘pushed to death’ from eighth floor after party in Lucknow - The Indian Express",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSkJIUElvbWM3a3pld1psOWZ1djFTSVpsVjVaQ2NEUDJwLWZGUWhBSnZHbDBSNW94Q2FkanlwYm9fNHlTZ2x0ekdsbV8tZ041S1pka3JaZGY3VE5Xb3duVkgyRjRxTW1sSUxVQ0lVRUpoTmNfakdXQWU3aWpZc3h1VGotZnliVnlaS1l5UXZraEJEdFVKQkYyc2U4Y0poNG1WbEl3UEJkR293OGRXWnItVHgwRmk3NTVaYWN0a0FwWdIBxgFBVV95cUxNUXFXc0MtblU0ZmZrcm1ZTXJSQlpta3VxM09MWnJFWDFmdWxrb1pMRGJpdWxnT2ZIVVhTYjJSdUNKS0Y4UFFVdUhGU1R5NGpCX2lJeHhBaXdINmpYRVVPMG5WWkJqSnRWWkFLaHFmVXJFZkJRSklpTnhvTmhQUTltUzJGckpWYVNTVjkwZE94SkNEdFZfZTlGWkpwdW9ibmw2SkpuV0l5cHVwVGQ5bHRYSklIemx4SVhUVllKNzRJVHVmVG50T2c?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 22:58:00 GMT",
+      "summary": "Aspiring model ‘pushed to death’ from eighth floor after party in Lucknow &nbsp;&nbsp; The Indian Express",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-VXR0YXIgUHJhZG",
+      "title": "Uttar Pradesh’s CM KAMAL applications exceed target by 21% in two weeks, rural women account for 82% - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNUzJDRWFmX2VBT1FzNlNLYW1IckhqVXVaODlXcEF2Y2dOUkx6MF9waW14SWxYM1FNQUd2S3ExNUhYSUx2WnJJTFplMmg1MDJndTQzYlVPM0Q0UjVBX2JfQ01mX1NGNjd1cEZLdXFmN2NTdm5pUHdNOVdHRkQtSkhpQ3RlV3A3R21rMjNUdVRGYkpfU1M4Z1dmVmFFclNGSDBJSDNqZnVKMjM5aEFTUVRKQ183eGV2Mk1xTDJ5V3VoRXFNNjk5eERqbzUwX3dzSVFOaU04VThkNXJSYnF2cHg5d0x5bklJYmNUZk5yNjdGc3hwU0h5azA3a3RZeE1Edmdk0gGGAkFVX3lxTE8wVHA5dTl4M2d5Z3ZNX0lQeHpfUWsxM09aNS0ySGRqaWxLOE9RcmVuRVZGaWY2YWJYUkdhbHpDc0lPU1o5RTNTRzh1UGh2bWdONm1DUVBWNDJCeDR3MjVTbTE4UXZrcWYyeDJxdy1kS1l3LVZBQUJmbjBFZkU3cUNNTW5VOHotenhmTHgyV19pRHVtbzJHWGxfRHp2TElHUFpLVTZNSmJIbC1rRm43Mk14d3BVamtPY3FvUUZuRUZvSGFlNXJoVzVZZkxleUw3T3l0NXg0Z185QWNxR1BuRXJXZWVBUGd3NXE5Y0E4dmt4S0daNWx2VW1iRlhYeVpqUGkzN256Umc?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 17:44:00 GMT",
+      "summary": "Uttar Pradesh’s CM KAMAL applications exceed target by 21% in two weeks, rural women account for 82% &nbsp;&nbsp; The Times of India",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-VVAgZ292ZXJubW",
+      "title": "UP government plans to build biotechnology museum In Lucknow - The Hans India",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSHQ4UTloT25qbFdaTmVZTkQxNVJDNkhUSFhxUTVTS3NTUEgtXzRGWVJBVkt5elNDNDRnRklTbElvYmRJOGcxdkR1S3MyaTM2LVBhUlNjS3Utb0pkcjAxN0VneDVCazJoeVlMMm5xc3BOVVlsQmFYMXVSUS1rS0dKclQtVUYwRVQwYW44QndQZGFSSTRVcG10bUNxRzdLdWxEaXB4OVBNOVpheHpXdEtJbNIBtgFBVV95cUxPMkNfM29vRTRqRGNMN21IRlhGM01LVzRJbXhnVXhLTU5IMkFreHJHU1BWdHpkWTl1U2RIYzIyeU5tMi1XR1g3bVk2WGhUclJqZ2d1dFAyd0gwZnVZUXJQd0N4Umh0VWtSWTRVdnRKb0pyV3Rxek8xcFBKZzlqZllvalN4U21oenlkblRuVV9tNXNKLXFHTG1BYWJnX2FLWVJlcmJhNEtRdjQtYnVsTlp3cjJERUhndw?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 17:18:50 GMT",
+      "summary": "UP government plans to build biotechnology museum In Lucknow &nbsp;&nbsp; The Hans India",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-VVAgdG8gYnVpbG",
+      "title": "UP to build world-class biotechnology museum in Lucknow - The Statesman",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNODQzXzR4QTJKd24xdmllYmpXZ2hicnJMd0lWWWRvYTRfMkJ0eFpkZlU2UnhNbU0zbDNCT0tCT2hoSGZTaVZRclFlcUI2MFM1enJjT2ZKcUE0aW5BcWlCaEtBYUIyMXVIZUxyOVB6b1NINzQ1WEUtNDJ2UFBPR3ZnZVh2NFNORTViMEFWZVdlRDRrc2l2dVdNa3hGRTRKRUhvaEtHbzByRnI2MTg0M0t6d1FuVlBud9IBuwFBVV95cUxNMGZoTkQ0UDM5VnY4RXQ0c0p6d1AxWFA0VUM1d09vQ1l3cmdpNTRXckkxSng5eEhmWUFRLUREWTJmWUxxanVET0FkTnRwMTdWOWxtY3JFRXVPeVVBaV9QMUZIRGpySm9Fa1d2cXZhM1NabUJWMWN3R2JzbEltamVIY0ZRc0RzVXZyNHZEWDVrODduNlJyMWdDNVVEdDNYbGFSQ2E5VTB3eUljaUxjaXJ0Q3g0TVZTWERsdmxj?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 15:56:00 GMT",
+      "summary": "UP to build world-class biotechnology museum in Lucknow &nbsp;&nbsp; The Statesman",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-J0ZpeCBhIHBsYW",
+      "title": "'Fix a place in Lucknow, bring Akhilesh along': Owaisi challenges Rahul, SP chief to debate - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPR2ZhUko1OFpfMW1MTWE0Y3ppQW1nbHZ6MTNseGpXZUZzRGg4RjJTWjY2ZWpOUmxXaWNEeXotRnFNTlpCUGVwV3l5ZXoxQTFxV21XNmVfRmdQUnQ2TkVOMmZ2cUE4VUY1Rm9YN0c4TVJJRVd4eDB2ZVljR3JmSFlQYUttX3NqZXI0X0tmdjk3aE90R2ZqNG1zLXkzUm1mdEludjhXdGFtd2MwdXR3TV95MnhWOGZVbWNsWXE4MzdNbUFFTU8yYWRHTk9CY0NvdzRvMmhXb1hxVDRleUpxbHV3VjFHb2JKdm1ZYlHSAe8BQVVfeXFMT19PSEZYXzFmNHdWZEdUT3czVkVYOTMxVkROSTA5VWhmaGJpNVQ4Tm9CR0R2dzlEalBNTGF4eXY5cU5MclR6SFlLOHZ0OHdUcEtEc3pVOGRoNDVTQ090RUdCMnllTk90YXlYa09HMlExWEl4R3U1dlU1a05Sc2lqaWlPWW00aFdIQzAzcTZNY1VwSTVtSjg1ZEpWVUlNUkw5bG9ORHlMOEFCdGE5VDdkNWltRFd5UmdWaWpQWEozVFpoMVlWN21vdGVHWFd3S0JRYU1CQzlBZGdYbzFjQTViaUE1XzZ4TFlxbndYUFpESkU?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 15:39:00 GMT",
+      "summary": "'Fix a place in Lucknow, bring Akhilesh along': Owaisi challenges Rahul, SP chief to debate &nbsp;&nbsp; The Times of India",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-VXR0YXIgUHJhZG",
+      "title": "Uttar Pradesh plans world-class biotechnology museum in Lucknow - The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPR3FPM2RQQWUxaVFFY1prOVBhdXVoWEV3NExPbjRBYmlsSkJKend5LUxtYWJXRGY1dERiRXFjVFBfODdocXg2dnFxanZhNnJGTE1YVGMxbFI3UHZ0ajdwU2FHdjVZOVNVOG1tSHIwY0ZyVTdTMGVQN215UWwyYU9CaDQ0M25UZUlLWjcyUVJKcTJjNmxBaXlER1A5VXBRRzhLREptUTBxODVSUlFMc2FBWUFhdTkwZU5pcU1QTklFQ1lXU3hveDRn0gHMAUFVX3lxTE9Gdm9obDJjMndNXzVlWUs1NWctUHAtbUFwRVJ1ZGEzY082bEcyX2lQQXZ6eWNHS3UwVkhGcGdrSkZNTG1uOW16N0I1SHlUaUlINVYycEtFUlFqVWJKdm9oRlAxOUtNNHc2RlRZQVB3TGFzVHozUVBjaTVjbWFaUnBnNmdESUVnclJheG9mNEFfQ1l0LXlnZjRIRU5tMGpqamFnS1BGVjJ1bXJVNjJOU1BnXzlIYURiM2VsbDZpZ2E2eS1GT3pzVllMM3hRQw?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 15:26:59 GMT",
+      "summary": "Uttar Pradesh plans world-class biotechnology museum in Lucknow &nbsp;&nbsp; The Economic Times",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-TW9kZWwgQXJuYX",
+      "title": "Model Arnav’s death probe in Lucknow: No signs of accidental fall, postmortem reveals 11 antemortem injuries | Hindustan Times - Hindustan Times",
+      "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQOWY5NEdEWGE0bklHX0piNnd3QWJiN1FfWkd1eHhtR1NxM0l6Wm55MWRuVVByaThLcGVLOFRmdi04ZE82XzJVM3Y0aDBJdTdBVlZSUzItUU80WWl3TWNHeE50RTNRR3RaNjk3Und2QzBQVk0yZlg1NTRmaEpwRTJPTkVPdWpXWU0tZnRpdWd6RUkteENaXzQzMmVMYTV0MUJwT2pCR2VSUlpRenVMeE5rR0Mwd1ptUkt6azExQzVWbnB5b3hHbFN6NXIwUk0wV2JlWmh5eGhDOURZZ3BlVV9GVWt0SHNNNjBfbmZrUUQwTVdDWWk3RGZiZXh4STU0Qm5nV0l0VWhaTUlMZ9IBjwJBVV95cUxPT3pSMnJaNEQ0dVBoMTF5R21kSmtJemhiNlM2dl8yQ2xGSExGdGdyN005R1dfbkZqMFI5d1NHd2xHSGhMcDBwTVQwX2JzN3NfTXMtNm01WWVKdVZ1bXlhcm41ckNOYnVaVE1JZDFoX2ZxTDZKelhYMVo1XzIza0p3UFlwaVJoSjhmQmJTQ0p5cnpiX0lmbzBtRGNQVVZIX3JTM2E1Yll1Q3pLckxXU1VLVVhvOHJoUkhCTzVNWGtIQXZYS1B4N1poRHhWTmxfS3pHRG9xSm05V1A2c004SW8zVmxJMC1KU25QbzlQOFNSazJSOHVOZFpCWE9oRHlseHFTX2ZaRzh6eVVPSmxmcVA0?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 14:26:13 GMT",
+      "summary": "Model Arnav’s death probe in Lucknow: No signs of accidental fall, postmortem reveals 11 antemortem injuries | Hindustan Times &nbsp;&nbsp; Hindustan Times",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-QkpQLCBTYW1han",
+      "title": "BJP, Samajwadi Party announce MLC polls candidates in Uttar Pradesh - The Indian Express",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUWNsMDR3V01xVEk3em9WYXdiaFZiYUhhNWk1V1hvTTk2MlRnY3RId3NjWVRIeUM0OGNGcFNqaU5TT1hsdzVuX2xZU0d1MVl6VkRwc2kwaGpIdjI5RDVtbU5DdHU4ZVFkV19HemlYaXRITHRNMm1oVHkwODZWWTlpQ2xnTnZ5RmRBVWpFd3BodUVPWDViUWZnR3ZUYlVIUGx4VDlxSlVrR1pDUm1xQjZGcG1iejRHUjZGWGZRZDJodTZmRlXSAcoBQVVfeXFMT2RYUlJnUUlTQ3ZNVXVDZ2ptdFlnclNyV2hFS1ZsQ2EyMFYzOFRnYkNWWURhZ0h0all2YlNyRWdlYU44MldYcHdQOVV0R19XUWlhckRqWFNkMFRLNGxSMi1POEVYdEhyLWZuMVJaaDdpaEhvUVoxM0FwcTBIbGpXQ2E0a3BFdnFkejZlTmlJWGZVeGE0bk1kNzVPNURMMktDWGVUZ01zMXZZU2I2ZVNBelZwcndHNW5QOEdpZmdUTjA0T1BJNVBXX0N3dw?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Sat, 26 Dec 2026 23:25:50 GMT",
+      "summary": "BJP, Samajwadi Party announce MLC polls candidates in Uttar Pradesh &nbsp;&nbsp; The Indian Express",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-U2l4IGFycmVzdG",
+      "title": "Six arrested for murder of 28-year-old man over financial dispute in Lucknow - ThePrint",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPbnJyTzR4cklGVEJtZ1F2RTU2MzIzbUkzd1NoeDVVMnA4X1h6RFVvN3lieF9nTWp5OVhlazVqMkVfcXBIVnV0aGF1RUxNTlQ4TFFSTTljV1lfU0E5bWNOSDBHYjdxNF9NYlVXTmkzQnR1VlpDZ004MDBPZkxHczJZT1gzM2o1WFlpb0swWjA1a3FiMHBvOTI1ZlA1RktrSlR5T1laX0FkZWxSV01tV2l5btIBtgFBVV95cUxNaURpajU2aDBRd3dkVXNQeG1iZWY0Z1ctUDZUWDJ2ejd6LURrVjRwZ1VOb0dPdzRTcTdXcmZoVTY1Nk9wMlZISWs5d1lMSU5MX05MZEtvTU82ZDFzZ3RaWnc5UDQxWGZBM3hubUkyQmw4c2dNeU9HTnFuR0JpcC1KMDFudkszSksyeERkaThOU1RhSEhxTDVzMnFqN2ZPTXpZLURwN25uQTFlNWQyTTNjdW9kd05BQQ?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sat, 26 Dec 2026 16:49:18 GMT",
+      "summary": "Six arrested for murder of 28-year-old man over financial dispute in Lucknow &nbsp;&nbsp; ThePrint",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-THVja25vdyBDYX",
+      "title": "Lucknow Cathedral Draws One Lakh Visitors for Christmas Celebrations - Catholic Connect",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOMGNZOGtmbDdFNjUtX3pYay1SRXpXd2RYeEZaTnBNTjA3VGFOcVVud3hRbFpPWXQ1QmxmSXM5RHZ0TW1jUi1xU01yeDlEMGFxUnVQSjZ6N0h1ZzA2SzZId0lTdFprcG51MG5RYUt6THhIaS0wQXFldjdPVV94allZd25jQ1FzVHlNMDNoTUpjd0dKeWdKRXQ3bk5hWEJDQ2RzNlE?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sat, 26 Dec 2026 16:23:02 GMT",
+      "summary": "Lucknow Cathedral Draws One Lakh Visitors for Christmas Celebrations &nbsp;&nbsp; Catholic Connect",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-R2xvYmFsIENhbG",
+      "title": "Global Call for Justice Over Vishal Singh’s Custodial Death and to Scrap NIAs Lucknow Conspiracy Case - TheWire.in",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNQmtSZVZzdVRJSXJFUWpham1jaUJmUWhVNHJnaWdzUnc1NExVZzZrTWZQR1Q2a05ZeWJEcVJBMUZLZmVTWGl6QW9pdEdteHpFSE4yWkRlbkc4a3k2XzFUUXNnNXR0T1NtNXg1QlVRNm14RTNxQXd4VkthMXg5RXZ3WVRacTY1NWcwUUItZ2RxUGRDQ1FKbWRpaWNIaFdwZTV5U2dsOGVUNTM2VW9UZFNrTGZMMVNNS3dzdHdHSnhhNjEtcDVo0gHXAUFVX3lxTE9FOV9WYkkwMGdYVU95MFRVcTdoNkVnQnpxcno1Zzd1WUpLRmMxY2U1WC12VUpjQjJTZk9kRHcxbTNYbFlvR191UGw2NVRKVGcwMHpMWG9xYldwUF9GS3Ita2t0QjE1QmxNVmJ5djM3V3Zkc29VRjg0RVh2U0M2WE04Tzd0dllhZFA1VDZ0ZzFMcThmYXhacF9CY1BsT01ucWlDZmlBdXdmUm0yNGFiSmU1Nkk1YWNCcVg3SjZieWtwMGNGM1hHWmZEaXNXcGJCb3JqSGJkbmtR?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sat, 26 Dec 2026 14:07:10 GMT",
+      "summary": "Global Call for Justice Over Vishal Singh’s Custodial Death and to Scrap NIAs Lucknow Conspiracy Case &nbsp;&nbsp; TheWire.in",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-THVja25vdyBtb2",
+      "title": "Lucknow model-actor Arnab Sharma found dead near staircase after night party - India Today",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPVDBJbXpNN0dlMm5sTUpGVU5wZk1jalZZbGM4QjNjbDZGelI4RE9OdHE0WDRJajcyRERLZDFaNTVDOE1sSDZqRzBUMmRxVTZQWXRLTnpoWlVld3hYZWxVUFRXb2VLVGJsVXZxY2tpazFoeGhPclJtVnBpQ0RxX29iUnVJdkxGSWxwQ2ZFdmxHbTNQUjlGSWRKcnpmTGNKNVpBRXJyQUhabDRFTE5LTmxoa2N0NFhlSlBYZWpOSUViRHJKYWhMZ25vMERVSEVVZXBZUk1FZS1IUdIB3AFBVV95cUxQRllsLS1UY0tjMDJJTXBZellrWHlYYTg5emRuS21YZkgxdWIxLXZYX05qZWVvcG9fLVFwTlNtVlNJMGJ4R0g3SHpLeHpMcTRqZWRVN2swWmdaeFd4T0c3c0Y2SEg1RUVDYW1XU0RLVzJ0akZGeXVQRXlGWVFfYnBFdmN0bkZUSkR1WDkyTkJUeTIyR1U4TU5fT2w0b0I3c0FUT0JpbVR3RE53a2JaU1hNR3E2VHc5Y3hWZ1RiWm1OOGdzanBHLXBHdXp2RjE2X01yZ1l4ajl4XzEydl8y?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Fri, 25 Dec 2026 15:07:45 GMT",
+      "summary": "Lucknow model-actor Arnab Sharma found dead near staircase after night party &nbsp;&nbsp; India Today",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-RVQgQnVzaW5lc3",
+      "title": "ET Business Growth Summit heads to Lucknow to explore Uttar Pradesh’s next phase of enterprise growth - The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNeDBnNmhINVFseVhqM0xSV2lLLXRTeGFoZy04UVNLS2x3QXoxRXFSVUwyazRWdmVIVEFzMWJZM0pLYVZoV0lFWFBWbVNjUVBCUGUwaXgzS0lKSDZrSkhGeEw3VEZNbDd5RkNRR2JQUjJ2b01TS1dTQThzYlZGNVJVYVZOUm5rN1I3WHk3UXNwVzYxd1pWMlJZb0dvcFhjY0ZiVnpINWdFVk5nUnR1RlJiQmV1Z1ZJaXczUU02QW16Wjd4Sjk2Mng0Y0JZUXhjMUlzWWpSaG9EdTJKOE5DWGxJblpnVVYwNkRzb3fSAe8BQVVfeXFMTThwZjYtNmdwMXBzbVh0NlJJLVF4OV9lRDZEM1RTNUs4RjkwUGRPY2FkZW9vUzE0b3QtaENDRkRDck5Eb1hweTBudl9KUGNtWU1xNWl4R0dTSE5vYlhOR2NUdlliSFhiM1drN29IMkpGbWhEUWNpbXVxVEpCMnlqYjMtRjFHeklNSnpMME1XWnlKUC0wc0ZfcEZjSENYVGhzS2JoQkdRVkJ6N3dLMlNCQjI3M0daSTQtQTBXRDQxMDZLSGVqS3otTVQxNjMtOUw0a1gtclNYU2JzWGtxZVExWEZUR1hlV3NjSkVEV3hJNlU?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Wed, 09 Dec 2026 08:00:00 GMT",
+      "summary": "ET Business Growth Summit heads to Lucknow to explore Uttar Pradesh’s next phase of enterprise growth &nbsp;&nbsp; The Economic Times",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-THVja25vdyB3ZW",
+      "title": "Lucknow weather forecast for India vs. West Indies: Chances of rain, average temperature for IND vs. WI 1st T20I - Yahoo Sports",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPVjY0YlJCczJDamtzX1dvTU9WeHZmakdJcUVVdFFYUndUbEZNVU9rSUdQTC1DanZjQk00SjB3akpFeW9IbDA1ZENtZUlOUGpQN005Smlja1ZJa1F2azc5elFYdW9YNGVMeG5iNEE2RS03VV80QWtfTmM0MGp1bnRPdVE5ajNqenI0eWc?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Mon, 05 Oct 2026 07:00:00 GMT",
+      "summary": "Lucknow weather forecast for India vs. West Indies: Chances of rain, average temperature for IND vs. WI 1st T20I &nbsp;&nbsp; Yahoo Sports",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-VXR0YXIgUHJhZG",
+      "title": "Uttar Pradesh CM Adityanath launches two mega housing projects in Lucknow - Business Standard",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNQUtTX2RFdVdwbVZmSHBwQlplVEpPT29XMnJFY3U3ZVpBX3VSZTBGbnZGbnNhbGZDLTdPTWJFb3F0Ym9iZnVWYTNBeFZpdWZYYTBEZm5DZHpXZHlyTTJIY05fdUd0Y3lQa3h2LVNKbF9EVDdQQUtIWkR6RE95Sk41UWlCc2RLSmh4c2VZWVFpdVFNUC1NNnloUk5FQUt5XzJaeXNZaHNIREpuRGV2M1YwUmhJVWxDUTB4S1pNVHViUXBnZFlVZUJ0X1RXanhIVmh0NG02WmhXcWEyNHZXeGJ3RHJxb9IB6AFBVV95cUxPc0RQR0RrZTB4VXZnUnhXWTRfOURNbkVGcTRYMl9EbjVCOFJHQmxIT3AyQzYxVklHemR0QjBGVHI5a0J4a3hnZHlpRS1kX3ZmR2JNTXZzUUUxNFBDTEZuQndXeENzZWUxY0VWRWM4UXNhZm5kYW9lSnlnaEVpUUNEbmM0dUh5V3lyeEdYTXlfT3hLd0xGc1RCVTFWdmEtX3VaeTJMZkJfWnV0WDBkSUVsYk4zRWZYOFcwNlJfbGlOTENJUno5WEdtMGduLUtyOEVVcXJlOE55cUdhcWhlUm9mYWNERXZMVkpP?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Thu, 24 Sep 2026 07:00:00 GMT",
+      "summary": "Uttar Pradesh CM Adityanath launches two mega housing projects in Lucknow &nbsp;&nbsp; Business Standard",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-THVja25vdyBmaX",
+      "title": "Lucknow fire: Inquiry ordered after building fire kills 15 in north India city - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5GTFFkN3dxTFpwenloUld2ZFMwSkFkbXNpSTU1ZWhpTUVEcjRyenVNNVZpSjNuZFFtTloyTjN1aFJOTWJXTlY0dFJUVVNTd1RtbW1STFFOUWFzUQ?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Tue, 23 Jun 2026 07:00:00 GMT",
+      "summary": "Lucknow fire: Inquiry ordered after building fire kills 15 in north India city &nbsp;&nbsp; BBC",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-VVAgQ00gWW9naS",
+      "title": "UP CM Yogi Adityanath and Union Minister Dr Jitendra Singh jointly Launch New Regional Meteorological Centre at Lucknow - Press Information Bureau",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE00SFQ0MlluSVp2ZjIzbFFld2RIRlNmYWY3V0czNFNGZk9xMExVU0tEa3kyVUJDVzk3TWc5WWNRb1hVZnNXRjFaWExxR3pXRFBaX1RNWm9CTFZmbktRWTBtR0VqUHBmeXpF?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Mon, 08 Jun 2026 07:00:00 GMT",
+      "summary": "UP CM Yogi Adityanath and Union Minister Dr Jitendra Singh jointly Launch New Regional Meteorological Centre at Lucknow &nbsp;&nbsp; Press Information Bureau",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "india-UmFodWwgR2FuZG",
+      "title": "Rahul Gandhi says Adivasis are India's original inhabitants, objects to calling them 'Vanvasi'",
+      "url": "https://www.thehindu.com/news/national/rahul-gandhi-says-adivasis-are-indias-original-inhabitants-objects-to-calling-them-vanvasi/article71865109.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 18:14:15 +0530",
+      "summary": "Rahul Gandhi alleged that the BJP had introduced the term 'Vanvasi' to describe Adivasis, arguing that it reduced their identity to forest dwellers and obscured their status as the original inhabitants of the country",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-VGFtaWwgTmFkdS",
+      "title": "Tamil Nadu all-party meeting, chaired by CM Vijay, adopts resolution against Mekedatu",
+      "url": "https://www.thehindu.com/news/national/tamil-nadu/tamil-nadu-all-party-meeting-mekedatu-dam-cm-vijay-chennai/article71864177.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 18:12:02 +0530",
+      "summary": "Speaking at the meeting, DMK leader Udhayanidhi said: “Let us remain firm in our stand that there should be no talks with Karnataka.”",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-T3Bwb3NpdGlvbi",
+      "title": "Opposition condemns Murshidabad SP video of threat to ‘encountered’ truck driver’s family",
+      "url": "https://www.thehindu.com/news/national/west-bengal/opposition-condemnsmurshidabad-spvideo-of-threat-to-encountered-truck-drivers-family/article71863898.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 18:09:17 +0530",
+      "summary": "Congress calls the SP’s conduct an arrogant display of power; Mamata-Trinamool calls it “shameful”",
+      "severity": "info",
+      "regions": [
+        "China / US"
+      ]
+    },
+    {
+      "id": "india-U2FyYXN3YXQgQm",
+      "title": "Saraswat Bank’s digital banking services likely to be restored by December 28 evening",
+      "url": "https://www.thehindu.com/business/saraswat-banks-digital-banking-services-likely-to-be-restored-by-monday-evening/article71864217.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 18:07:37 +0530",
+      "summary": "The bank had suspended online and mobile banking services as a precautionary measure after detecting a cyber incident; it says no customers have been affected",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-V2ludGVyIFNlc3",
+      "title": "Winter Session of Parliament Day 5 LIVE: Govt labels people 'dimagi Naxal' when they refuse to give up land, says Rahul Gandhi",
+      "url": "https://www.thehindu.com/news/national/parliament-winter-session-lok-sabha-rajya-sabha-live-updates-congress-bjp-tribal-rights-narendra-modi-rahul-gandhi/article71863791.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 18:05:41 +0530",
+      "summary": "Speaking during the Lok Sabha discussion on tribal rights, Rahul Gandhi said the term 'Adivasi' recognised them as the original inhabitants of the country, while the use of 'Vanvasi' diminished that identity",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "ai-VGhlIHllYXIgQU",
+      "title": "The year AI broke our faith in the written world",
+      "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "source": "The Verge AI",
+      "bucket": "ai",
+      "pubDate": "2026-12-28T07:30:00-05:00",
+      "summary": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you've never heard of, and magazines you have. Publishers are pulling books whose authors have been c",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "india-S2FybmF0YWthOi",
+      "title": "Karnataka: ‘God’s cattle’ from parched Chitradurga go looking for greener pastures",
+      "url": "https://www.thehindu.com/news/national/karnataka/karnataka-gods-cattle-from-parched-chitradurga-go-looking-for-greener-pastures/article71828209.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 17:54:44 +0530",
+      "summary": "The herders belong to the Myasabedaru community, a Scheduled Tribe that believe that their ancestors return in the form of cattle",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-TW9oYW1tZWQgU2",
+      "title": "Mohammed Shami joins RLD as NDA eyes Muslim outreach in West U.P.",
+      "url": "https://www.thehindu.com/news/national/uttar-pradesh/mohammed-shami-joins-rld-in-jayant-chaudharys-presence-at-his-native-village-in-ups-amroha/article71861581.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 17:52:32 +0530",
+      "summary": "RLD chief Jayant Chaudhary says the cricketer had been part of his team for a long time and that a formal induction was unnecessary",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-U2hlaWtoIEhhc2",
+      "title": "Sheikh Hasina Bangladesh return LIVE: Awami League headquarters in Dhaka demolished; Hasina returns to Kolkata | Hindustan Times - Hindustan Times",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPTXRvLTU2R3RpYjJCUTRTdWZ1MVNGQWNFTWRVYmZLTDVVNnExclZkVk9wRU9sc1VyOWpQeUN5bEx1NDd6X3p4aVVxYWFuckxXZTlZR1pieGZWX0NESjBLMC1xTXN1Qld3VXpqcTlZMVplczM0TzhQNDFETEZ1MW5jSFNlWE5udXQwY2llZGR6MFl4WkxzbWwyQmI4dVpEbGFPV1N0MC03YUhGZW9wTEVnWDdJSml0ak9kM1RQS1dUWXcwejRhSHIzXzhOZmxBekhJYjRZRk1oOEowVVd1UDFYOGQxWkJCSk5WRlpUTXJRU2tRTjB3QkJRcUVwWUtrOHdQaWxFeGlKd9IBjAJBVV95cUxQaVh1eHlvSklxUTJ5OHNqamhWNVg5RktNNklINGN1d01xQWprbDdRWC1EYVdwNjNsVzdzTkE1alVfdldaZzRpMnlLTEwyMFpEQU1wY3ppTEpadXdRM2YwMVRERlV1QjRoRHRoT1B4MUZCcWl3Q2dWSndiNU43U3BRM21PeW5ZcDVHYk9zNVVncFZsaEZHRmhMWDctRXpOOHhJbzYyV3VhUVJtbm5DOFNKR0dNd1VTazd5VnVKQVUzbm1KeVNlbjdSUGNDN2ltNkZDWjJ4dDNBVk85blNJTTY5T0V4VElCb2xHQTlRWnQtQ0NsTGw3c3NSZk42M0EyTDg3N2NQWGo1bmM4UElz?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 12:19:19 GMT",
+      "summary": "Sheikh Hasina Bangladesh return LIVE: Awami League headquarters in Dhaka demolished; Hasina returns to Kolkata | Hindustan Times &nbsp;&nbsp; Hindustan Times Bulldozers tear into Awami League headquarters &nbsp;&nbsp; Dh",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-VGhyZWUgYXJyZX",
+      "title": "Three arrested in Meghalaya coal mine blast case; toll may rise to 18",
+      "url": "https://www.thehindu.com/news/national/meghalaya/reports-from-assam-put-the-death-toll-at-18-as-rescue-workers-continue-search-operation-for-the-third-successive-day-pressure-groups-and-activists-demand-independent-probe/article71864518.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 17:35:13 +0530",
+      "summary": "Reports from Assam put the death toll at 18 as rescue workers continue search operations for the third successive day; pressure groups and activists demand independent probe",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "ai-VGhlIEFJIHJhY2",
+      "title": "The AI race to where?",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+      "source": "The Verge AI",
+      "bucket": "ai",
+      "pubDate": "2026-12-28T07:00:00-05:00",
+      "summary": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending extraordinary sums of ",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "global-V2hvIGlzIFJhZG",
+      "title": "Who is Radomir Saicic, Serbia’s new president?",
+      "url": "https://www.aljazeera.com/news/2026/12/28/who-is-radomir-saicic-serbias-new-president?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:40:55 +0000",
+      "summary": "Chemistry professor&#039;s decisive first-round victory caps change of power in Serbia.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "india-RGVuaWVkIGVudH",
+      "title": "Denied entry to Bangladesh, Sheikh Hasina says she will attempt again next month | As it happened - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPV2kzYUhaY18yUFdtQnBPcS1mU0EtakJpTzlrTFk3RTlwSGl1ZDRpdENVbnh3YUR6Z3JEYm95dURPNHFuM191N1FtcGJtY01lNGNIMDVMd1M3QmdEeS1JNEhWQWRQZGE3N0ExdTlYeERLcXFFZ29CVVhUVEY2OW1PajRhZENyQlgydjJ5TXNyZHcyWkcxbDZOSWxZeVRPT3NQLWx3alRuQ1dtMjFKM3pDVk9GM1lsLVVseWEwcHB6dG5PWTlIMkRBcGlQejQ3U0RjVGxZVXJkMWk5WGhpRUo0dHcxSno3NkpxRTFuTENpS0xleXpNQzU4ak1ROXRKYVRieVgzcG5sVWJEa0swdWRZ?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 11:14:29 GMT",
+      "summary": "Denied entry to Bangladesh, Sheikh Hasina says she will attempt again next month | As it happened &nbsp;&nbsp; The Hindu A homecoming bid and a U-turn: How the Sheikh Hasina drama unfolded at the Bangladesh's Petrapole b",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-RXh0cmVtZSBzbm",
+      "title": "Extreme snowfall kills at least nine in Kashmir region - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdGRGdzliTkd6REpoUi1aekFIVHlpZTJwdERrVXo0emxMT3RQV0xDcVA5VVpiU3dXNlRaUnMtTXRKUHV2WDF3b0c3NkZzcWd0NmJhcHdEUWpOMU0tYmFncjhKQU1MaThWQ3lQTVluaWVlejI5dVJwM014QVJ6WFNjM2s0WnIxRWIycXlGZW5Za2tGR0k?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 11:10:00 GMT",
+      "summary": "Extreme snowfall kills at least nine in Kashmir region &nbsp;&nbsp; The Guardian In Photos: Srinagar Under a Thick Blanket of Snow &nbsp;&nbsp; TheWire.in Kashmir snowfall grounds all Srinagar flights, shuts Jammu highwa",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "ai-TCZUIHNwaW5zIG",
+      "title": "L&T spins out NVIDIA-backed LTN Compute in $156M AI infrastructure play - Dealroom",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUWxrbl9LbGRlLVlKWHNhd2FlX184b2daZDNtcWR1OW9YWW42NFpmYi1wTDRZc09iaWhEV2s4aGVMSEU0TFdqNXN1WDJNT3FKSTd0Q2RIWURRSV9kWEgwNW1ydFBzc0xGMzBSWlVvRUpOTW5LU2xtNG54SWtnaUhGZm5Oc09mR1NyNGNlUzF3RVVWZ3FUeUZLbTVyazh3N00tV3hydW11Zw?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Mon, 28 Dec 2026 11:07:55 GMT",
+      "summary": "L&T spins out NVIDIA-backed LTN Compute in $156M AI infrastructure play &nbsp;&nbsp; Dealroom",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "global-T3VzdGVkIFBNIF",
+      "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
+      "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:58:53 GMT",
+      "summary": "Despite facing a death sentence, the 79-year-old leader has said she wants to return from exile.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "global-UGF0cmljayBNYW",
+      "title": "Patrick Mahomes inspires Kansas City Chiefs’ win over San Francisco 49ers",
+      "url": "https://www.aljazeera.com/sports/2026/12/28/patrick-mahomes-inspires-kansas-city-chiefs-win-over-san-francisco-49ers?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:29:51 +0000",
+      "summary": "For the first time in NFL history, the league has games on five consecutive days over the Christmas period.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "ai-J0FtIEkgRG9pbm",
+      "title": "'Am I Doing The Right Thing Here?' Anthropic CEO Asks His Own AI - NDTV",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPSE9kSVpIVzJ1MFVlaHRGbUxnSFVPMUxpSTUyZWxTbGt2bTFfSXYyT2pKN1B6enBKQXhWaDE0NDAtNVNUb0VWZXBwTzdTaTBHRXFXQmtTQ1lWTDBsRWZxalhFMU1QMVFZTmdmMk9HSWN0aUIyLVduUkJtd3doWS1xRzktOHBMSmFQdjhJN0VvclZNamxIci1sTnU3YkhfQXl4Mlpjb0pRTll6TlhXT1FTQTZ3VVVyUdIBvgFBVV95cUxOd2VHb2tlS0hlcmlFby05c2RQODVmQjBpNTVMUlEyQ01ucGdHUnBNZmZHZEFmakNLRE1sQ193TFg1UWo0dkN3emJwMjZQMHhvT3dfWUxIMnh0RUdxRW1iRHZGTHdyNk1yWXUwV1gwNURqU2xBclBzTzJBc0FQenlJN2djVXVIZXNMWjRTOWtKSHM3TWpnSFFSWnhGMW9NQmZrNTlrNmhIRkFvbUpYMHpFOHZ1VmVUVDJta3ZkQTJR?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Mon, 28 Dec 2026 10:13:39 GMT",
+      "summary": "'Am I Doing The Right Thing Here?' Anthropic CEO Asks His Own AI &nbsp;&nbsp; NDTV",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "ai-TCZU4oCZcyBWeW",
+      "title": "L&T’s Vyoma.AI launches LTN Compute with NVIDIA backing, plans gigawatt-scale AI factory - Fortune India",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMm5LMUFzeGlFQ2FVcElPVDlJVlhxUlFXOEY5Q1lHX3FFOEZhS2FuN0JYcGJDenNocWVKYWpYQ3MtdHdOWEY0UGlkZnhFRmlCNmVCSElicFJkdnFVS2pTTXZoN3pWMUMtcFpIRkRPTFRPeXpUSXk2OUZBV24ybG81d3NxNzcwMmZobmRSSFB0bXp0MTV2R0RaY052dzB2X2dMTFktdlRkVDhzRjFmX1ZWdEZxOFVPZEFEUWRBLVRwOWtMalFORGVjbHZhc9IB2AFBVV95cUxPVC0xeEFGZGZ3ZFcwbXd4bV9vUzJjcWlDVEJxeE9sY2VBRmY3TkhqTmNidDZFMnlhdWNzbG5Ea2JyUE9fYldZOXY2enlWMDFzWnhWVDdsVVFESmhNWWNlRXl3TFpjb3pCZ3B0UjJHZkwtMndGUUNEeXRfcG9xTUd1SjFXN3dxMUlIRjNGZ3ZfZThleXlRSEVBQm91SHZ2TEUySGpscHpUYmlYU0VpbDk3RVFrZi1NekFTZkhCc2tpVnpkOUs2dGdQZm81OXRYemRBanV0b1g1S1I?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Mon, 28 Dec 2026 10:09:55 GMT",
+      "summary": "L&T’s Vyoma.AI launches LTN Compute with NVIDIA backing, plans gigawatt-scale AI factory &nbsp;&nbsp; Fortune India",
+      "severity": "info",
+      "regions": [
+        "India",
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "ai-TCZUIGFybSB1bn",
+      "title": "L&T arm unveils Nvidia-backed LTN Compute, plans gigawatt-scale AI factory in India - ET Enterprise AI",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQQU11Y3NvejZVZzU0YXFoMGtZcV9JUmhfMWxBWTFMalB3cHJXdVU5MHBmbnpTN3A2d281VkxwTll6dm9hbVhveTRaTnMyOFRKY3FwSF9IdE9LYUpXRm1FZkY5UHZwb0YxUmoyUEtyaEhQclN0eXl1cFd5ZjUySUZMQ2VQZFBlUjdaN09XZ181OXpQS3FUc1FDdEt6ZTRBSURUM2N0WkVqUG5nalk5czRSYTRkUVBDd3NWSG5IdHBOT1Fla3pHZW4xT1pGSnVkcDFuSmhCTTdseHg1MG1fcWRwSmo2MUl0b2hsWXdF0gHwAUFVX3lxTE9xN1ZMTUFkN2dlOUJlbC14c28taTlZOE9qSzZPMnA5TnJEYnV1TFJkNFVDd09PNVpzVUxpVW41aUdHS3ltZWJfRWh5N0V5dUFVcnpPcGNJRE1YV0ZIOGNmMlNBaHRhR1lLNDRyeTBJTF9mbkI2REgzNXVYUXk0VG9XS3NPeGsxUmg1V0xEUG5BNTliWGpOMXl4RVlRdjBKcGJoVFRRaVZOQW9EdHhvczhlTWtDMlZWUlI2TkJrX05fTHdYY2ktWGd1emhGc0VsU3Q4VWhlV2xRVE5mUWJJSGczVC1IWTB3NjJSSWlOeUpkdA?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Mon, 28 Dec 2026 09:57:43 GMT",
+      "summary": "L&T arm unveils Nvidia-backed LTN Compute, plans gigawatt-scale AI factory in India &nbsp;&nbsp; ET Enterprise AI",
+      "severity": "info",
+      "regions": [
+        "India",
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "global-Q2hva2luZyBmaX",
+      "title": "Choking fires, deadly heat and devastating floods: 2026 in extreme weather",
+      "url": "https://www.theguardian.com/world/2026/nov/14/fires-heat-floods-extreme-weather-2026",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 09:56:40 GMT",
+      "summary": "People around the world have contended with unprecedented weather events and their fatal effects caused by the climate catastrophe After the world’s hottest summer since records began in 1850, the death toll from extreme",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "india-J0dpdmUgQ2FuZG",
+      "title": "'Give Candidate Names Today, Deal Tomorrow': Samajwadi Party To Congress - NDTV",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQRUdDR0xmYzVBc3R0ZEVFVHpDbDlEWUV2VWxxZ21nN1J2b21jRWRlQ1ZaN0xRLXNNTGotS01XVllVWnZVSHB4WklkNFVmWC1nRmMyMUNma2pGNlNsS09wYVh0VXViV3owZ0VpOVFpUFhhdVJVaVlQMVNBRXFwY0lyemgzMm5zSDRpNFFJQ01oWTNBc1ZPeGZrMXVxT0NfWFVDNnc0WnEyVEs2WFRjU0Y3NkhNNkhMa2hQb0R5Z1lxSzFEckdYQ0Rz?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 09:40:17 GMT",
+      "summary": "'Give Candidate Names Today, Deal Tomorrow': Samajwadi Party To Congress &nbsp;&nbsp; NDTV Congress explores Plan-B ahead of UP polls amid strains with SP: Sources &nbsp;&nbsp; The New Indian Express After ‘gaddar’ row, ",
+      "severity": "info",
+      "regions": [
+        "India",
+        "China / US"
+      ]
+    },
+    {
+      "id": "ai-R29vZ2xlIHB1dH",
+      "title": "Google puts limits on Gemini AI models to stop hackers from cracking internet encryption - Business Today",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPM0xXamhRMHFqN2hxQ2hDaWIyRkFmQ0xNZlFJWlZiZjRUUk5JaVBObnZWS181cUZ6YlFaVmt2U0tkTUpieUpHcy1aVC1LQTdKYzNmSmhTalBrRVJSYUtobGxwWk5meUZHSDQ4c2NyTWlYazlDMloyQXAwWjVOakpaMWJCcThpcXQtRlo3djNYUG9WVWo5dWlDOC1nb085M2h2blpDS1Iyd1k5QWZlbUpaVlZLN041U2VkTGVYT2FVWjM1TFdOQXdDeG9qbjUxeHp1TTBDc3Q3blBjVEFubm96cHAweV9PdE42V3hoa3VB0gHzAUFVX3lxTE12Wlh3cnFNXzN1RFA0TThRaEdTWW5tY2F1dnNKdDlOR0UxWTNFTVQtUEl0S0Y3eGNJeTIwQlBhYmhZdk5HZkZzMTc1S3F2UXZvcVFmNENhcUpGY29DcHFsM21uXzVaT1YwQzB0SXhVcXh4SGQxYzRpZmVKeVdIZlh1d0NxNVpTcmQ3RVJaWDZsY2lOUU0yU0FZUEtCZzljTzRocy1FajZLZm4yZEo5VTd0bmI0QmU5dlhVU3ZFYmRJZ1FNYlo5YW5CeUN0VXo0VVU5ZVJrNDJ4UFYyVjVsTWZFOHM4MWRZbG5tNVZnVzVCb2kwdw?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Mon, 28 Dec 2026 08:53:36 GMT",
+      "summary": "Google puts limits on Gemini AI models to stop hackers from cracking internet encryption &nbsp;&nbsp; Business Today",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "ai-R29vZ2xlIG1vdm",
+      "title": "Google moves to stop Gemini AI models from breaking encryption: What are the new guardrails? - The Indian Express",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOWdRRHp1UllnQktYOC1ZNkxUWTV1RkFsYUlMdURteUxzLWxLclJBMmktYzVLS0JvSm9idmdMSmFMMkh1R2JjRnVPY20yNmNKd0RaQkQ1M0xzSG1IeEdDcUNPOElvLWRhTVo1ZUg3ZHhIYnZzdUN5TzhIdXk5S2RIZlVubUwtRlV3VG9TTkhIS2lrTjJGV3lsaUtydDBBY0ZJM3FpUE5NeWZMZDRHdlVhaHJjbmptdlBreS1GMVJyTHVVZlh5dVZYTdIBzwFBVV95cUxQdFh3cnV4bjdWcHQ2c1lnaG1MaUxfOXdzQkd5UnpDVDNET2FndnJkeGlhYjdwZUJUWFdkV3NrVGlMV0ZXSmdEWWg3OFRGelVxU290RmZhRGxWVnRvWW4tRmdBWkkwWExrVzlFdXVoaExtWHprclFSWE5IUkstWEpOdHhQNE5MSVVNSnhXd3VXMXNzMWVKSHZud0dvU2NlcWI0ODJXc1IteWUwdHdxNW1iVVVtM3lHSkxxVVhZY0tJazhEQWlsb3FURjVzbzNTcVU?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Mon, 28 Dec 2026 07:33:54 GMT",
+      "summary": "Google moves to stop Gemini AI models from breaking encryption: What are the new guardrails? &nbsp;&nbsp; The Indian Express",
+      "severity": "info",
+      "regions": [
+        "India",
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "india-V2lsbCBlbnN1cm",
+      "title": "Will ensure Tamil Nadu gets its share of water without affecting Karnataka: CM DK Shivakumar - The New Indian Express",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQUm8xcHRRanJObTJleXc1akFHWHV4ZHhWVUF4WDJqd3VKWm9DSEptZTl3cklXRGpDcWtLZ01NNE02SFR6R3N1Z3doNS11Sk5rTVQxRER4b0ctTzJSMWtmMDZpLTlwR2tqXzRpVl9nc3cxMmFuVllQQ0Y3R19MZ3hnZThmRWpDOEd4UUJFa21mdmVldnEzNHhPZ3RYSVNNRUh5U082eXdRd3QyZmdDelE2ZFB0S09CdVY5Zl91VzUwTGhmQ1czd0EtYkI1djg2R0I1dXZ2YmNnYUctVmdid3ZVTk1SbWJsMjF60gH2AUFVX3lxTE9CVnUzejZrWHVnMjJMU0YwY0VjdVNDQXdaRHJBcFEwVV9ieWtHWEt2Wk4zQ3phN2lCa2dEeUpBUnpSeTJMWjZ1ZDc5YmFoMDNubU84WWlxajV3Z0ZnRFE3elN0OHBCMnhNTFozN3Y0eVVxMHlsaW1XNWNobFQxeGM4VXk0dkwzQ2dNMm5ZVDFlUVZoYWVRUXJLUU1nZ0hZNW5xOTItZkpzOVJSVzJxWWNZcl9tbEFRTFJtZWh5V1ZVUHRGUXI4SlU1UXFBV2xpc1U1RE50dmJ6Wm1hLVBlQUVOa1hId3NjYkpwNExwcE5Rbk9OSzd5dw?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 07:32:34 GMT",
+      "summary": "Will ensure Tamil Nadu gets its share of water without affecting Karnataka: CM DK Shivakumar &nbsp;&nbsp; The New Indian Express Tamil Nadu CM Vijay chairs all-party meeting on Mekedatu; Udhayanidhi against talks with Ka",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "global-SmFwYW4gZXhlY3",
+      "title": "Japan executes man who stabbed 19 people in a care home",
+      "url": "https://www.bbc.co.uk/news/articles/cv5yyewknr3go?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 07:15:27 GMT",
+      "summary": "Japan has executed two men, one of whom was jailed for one of the country's deadliest mass killings.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "ai-U2luZ2Fwb3JlIG",
+      "title": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips - NPR",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQX005V1RxeVlYNlQyT25JNkNzWlkxYm1MS0VydG52M01xekl4dnRXaDc2Q1VxcUFsSWdzMFRXNVRIYnN3UmlnbXhyc084ZTBRMFBPczcxSzdUcWNXT0xCT3dPSFVLSVJ2OVpQWXBKTFdSUjB4NDY3QjBfd2M2QUQtNWgwbw?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Mon, 28 Dec 2026 06:31:56 GMT",
+      "summary": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips &nbsp;&nbsp; NPR",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "ai-U2luZ2Fwb3JlIE",
+      "title": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRkJWU1h2S21zSXVwMjdHakptSTU5Rnk2VEN6Vzhab0o2Z05pb21Ya0lpZkEzdy03dzk1NjFHQVlULUxzXzQ2WGVSYmxuTFA1S3VwNnN1bnFlYmc5aHRwSXlNUllxV21YaUlmRTh3eHprOXRuaEJaUVk3SG5DZkhSbW8yNXo4Mmo3TDlFckM1YWE4SHhXT0ktSjVXMGU2Z3NmM19WS1FnRzc0dUhIU01xYXlQTmk?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Mon, 28 Dec 2026 06:07:00 GMT",
+      "summary": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips &nbsp;&nbsp; WSJ",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "ai-TCZU4oCZcyBWeW",
+      "title": "L&T’s Vyoma.AI unveils LTN Compute (LTN) with NVIDIA - Larsen & Toubro",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWmpjQlZYdnFvcmdad2hsRGt6Ql9ROVdPWThJNDB4cTQ5UUpoaWI4ZUszdE85YkpPdXg5Y0RkYWJTQXUzTG16Z2FiZGptaVY5SEV2WmdGbFFVa29DSkF6RmtNUkNrSF8xV3pkZ3lPTzIxQWwxSV9DUm05eWxYeWJPd25rOU1XRWYtNWRmY1cweXhLY1ZkZDBqQl85MXFaUTZveV9RZVVfVGlTQQ?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Mon, 28 Dec 2026 06:01:45 GMT",
+      "summary": "L&T’s Vyoma.AI unveils LTN Compute (LTN) with NVIDIA &nbsp;&nbsp; Larsen & Toubro",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "ai-U2luZ2Fwb3JlIG",
+      "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQ0lJMUZ2OFZWcEhxV09tNXpUamhmUl9MU21pT2dFa2R3cURqY0Q1U256bFRPV0V4cEdsOTBXTVpRd25HSXVuQ19telY1NnNaaUwxZjV5dkRjTlpGZXpYUWZ0a0tjYWg3VjQySC1sNHpvV1VOV1pnemJneXBFenFvSFdZQlU3TUxGZ0EyMnBxWm5DWGxKX3A4MzRCRDN4OTQ3WTZsSjF1ZFBzMEllQ2c?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Mon, 28 Dec 2026 06:00:00 GMT",
+      "summary": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling &nbsp;&nbsp; The Guardian",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "global-4oCYQ29udHJvbG",
+      "title": "‘Controlled chaos’: the South African spinners looking to take motorsport to new heights",
+      "url": "https://www.theguardian.com/world/2026/dec/28/south-africa-spinning-motorsport",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 05:00:10 GMT",
+      "summary": "Spinning has evolved from gangland pursuit to family-friendly official motorsport and international attention Tyres screeched as souped-up cars careened around the gravel arena, sending up clouds of smoke that covered sp",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "ai-TCZUJ3MgVnlvbW",
+      "title": "L&T's Vyoma.AI launches Nvidia-backed AI computing platform in India - Business Standard",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNQkl3SERPaFlFRTdleDE3NjBud2F3dWhrel9WQWFYVnNJclpKVE5DdWZqNnBUOWZtbENzanBvcndEbXllZFB6c2VzYU5PVldFOS1vQTdJanFsdkdSaW5FblB6TUhPZXp1NGtxaGFMbFZqTzNSMEZfeE1QVEFpQTVQX3g5dmZOTVRZaHJHbVJUMEx1Y2ZSeExKYThMeTZUQWVDcnFwb3hPRGhEMFpiYWlwTWFTekhzRzhqV18tTWNpUzNwTWc5NjF5SlBVONIB0AFBVV95cUxORmV2OHpOb01yNmRic1dQbGw2TnlQWUxfQUlIQjg2MXVXbVktYWVrZngzSjIxMnVjSWZVMTlYVmdTdTVOZjlOSUN1d2cyZFJLQ3hzZk5NNF9nM2JTekRBOHVTa193dU9SOF85M2x6NnA3S3JsdFdzU0dRbEdNNTl1VEs5X1NFVTNzZVBOWDFCUVFlWGwyX1ctOTdvTjNvcGc4T3NDRVU5eTBSejNuS0dpb090SmZMVUxlVy1lYUtfVmItdG5tdzlKZlJUS2xmWlZw?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Mon, 28 Dec 2026 04:44:47 GMT",
+      "summary": "L&T's Vyoma.AI launches Nvidia-backed AI computing platform in India &nbsp;&nbsp; Business Standard",
+      "severity": "info",
+      "regions": [
+        "India",
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "india-S3Vybm9vbCBSb2",
+      "title": "Kurnool Road Accident: Nara Lokesh Mourns Death of Six Young Cricketers - Deccan Chronicle",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNQ1lVMTV6RnZRZVJ2RnBqN0VMWVlUMFdwNnJhT1RkVGFYWjM1U3VSQ21CMk5DSFowOXNOOWhuNUF6WWM2TklpcXBHaTdGT1RCQ2RyM2hBZDhaMjBJREZ1c1poZmFGUnBuakpERG5OTVJCcnZfVUdUODEyVnFOVkdLbmFkODItU3RiQVdfYkdVcUJBYVpYeVFyNTR4ZDFtbG1abHh3cWg2dmxHTzlJUkRrTWtTVi1ZSDRLdXhNaWxCYk9KVXZrNjN1clJLZkRpWG5sQ2drQXRUNHnSAd4BQVVfeXFMUERWLU9jZkx0QXhWQV9KNlJnQmRBaHpPRTJCOWdqSmZSeEZnNXZybzJuT1ROcjNqWVlyZ0R0dWh4WExyZVlOVTFtdUhqV3JyRG54bWU4Y291ajYyb0J1czRnbEdtRVZTanY0NzZ6Nlc5QWZWRHI1TWV2THJEM2dfdnRHdFdnT2pSOEc2aUZBWGd4ajJacmtadWtfMDEyQUNVdFlBZFdtR1hQWEZnUG5CSXZXVDlSRURxa29NNTlZbkRISHltTHd1MGI5WjZLMGVvX0laa1FlREhrRURpSkJ3?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 04:12:53 GMT",
+      "summary": "Kurnool Road Accident: Nara Lokesh Mourns Death of Six Young Cricketers &nbsp;&nbsp; Deccan Chronicle Chandrababu: ఆ యువకులు విగతజీవులుగా మారడం తీవ్ర విచారకరం: సీఎం చంద్రబాబు &nbsp;&nbsp; Eenadu కర్నూలు జిల్లాలో ఘోర రోడ్",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "global-U2luZ2Fwb3JlIG",
+      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 03:37:58 GMT",
+      "summary": "The firm is under scrutiny over alleged chip smuggling and an ex-executive's affair with Jensen Huang.",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "global-U2VyYmlhJ3Mgc3",
+      "title": "Serbia's student-led movement declares victory in presidential election",
+      "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 03:10:33 GMT",
+      "summary": "Student List candidate Radomir Saičić secured 83.7% of the vote, according to preliminary data from pollster CRTA.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "india-VHdvIGRlYWQsIH",
+      "title": "Two dead, seven injured as fire rips through guest house in North east Delhi - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTV83b1hRRUdoWk9Sc015REFVSW03RUdWenpfazNGN2RucGJlNEFXdThsV3hvbVotNFZfSE5WUy05LW94dGRqTnFoT3VYbWxyS2hhRjRyWVd5SEctalBjVmE2c3ItcDJOWXRVTzd5emJORUltR3RTUl9OMzd5dVdOVkJnOG1KNi1WaGF1eWxidll1eWJVUDdVWGx2anA1Qk5jUE5udmdQQzl0VnfSAbIBQVVfeXFMUFZrLUNjU25IclppRlMwcGZJMjVIM0JldHlKQlJzTGxhenJySkZURDdOZ3JWX0pYMEZ3TU9HaTFzT2JOOS1xMVVRWnBQS2s2cjVGSW1PQUhGZlRfdENkMmlyTGhySkpPNkYybHhtYnFNQzVVMC1CUFUyODgwWEloYzBLclE5UnM4RXREREdFbHltY0FYTXMtbWlvdHVGeTNDSlRjSTdTY0RSWW1pZlhfcWM0QQ?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 02:57:54 GMT",
+      "summary": "Two dead, seven injured as fire rips through guest house in North east Delhi &nbsp;&nbsp; The Hindu Woman among 2 killed in fire at Delhi guest house; nine rescued &nbsp;&nbsp; ThePrint Fire at guest house in Delhi's Kab",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "global-T3JnYW5pc2Vycy",
+      "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+      "url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 01:13:42 GMT",
+      "summary": "Far more concertgoers arrived at the Ngoa-Ekelle military stadium than the venue had capacity for, a government minister says.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "global-UmVjb3JkIEhpbW",
+      "title": "Record Himalayan snow and rain raises threat of avalanches and landslides",
+      "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Sun, 27 Dec 2026 22:37:54 GMT",
+      "summary": "At least 12 people have died in the region in the past 48 hours, with experts linking El Niño to the heavier precipitation.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "ai-R29vZ2xlIHNheX",
+      "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "source": "TechCrunch AI",
+      "bucket": "ai",
+      "pubDate": "Sun, 27 Dec 2026 19:32:22 +0000",
+      "summary": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "global-QXQgbGVhc3QgMj",
+      "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+      "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Sun, 27 Dec 2026 16:48:23 GMT",
+      "summary": "Thousands tried to pass through small entrances at venue in Yaoundé At ⁠least 21 people have been killed and ⁠31 ⁠others injured in ​a crush at a ⁠stadium in Cameroon as fans ‌queued ‌for a concert ‌by the French-Congole",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "ai-RGVkaWNhdGVkIG",
+      "title": "Dedicated cryptanalysis safeguards for Gemini - Google DeepMind",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVG9qZUYtQzluUU43cndfNThqZ3pmQml1ZWpmRWVmMkFRS3FfeGwxb2RtLVV5QmI4bWthLTJIOGVtWTE2UlRhRDRHcFMzMlAzeWZ6eVBlNWxnS1gwMFVsdnpLUkJ1Z1dWVzFhRFF4TnpoZUJ0cEZXbUNLZ0RhamRwUg?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Sun, 27 Dec 2026 14:53:54 GMT",
+      "summary": "Dedicated cryptanalysis safeguards for Gemini &nbsp;&nbsp; Google DeepMind",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "global-RWNvbm9taWMgaG",
+      "title": "Economic hardship bites as Nigeria’s president ‘T-Pain’ seeks re-election",
+      "url": "https://www.theguardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Sun, 27 Dec 2026 11:27:19 GMT",
+      "summary": "Cost of living, deteriorating security and power cuts among voters’ frustrations under Bola Tinubu’s administration On a recent Tuesday morning, Sgt Sunday flagged down a private car on the border of the Nigerian states ",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "india-SGltYWNoYWwgcm",
+      "title": "Himachal records temperature contrast as Neri touches 25.6°C, Kukumseri shivers at -1.8°C; heavy rain, snow forecast - ANI News",
+      "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPdDltakRfSElBQkpDTUQwdUF6Q1NEWmNjeVlKeGtNNDZEb0c5WXl5UXVwYU56cU1fYWlBYVBTVXNKdXZPSm5QWG1EQ05ObndvZDQ4M1o4TzV5YlBBaThUOWp5N3Z2a19lWTZXZE9fZy1FdUNfb25SajJQcUhra2hGWTBwazBGb2dRUkdUV1JCWVQ2clNSVDI1LURCMjFBaEUwc0hVdmVPQm05V09pZHJ6Z2dRZDloTDIzelBRWXlKUEI5VFNKajNfX1I4cjNlMG1yazJ6eWlyYV9FUEhYV040bjJUck9KYl80ZzduTzEzVVk4Szl1NlJQX0s2LXNKc2xMS1VpYmlIb29FUUU?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Sun, 27 Dec 2026 07:03:00 GMT",
+      "summary": "Himachal records temperature contrast as Neri touches 25.6°C, Kukumseri shivers at -1.8°C; heavy rain, snow forecast &nbsp;&nbsp; ANI News Snow blankets Himachal, Dalhousie sees season's first snowfall; 252 roads blocked",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    }
+  ],
+  "globalHeadlines": [
+    {
+      "id": "global-SXJhbiBkaXNtaX",
+      "title": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’ - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOZlc4a0pERC11dUlsei1zd1l3VDZSRFZmVlBMYXk2RDdLR05JVXFBQUVqM0xmT0QyWTFvOC12aWVvR3IwY1ZuXzU0aWhoUF85Wmp4TzZKaGxhd1pKcGJSUUxLdzlkcEpNT3QzY2txN2l5bGphNm11M0xEOFZUUmJKSDRNTUpnX3JsRVNtRGVTZDI2dw?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:22:00 GMT",
+      "summary": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’ &nbsp;&nbsp; The Guardian",
+      "severity": "high",
+      "regions": [
+        "Gulf / Iran"
+      ]
+    },
+    {
+      "id": "global-V2h5IGhhcyB0aG",
+      "title": "Why has the US attacked Cuba, and what might happen next?",
+      "url": "https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:15:53 GMT",
+      "summary": "US strike on a military facility in Havana follows year-long pressure campaign by Trump administration • US attacks Cuba - live updates Donald Trump has said the US military launched a “precision strike” against Cuba , m",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VS5TLi1DdWJhIH",
+      "title": "U.S.-Cuba relations timeline: From 1950s revolution to 2026 strikes - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPcWE2d0oxZkJZRjF2MVBhcnI3Ym1PMUpuNlZEcHZJMTJhTjRPN0xscklNcVNGdW5sMlBzWmZXdlZpZnlFM1JXQVJqTWxHTjhWSEFhZXcxNUpqSHhXV09hdUxFY3puSkgtZEU1ZzhpeXNWSWtFM0x0QVBMRm9KRWRhV2dlVGRiS0xNSUEwakVMY1BhY3hKMUFnb2docHppcjlhYVA3ejU5NU5CamRDRmNRczZEbTNFczZQSjhTbjhxRFgxNDhabEU40gHOAUFVX3lxTFBtWFNIUTMyNFpTQXlPVVhXV3Q1SHRoMUhJZV92bTF4Q1lXYmJLd3ZqZFd0Ny0tT3pGcmVTRXFYOHFYSzUza1pOTlVuaFI4eGhUU1QxSkdKSU1DdWxiVDhZNW15d3JDNXRaR01iVnAwVEFUdUxJTnBINmlrcGYtR094cWdoZ25ja3JYcm5hdFFEUEVLM2J3V0pfUjIydFBPRHJrQnhjLVhnbVd2bkJMR3ZKbm9JRGp3SVZRQVFaeC1nb05DSHE5VHZnSHdnN1p3?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:07:19 GMT",
+      "summary": "U.S.-Cuba relations timeline: From 1950s revolution to 2026 strikes &nbsp;&nbsp; The Hindu",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-T2lsIFJpc2VzIE",
+      "title": "Oil Rises After U.S. Strike on Cuba - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYVhIeFd3TWdoWE5jOW40VDktZ1dSSnlseXJzNUh5dExoY2pCU3hGWVU4QU1GMWpZNHBMV0dnZ0NGV2J3WnlMLXdUN2hrR2tqRDJ1SWktRDB6YXRkQUdGU3owOG9SVmJJd0JmOW5ZSEJkczVVUnJyNHQwTnROOFZPLUgtZVZ6OE1fY0c3ZUp2VURJVUhOc2kweEFHUGZfV25J?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 12:00:00 GMT",
+      "summary": "Oil Rises After U.S. Strike on Cuba &nbsp;&nbsp; WSJ",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-V2h5IGhhcyB0aG",
+      "title": "Why has the US attacked Cuba, and what might happen next? - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTmo0VHJVbmYzaDNsUHhnYVh6a0pleUFmbE1WNEcwVEZpWHVNaFhpUzVSTU9EWGEtWTRRSW9FcXpLWVhVdWx6dy1ZcHNlRUlNNWdSV2pBREl0OE14N1hJcGRDSlVhYWdqZkYxUUFmd3lqVkpnS0VoQjdNNnFLOUtWOFcxejdVUG9zakZMbUhHMjVSOGxwWWQ3RURHdWRhdElFaU9v?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:54:00 GMT",
+      "summary": "Why has the US attacked Cuba, and what might happen next? &nbsp;&nbsp; The Guardian",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-V29ybGQgcmVhY3",
+      "title": "World reacts to US military attack on Cuba",
+      "url": "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:43:04 +0000",
+      "summary": "US strikes condemned as a violation of international law and an attack on Cuba&#039;s sovereignty.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-U21va2UgcmlzZX",
+      "title": "Smoke rises and explosions heard above Cuba after US strikes - Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZS1odGFURzlJR043NVFYY0ZJMm9FbGh0SFZyeUtmTldUZUQ2eHZ0bnVoQVFVQThjSXRwZjFsWHROQjdSWm5sM0E2LVJtT2taQW9LTFdEV0dGNjkwb2kwdFliM1VYSFpEU1VfS25remFjMW00cmpXLU5nVEs4cUJLb1N3b1R0R05QWkVFaU84enVRVDhKX3ZyZHN6cWZYUmVnbFN4TzMyQ2FBS1phUFVZakd30gG3AUFVX3lxTE5WVWYybXhDLUw4Ym5ieDNzRW5RUFNFNGE0SVVpVzYybGU5REU1WkozcWEydDdYLW9hMW1sSXU4UUZDSFlNalo5TlpWeEtBWjJudlhvRlZhQ01HSUVXd3pIS0NuSmNVcEFld1JMblFXaGpJdEkyWkg3ZVhZVXlNTmdlcHpDbTJUV0VLN25DWDRlcVBEOVd6SENXcnNPMzJMOEcwY3ZtN1ZrSHg4R1BnUlFES0VYTFIwbw?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:26:23 GMT",
+      "summary": "Smoke rises and explosions heard above Cuba after US strikes &nbsp;&nbsp; Al Jazeera",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-VHJ1bXAgZG91Ym",
+      "title": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
+      "url": "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:09:04 GMT",
+      "summary": "Havana has signalled it will defy the US as Trump’s language lays the groundwork for a broader intervention US attacks Cuba – latest updates Donald Trump is ready for a war with Cuba, saying the US is “locked and loaded”",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-S3JlbWxpbiBjb2",
+      "title": "Kremlin condemns US strike on Cuba, calling it ‘unprovoked’",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/kremlin-condemns-us-strike-on-cuba-calling-it?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 11:00:17 +0000",
+      "summary": "Kremlin aide Yuri Ushakov has called the US strikes on Cuba ‘unprecedented’.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-VVMgbGF1bmNoZX",
+      "title": "US launches ‘precision strike’ against Cuba, Trump says",
+      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:49:45 GMT",
+      "summary": "Washington previously imposed an oil blockade and sanctions, devastating Cuba’s health systems and public services US attacks Cuba – latest updates Donald Trump has said the ⁠US ​military launched a precision strike on C",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-RnJvbSB0aGUgQm",
+      "title": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions",
+      "url": "https://www.aljazeera.com/news/2026/12/28/from-the-bay-of-pigs-to-havana-air-strikes-a-timeline-of-us-cuba-tensions?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:44:34 +0000",
+      "summary": "US-Cuba ties were snapped after Fidel Castro led Cuba&#039;s 1959 Communist revolution that toppled US-backed dictator.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-Q3ViYeKAmXMgYW",
+      "title": "Cuba’s ambassador to Qatar strongly condemns US attack on Cuba",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubas-ambassador-to-qatar-strongly-condemns-us-attack-on-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:29:32 +0000",
+      "summary": "Cuba’s ambassador to Qatar tells Al Jazeera he strongly condemns US military strikes on Cuba as a ‘crime&#039;.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-QXMgWWVtZW7igJ",
+      "title": "As Yemen’s war escalates, consumers cut spending and businesses suffer",
+      "url": "https://www.aljazeera.com/features/2026/12/28/as-yemens-war-escalates-consumers-cut-spending-and-businesses-suffer?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 10:15:52 +0000",
+      "summary": "Yemen&#039;s purchasing power collapses as war and economic challenges push basic goods and services out of reach for many.",
+      "severity": "high",
+      "regions": [
+        "Gulf / Iran"
+      ]
+    },
+    {
+      "id": "global-VVMgc3RyaWtlcy",
+      "title": "US strikes Cuba: The Caribbean island explained in maps and charts",
+      "url": "https://www.aljazeera.com/news/2026/12/28/us-strikes-cuba-the-caribbean-island-explained-in-maps-and-charts?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 09:50:18 +0000",
+      "summary": "After US strikes on Havana, we break down the island&#039;s people, economy, leadership and long feud with Washington.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-UnVzc2lhIGNvbm",
+      "title": "Russia condemns US strike on Cuba as \"unprovoked act of aggression\", warns of \"Pandora's Box\" - ANI News",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPVHljX2FBNV9sNl9FdmYyTnJuMXVnUXAtaEpTaFJsSGpkQk1aNUZ1YzZscVVxajRFeUZtemFYWHFTTHlicmVxSHFZTWZ5V3NHdWZRTkx3WUVkWGx3bWJ3MkxxVTMwVTRnU0ttTjNFMkgzb0dBdTFhLTdWNkphNTNNMGx3MUx3T2lSMFkyTjJBNTVadTUtM0VpcXFFVjk2ZS0zZE9jaThCbkhKQUc5d19DNjJFSzlGTlJMb21kbzB1TWEzeHJSM0J0c19EemRmVzgxcDJ5Yzl2QUliTm8?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 09:35:00 GMT",
+      "summary": "Russia condemns US strike on Cuba as \"unprovoked act of aggression\", warns of \"Pandora's Box\" &nbsp;&nbsp; ANI News",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "Ukraine / Russia"
+      ]
+    },
+    {
+      "id": "global-VVMgc3RyaWtlcy",
+      "title": "US strikes Cuba, Trump shares pictures of 'weapons buildup': What we know so far - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQQ2otUkpHa0JkLVBNdEFkeF9NQXZ4dXQwZFpZdW91VEtiQ3hfS2d3ZGxTUm9jVmtFZHp5aG96RW9NZ2tZLWJfQlFQZmlIY1BTNW5DMTlOOFl1al9ybmhqZ25FM0xCczYtVF80TXU2bU1sckFST2c0eDhFSlFVSm4xVkU3OExWLVRhWkwxY0ZuUlE0YS1iYjFIakwzTVFqcVF1bWI3Z2F1LTF1SG9WQkFxUm9GVDJMUFdaX0RrMzJLd2NBazdWUk5uRVZ6RWV3Q01IMlBkV3djM1hndVZWWHpoLU9VejJON0NhRFpF0gHwAUFVX3lxTE1iaW1EZHNYU1U4UDJqLVl4OE1QYUItYkpHcXl5U3pRVld0czdtNTBNdmx1YlRhRFJjMjZmRGV6UDFodWYzdnJKZVFxNEhmRmFwUzBHSWdIYjFka3Q0VjVXWkRDU0ZRdFYzWkpPWDN3b1RyMUFUZ3BYenpKQXR4TkppdjRLRkJvSUFBc2djOUVDbTRueTRVb1JLRW1EWFUzY0JxN18zR1U3cVZVOGR1b0M3cEhhTXJzdUxDa21mMlBfTkFfRWhJV3E0czc3QVhjT1ZYS1BrdWR0UEZHR2RGVGN2dWVETlZ5eTc0dmFvRDc2bw?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 08:36:00 GMT",
+      "summary": "US strikes Cuba, Trump shares pictures of 'weapons buildup': What we know so far &nbsp;&nbsp; The Times of India",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "India",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VVMgYXR0YWNrcy",
+      "title": "US attacks Cuba: Trump says precision strike destroyed military facility, shipyard - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOUnFEOUZpMXZxVkZyNFFKWk4ya1Z3YnBaamh6dDI2cVYwSndvMjYwQWE3N3N4TXk4eEZhNzJ5dHUwcm5QdFFqcmhRMlBnREEtM2piX2lFWkdEc3JTYkk1QTRvUXdzWjhuZlNkU1lzTjR3Y1c1R0dSVzhXNDljbTlyN3NIdXJYb0N5R2R3bGtONzMwZExLd1F2N3VVR3lDRThGNGQyUkxEY3B1emczUm9PeGc1eGFOV0lGaW5MOUFwR1BfTjFKS3FidDdOVU1Fc2xGcWMwQWc0dG16eG4yTEQwTzFKaUlBUWwwZEJnTW02dy1iNjY4WHFsQUt3c2p1SlhHcXfSAYcCQVVfeXFMUFpRVVRyYkVMM3Ytem1JRFRyV2VlZFQ4OE1najZHUEt3UVY4ZFVzQjdjYmVlVEZzWkpibXA4Y2stNGpfN3J3ajVWTWR2VV9idGxqd0dHaDFtZV9JNi03bWhlUUhqLWpvSmtCc3U4OVA3Q2RxcTM4SWxlUFlqWnZIMHNIUVJVRDVhUWpxemxsbWtuakdiYUp6N2hMeFE5Q0FTaWxXc1Jka1VjVWNqeFlQTGF0eEMzenY0SXRmRHpZMy1XZGFRZElPTXJTTloxNlFUc082VzdqOGJJaXpUeG44TE9UdVR0OWVVc2FyVlo0VlM2WWdmWW92b2xKSWNxMjQ4ekZ3U1NBYVk?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 07:26:00 GMT",
+      "summary": "US attacks Cuba: Trump says precision strike destroyed military facility, shipyard &nbsp;&nbsp; The Times of India",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "India",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VVMgY2Fycmllcy",
+      "title": "US carries out strikes on Cuba, destroys Havana naval shipyard; Trump warns against 'offensive move' | World News - Hindustan Times",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNcDI0S1lBbkpGNEZJZ2RuNk5xaTluX0dTQ1RsMmpZcV9URW53TjNJdmdRbHlYNDNNWkxKWFdNTFh3LXhJdWFBRGpLSFh2WEQyZFpRSk8ybDN4X1VTWnE3VjJZYnJkT0FhVEhpM2tSQ2lhN21oOWNpNnBnbnJnclJuODdPdElOWVlhUUxkOFpZclgtX2VxT2ZEeDZtZzZlaWc1ckwwYmxCUU5fa3dUenNzZ08xejlLNmlGZGd2dFQ4UW93SnJqTld4eGpoODJNUmFVNWxMQ0h2UzZjNE3SAeABQVVfeXFMTlIwdUpLaFVQYlFVN1Rva0hqX3l5SHdpQWhIR3ItWDhZTDBoY2ZENEZ3X3Z3UHl6MDVJR3VaRnpGWldZZ1gzeWNPdDVPdHl4cHN1ZnRERUNoeE1IUjMzTmZDSTJld0FCN2lJVklTbXNnN2dmcmNxUkdLdFFyZE9Ic0hDeHl1dWlvRThYamRDb005VzFJTzg4d2lFdVVzWFRRMTJEbG9kS25nWFU3V2FuRGcyaXNQTnNkMTB6MGxhQzhKOG83VDRYTExuSHNBaEpRbHcyZTZ3dkZmUkxiZGdHSVA?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Mon, 28 Dec 2026 07:11:53 GMT",
+      "summary": "US carries out strikes on Cuba, destroys Havana naval shipyard; Trump warns against 'offensive move' | World News &nbsp;&nbsp; Hindustan Times",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-WmVsZW5za3kgaG",
+      "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+      "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Sun, 27 Dec 2026 23:05:52 GMT",
+      "summary": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
+      "severity": "high",
+      "regions": [
+        "Ukraine / Russia"
+      ]
+    },
+    {
+      "id": "global-4oCYV2UgaGF2ZS",
+      "title": "‘We have a chance to free Cuba,’ Trump says amid warnings from US lawmakers",
+      "url": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
+      "source": "The Guardian World",
+      "bucket": "global",
+      "pubDate": "Sun, 27 Dec 2026 21:47:29 GMT",
+      "summary": "Trump is reportedly angry after alleging Cuba is building more drones and missiles, according to call with Fox Donald Trump reportedly cast Cuba ’s drones and missiles as a direct threat to the United States during a pho",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    }
+  ],
+  "indiaHeadlines": [
+    {
+      "id": "india-RWlnaHQgQXNzYW",
+      "title": "Eight Assam workers killed in explosion at illegal Meghalaya coal mine",
+      "url": "https://www.thehindu.com/elections/meghalaya-assembly/meghalaya-coal-mine-workers-trapped/article71856166.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 17:36:10 +0530",
+      "summary": "Many workers trapped are from Assam; the incident happened in the same area where 33 miners were killed in a similar incident on February 5",
+      "severity": "high",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-T2lsIGZ1dHVyZX",
+      "title": "Oil futures stabilise after spike from US strike on Cuba - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 11:21:04 GMT",
+      "summary": "Oil futures stabilise after spike from US strike on Cuba &nbsp;&nbsp; Reuters Live Updates: Trump Says U.S. Has Launched Military Strike on Cuba &nbsp;&nbsp; The New York Times Cuban President rejects U.S. justification ",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "india-RG9uYWxkIFRydW",
+      "title": "Donald Trump won’t sign China AI chip Bill but will let it become law - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNYlpnOW5naUgwaG1hcEE3OHhjN3QtRXBCaTg1NVhISjJBd2VlMUlVcHpHQXdPSkJkWVNtZXpRdFZUUmlub2VwRGgzeVZTZ2FIZUNxVjdKcVNvZENzSjhXNzRabHRreEkzaG1SUmVuNWVMQk9CbXhSVWlOMkFoVE9hcExLc0JSYzVCRkRMUE9mMEx2YVVkb1VmN3lVWWV3QUJ5UGZfMy1SNndhT09peEdFVUVhOUVHRmYyTDlwd2c5WFh5T2oweTBfcEF0UkrSAdMBQVVfeXFMTlhDRGR0Tmc1UUZlNTF0LTV1MFNuZENfOUJMcjRvbm4wOXVoU09xRkpJM3NSUGtndElIUDJVZFU0SWtlRUdvUG1nRW5WTjN0S3duMDdYU0RXZXloc2gzX0xZTVZVLXJEUXJ1TmJIZzhnUHpkUGg5Tm90OHkwVTRjMEJadUY0YUxtZG05ck1ISXdxNWlXUTRmWmxERG5Dbi1nREhLdXowUlQ1R3BlODRHLTZYWFNOMkxOSnNQbV8tbWhGOUx1UFdRMWU4VEJ5VHI1M3lPbw?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 01:21:47 GMT",
+      "summary": "Donald Trump won’t sign China AI chip Bill but will let it become law &nbsp;&nbsp; The Hindu Trump says he will not sign bill that puts tight limits on AI chip exports &nbsp;&nbsp; BBC Trump Warns Chinese Attack on Taiwa",
+      "severity": "high",
+      "regions": [
+        "China / US"
+      ]
+    },
+    {
+      "id": "india-UmFpbHdheSBlbX",
+      "title": "Railway employees to observe nationwide protest week from January 4",
+      "url": "https://www.thehindu.com/news/national/railway-employees-to-observe-nationwide-protest-week-from-january-4/article71864801.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 17:55:03 +0530",
+      "summary": "National Federation of Indian Railwaymen (NFIR) demands restoration of the Old Pension Scheme (OPS), creation of additional posts to maintain newly developed railway assets and operate new services, and an end to outsour",
+      "severity": "medium",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-TW90b3IgVmVoaW",
+      "title": "Motor Vehicles Amendment Bill 2026: What could change for drivers and vehicle owners - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOcDdTejdTUjlMbWpUS0laU2RHZmc5a29IMjUtallqYkU4a1NkdHZxWHBnOXE0TW1yQ3hLV2F0STZlOGY2TjgxNFFUX1c1blNIc3JwWW0xVGt1RmZUSEt0NG4zVmdSUTRsQkxCQUoySEZsRWI2b1FoeEdySmcza1dGeHVTZkZFQTZST2FFbjZxQnM0eC1SVmo0UW0xbEhUb3doUDZrQVRBRHlTZXdkYTREalpibElqN3RQSTBlYjZJN2NNTk9DVnJGREZTUml3R192MkE4a0puSU05azlTY1owM0FoaUI0dw?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 08:23:00 GMT",
+      "summary": "Motor Vehicles Amendment Bill 2026: What could change for drivers and vehicle owners &nbsp;&nbsp; The Times of India Road transport law overhaul: Govt proposes licence points, double fines for severe speeding &nbsp;&nbsp",
+      "severity": "medium",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-UmFodWwgR2FuZG",
+      "title": "Rahul Gandhi says Adivasis are India's original inhabitants, objects to calling them 'Vanvasi'",
+      "url": "https://www.thehindu.com/news/national/rahul-gandhi-says-adivasis-are-indias-original-inhabitants-objects-to-calling-them-vanvasi/article71865109.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 18:14:15 +0530",
+      "summary": "Rahul Gandhi alleged that the BJP had introduced the term 'Vanvasi' to describe Adivasis, arguing that it reduced their identity to forest dwellers and obscured their status as the original inhabitants of the country",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-VGFtaWwgTmFkdS",
+      "title": "Tamil Nadu all-party meeting, chaired by CM Vijay, adopts resolution against Mekedatu",
+      "url": "https://www.thehindu.com/news/national/tamil-nadu/tamil-nadu-all-party-meeting-mekedatu-dam-cm-vijay-chennai/article71864177.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 18:12:02 +0530",
+      "summary": "Speaking at the meeting, DMK leader Udhayanidhi said: “Let us remain firm in our stand that there should be no talks with Karnataka.”",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-T3Bwb3NpdGlvbi",
+      "title": "Opposition condemns Murshidabad SP video of threat to ‘encountered’ truck driver’s family",
+      "url": "https://www.thehindu.com/news/national/west-bengal/opposition-condemnsmurshidabad-spvideo-of-threat-to-encountered-truck-drivers-family/article71863898.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 18:09:17 +0530",
+      "summary": "Congress calls the SP’s conduct an arrogant display of power; Mamata-Trinamool calls it “shameful”",
+      "severity": "info",
+      "regions": [
+        "China / US"
+      ]
+    },
+    {
+      "id": "india-U2FyYXN3YXQgQm",
+      "title": "Saraswat Bank’s digital banking services likely to be restored by December 28 evening",
+      "url": "https://www.thehindu.com/business/saraswat-banks-digital-banking-services-likely-to-be-restored-by-monday-evening/article71864217.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 18:07:37 +0530",
+      "summary": "The bank had suspended online and mobile banking services as a precautionary measure after detecting a cyber incident; it says no customers have been affected",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-V2ludGVyIFNlc3",
+      "title": "Winter Session of Parliament Day 5 LIVE: Govt labels people 'dimagi Naxal' when they refuse to give up land, says Rahul Gandhi",
+      "url": "https://www.thehindu.com/news/national/parliament-winter-session-lok-sabha-rajya-sabha-live-updates-congress-bjp-tribal-rights-narendra-modi-rahul-gandhi/article71863791.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 18:05:41 +0530",
+      "summary": "Speaking during the Lok Sabha discussion on tribal rights, Rahul Gandhi said the term 'Adivasi' recognised them as the original inhabitants of the country, while the use of 'Vanvasi' diminished that identity",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-S2FybmF0YWthOi",
+      "title": "Karnataka: ‘God’s cattle’ from parched Chitradurga go looking for greener pastures",
+      "url": "https://www.thehindu.com/news/national/karnataka/karnataka-gods-cattle-from-parched-chitradurga-go-looking-for-greener-pastures/article71828209.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 17:54:44 +0530",
+      "summary": "The herders belong to the Myasabedaru community, a Scheduled Tribe that believe that their ancestors return in the form of cattle",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-TW9oYW1tZWQgU2",
+      "title": "Mohammed Shami joins RLD as NDA eyes Muslim outreach in West U.P.",
+      "url": "https://www.thehindu.com/news/national/uttar-pradesh/mohammed-shami-joins-rld-in-jayant-chaudharys-presence-at-his-native-village-in-ups-amroha/article71861581.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 17:52:32 +0530",
+      "summary": "RLD chief Jayant Chaudhary says the cricketer had been part of his team for a long time and that a formal induction was unnecessary",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-U2hlaWtoIEhhc2",
+      "title": "Sheikh Hasina Bangladesh return LIVE: Awami League headquarters in Dhaka demolished; Hasina returns to Kolkata | Hindustan Times - Hindustan Times",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPTXRvLTU2R3RpYjJCUTRTdWZ1MVNGQWNFTWRVYmZLTDVVNnExclZkVk9wRU9sc1VyOWpQeUN5bEx1NDd6X3p4aVVxYWFuckxXZTlZR1pieGZWX0NESjBLMC1xTXN1Qld3VXpqcTlZMVplczM0TzhQNDFETEZ1MW5jSFNlWE5udXQwY2llZGR6MFl4WkxzbWwyQmI4dVpEbGFPV1N0MC03YUhGZW9wTEVnWDdJSml0ak9kM1RQS1dUWXcwejRhSHIzXzhOZmxBekhJYjRZRk1oOEowVVd1UDFYOGQxWkJCSk5WRlpUTXJRU2tRTjB3QkJRcUVwWUtrOHdQaWxFeGlKd9IBjAJBVV95cUxQaVh1eHlvSklxUTJ5OHNqamhWNVg5RktNNklINGN1d01xQWprbDdRWC1EYVdwNjNsVzdzTkE1alVfdldaZzRpMnlLTEwyMFpEQU1wY3ppTEpadXdRM2YwMVRERlV1QjRoRHRoT1B4MUZCcWl3Q2dWSndiNU43U3BRM21PeW5ZcDVHYk9zNVVncFZsaEZHRmhMWDctRXpOOHhJbzYyV3VhUVJtbm5DOFNKR0dNd1VTazd5VnVKQVUzbm1KeVNlbjdSUGNDN2ltNkZDWjJ4dDNBVk85blNJTTY5T0V4VElCb2xHQTlRWnQtQ0NsTGw3c3NSZk42M0EyTDg3N2NQWGo1bmM4UElz?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 12:19:19 GMT",
+      "summary": "Sheikh Hasina Bangladesh return LIVE: Awami League headquarters in Dhaka demolished; Hasina returns to Kolkata | Hindustan Times &nbsp;&nbsp; Hindustan Times Bulldozers tear into Awami League headquarters &nbsp;&nbsp; Dh",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-VGhyZWUgYXJyZX",
+      "title": "Three arrested in Meghalaya coal mine blast case; toll may rise to 18",
+      "url": "https://www.thehindu.com/news/national/meghalaya/reports-from-assam-put-the-death-toll-at-18-as-rescue-workers-continue-search-operation-for-the-third-successive-day-pressure-groups-and-activists-demand-independent-probe/article71864518.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 17:35:13 +0530",
+      "summary": "Reports from Assam put the death toll at 18 as rescue workers continue search operations for the third successive day; pressure groups and activists demand independent probe",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-RGVuaWVkIGVudH",
+      "title": "Denied entry to Bangladesh, Sheikh Hasina says she will attempt again next month | As it happened - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPV2kzYUhaY18yUFdtQnBPcS1mU0EtakJpTzlrTFk3RTlwSGl1ZDRpdENVbnh3YUR6Z3JEYm95dURPNHFuM191N1FtcGJtY01lNGNIMDVMd1M3QmdEeS1JNEhWQWRQZGE3N0ExdTlYeERLcXFFZ29CVVhUVEY2OW1PajRhZENyQlgydjJ5TXNyZHcyWkcxbDZOSWxZeVRPT3NQLWx3alRuQ1dtMjFKM3pDVk9GM1lsLVVseWEwcHB6dG5PWTlIMkRBcGlQejQ3U0RjVGxZVXJkMWk5WGhpRUo0dHcxSno3NkpxRTFuTENpS0xleXpNQzU4ak1ROXRKYVRieVgzcG5sVWJEa0swdWRZ?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 11:14:29 GMT",
+      "summary": "Denied entry to Bangladesh, Sheikh Hasina says she will attempt again next month | As it happened &nbsp;&nbsp; The Hindu A homecoming bid and a U-turn: How the Sheikh Hasina drama unfolded at the Bangladesh's Petrapole b",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-RXh0cmVtZSBzbm",
+      "title": "Extreme snowfall kills at least nine in Kashmir region - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdGRGdzliTkd6REpoUi1aekFIVHlpZTJwdERrVXo0emxMT3RQV0xDcVA5VVpiU3dXNlRaUnMtTXRKUHV2WDF3b0c3NkZzcWd0NmJhcHdEUWpOMU0tYmFncjhKQU1MaThWQ3lQTVluaWVlejI5dVJwM014QVJ6WFNjM2s0WnIxRWIycXlGZW5Za2tGR0k?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Mon, 28 Dec 2026 11:10:00 GMT",
+      "summary": "Extreme snowfall kills at least nine in Kashmir region &nbsp;&nbsp; The Guardian In Photos: Srinagar Under a Thick Blanket of Snow &nbsp;&nbsp; TheWire.in Kashmir snowfall grounds all Srinagar flights, shuts Jammu highwa",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    }
+  ],
+  "lucknowHeadlines": [
+    {
+      "id": "lucknow-VVAgb24gYWxlcn",
+      "title": "UP on alert as raging Cyclone Arnab likely to bring unseasonal rain to Lucknow | India News - Hindustan Times",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOd0RWNG9OTUJvM3dIa0ZDYU5xVHAxdnNOY2lkdDBUeS1CQUhFSU94WGFKMGNyT2RPQUl0QU1SYTZvMl81NDF4SVpiYXc2N0thbW50ZkRSTk1sdmdYTFM3eWZMeFZkX0xfdWM0MVFVdEJfa2NYQWo5cFRHMzBGcThqSS1lUHEwa1B4MDNmZ1otYThrcXlicnhnbGdsSE16aVFrSTFHS3hYaGw3bkdUSnkzRDdiemtNNWNVVlRwYUMtc1d6MmlqZTgzdlBUbzF2alJNSVVZQ3hvbGTSAd4BQVVfeXFMUGE5WmxTdXYyMDl5NGhFTmIwMERBdHZCeTBKeHhWM3NJaklLLWVFUGk3eF9ZZXQ0akVQNG9KdUpHMmxoOWUyWW5lYTdwQzhNSDd3d0NtLVpTcVpYel9rVkNPdHp2cXdNcjJsQm5GeDdpQkRrXzhWTy1iRWkyNU1zMHdfVW1ENFd0bU5zOWlraERqQ1JjV3NINnlBWl9oZmVpY0lNOUlPZXN0Tllla0wtMEtEckxXclNjWG9sY0c4NlBhUUd2cnVVa05RVXpzRlpEblFTWmtIdnBMMzlDU2pB?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Tue, 27 Oct 2026 07:00:00 GMT",
+      "summary": "UP on alert as raging Cyclone Arnab likely to bring unseasonal rain to Lucknow | India News &nbsp;&nbsp; Hindustan Times",
+      "severity": "high",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-TG9oaWEgV29ybG",
+      "title": "Lohia Worldspace to invest ₹1,100 cr in Lucknow, Delhi residential projects - Construction Week India",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPa0FoaW9UMzdrRlVvNmtCdE5DX1U2a2lveGdaZkFCUmh6R0lIODNQT2RPUWlCRjQ5OVRsclV5cjl2Z3pyUV9iQzFlYTZYYnVNSDhMTDkzS0Uydk9xaTV5NzVsVjMzcUlvcGFHSFJrdkVDTkFHVng2X0lobl93dHZlYzFIWGx4cTNzWDNGRDN3eEE5NXdBY2NmVktlZW9mTGpKdkpQQWtUSGhmZ3NWZEJSTDFvUkxhRzVvS0l1T1hQLTJjSFJXa2dHeWEycWNkUVhIZlE?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Mon, 28 Dec 2026 07:48:59 GMT",
+      "summary": "Lohia Worldspace to invest ₹1,100 cr in Lucknow, Delhi residential projects &nbsp;&nbsp; Construction Week India",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-TmlnYW0gYW5ub3",
+      "title": "Nigam announces 2027 as 50th stage year at Lucknow show - NewsBytes",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQamV0WWM3dVYtZHpRVVBpTDVEcHl1a2JtVjRmTFMtVjE2MDB1M2hOc3NiT3JEclBHaGRlQU5obTBzaEF6Q2tRZk1uUUdsa3dObUVSWmYtUEVYdnJrOUVELVFrMmc4LWlpdGplTGgzOHVXZk94bzc3QXpqQmpDRUdfU2lWNEhhR2UtUFExdUR3NHY4ZWdkcTdsX2p1WW1sTV9LNzZZVFhpUGJPUFJL?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Mon, 28 Dec 2026 06:43:52 GMT",
+      "summary": "Nigam announces 2027 as 50th stage year at Lucknow show &nbsp;&nbsp; NewsBytes",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-THVja25vdyByZW",
+      "title": "Lucknow records a third day of moderate air quality as AQI reaches 162 - NYOOOZ",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2JqUzF2NC16bk5RSXRTR1JJVFRJdnFzUDNQMHBJYUxqcGo4dXplck4yZ0tkQ25TdWxsSWl1azloUlVUSmk2dmpBYmNQUVRkbVllS3M1ZlhqZVl5bWwtUEVMWTgyTlFZdmJuX29TNG4xZ3UyNGh1ZGp5d1V1QXFXSklza1pJLUUwRnQzb1RLMm91SjZyZ240YVNaMHdMREYyRXc?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Mon, 28 Dec 2026 02:25:34 GMT",
+      "summary": "Lucknow records a third day of moderate air quality as AQI reaches 162 &nbsp;&nbsp; NYOOOZ",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-Q00gS0FNQUwgZH",
+      "title": "CM KAMAL draws 3.62 crore applications across Uttar Pradesh — Lucknow - NYOOOZ",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOS3lDT0tDRWZ0UnA5VkJ3RjJIZVhIU0NVN2dUdUpZZS16VEZwbjd5WlhYV0F0aldzaDJnc2RtWFZXWFRGMklHVXZPTzJDSWw5akFXcDBMYjdqVUhMdVFDb3pMeVcxd2wtVl9BeXdEZUxHY3RJRzZDTkh4NHMybGF2YllOdS1HTnBJSzA4NDVoT3p6a3AzTWJvaFQ3SUFZVTRWSUE?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Mon, 28 Dec 2026 02:25:34 GMT",
+      "summary": "CM KAMAL draws 3.62 crore applications across Uttar Pradesh — Lucknow &nbsp;&nbsp; NYOOOZ",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-QXNwaXJpbmcgbW",
+      "title": "Aspiring model ‘pushed to death’ from eighth floor after party in Lucknow - The Indian Express",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSkJIUElvbWM3a3pld1psOWZ1djFTSVpsVjVaQ2NEUDJwLWZGUWhBSnZHbDBSNW94Q2FkanlwYm9fNHlTZ2x0ekdsbV8tZ041S1pka3JaZGY3VE5Xb3duVkgyRjRxTW1sSUxVQ0lVRUpoTmNfakdXQWU3aWpZc3h1VGotZnliVnlaS1l5UXZraEJEdFVKQkYyc2U4Y0poNG1WbEl3UEJkR293OGRXWnItVHgwRmk3NTVaYWN0a0FwWdIBxgFBVV95cUxNUXFXc0MtblU0ZmZrcm1ZTXJSQlpta3VxM09MWnJFWDFmdWxrb1pMRGJpdWxnT2ZIVVhTYjJSdUNKS0Y4UFFVdUhGU1R5NGpCX2lJeHhBaXdINmpYRVVPMG5WWkJqSnRWWkFLaHFmVXJFZkJRSklpTnhvTmhQUTltUzJGckpWYVNTVjkwZE94SkNEdFZfZTlGWkpwdW9ibmw2SkpuV0l5cHVwVGQ5bHRYSklIemx4SVhUVllKNzRJVHVmVG50T2c?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 22:58:00 GMT",
+      "summary": "Aspiring model ‘pushed to death’ from eighth floor after party in Lucknow &nbsp;&nbsp; The Indian Express",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-VXR0YXIgUHJhZG",
+      "title": "Uttar Pradesh’s CM KAMAL applications exceed target by 21% in two weeks, rural women account for 82% - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNUzJDRWFmX2VBT1FzNlNLYW1IckhqVXVaODlXcEF2Y2dOUkx6MF9waW14SWxYM1FNQUd2S3ExNUhYSUx2WnJJTFplMmg1MDJndTQzYlVPM0Q0UjVBX2JfQ01mX1NGNjd1cEZLdXFmN2NTdm5pUHdNOVdHRkQtSkhpQ3RlV3A3R21rMjNUdVRGYkpfU1M4Z1dmVmFFclNGSDBJSDNqZnVKMjM5aEFTUVRKQ183eGV2Mk1xTDJ5V3VoRXFNNjk5eERqbzUwX3dzSVFOaU04VThkNXJSYnF2cHg5d0x5bklJYmNUZk5yNjdGc3hwU0h5azA3a3RZeE1Edmdk0gGGAkFVX3lxTE8wVHA5dTl4M2d5Z3ZNX0lQeHpfUWsxM09aNS0ySGRqaWxLOE9RcmVuRVZGaWY2YWJYUkdhbHpDc0lPU1o5RTNTRzh1UGh2bWdONm1DUVBWNDJCeDR3MjVTbTE4UXZrcWYyeDJxdy1kS1l3LVZBQUJmbjBFZkU3cUNNTW5VOHotenhmTHgyV19pRHVtbzJHWGxfRHp2TElHUFpLVTZNSmJIbC1rRm43Mk14d3BVamtPY3FvUUZuRUZvSGFlNXJoVzVZZkxleUw3T3l0NXg0Z185QWNxR1BuRXJXZWVBUGd3NXE5Y0E4dmt4S0daNWx2VW1iRlhYeVpqUGkzN256Umc?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 17:44:00 GMT",
+      "summary": "Uttar Pradesh’s CM KAMAL applications exceed target by 21% in two weeks, rural women account for 82% &nbsp;&nbsp; The Times of India",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-VVAgZ292ZXJubW",
+      "title": "UP government plans to build biotechnology museum In Lucknow - The Hans India",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSHQ4UTloT25qbFdaTmVZTkQxNVJDNkhUSFhxUTVTS3NTUEgtXzRGWVJBVkt5elNDNDRnRklTbElvYmRJOGcxdkR1S3MyaTM2LVBhUlNjS3Utb0pkcjAxN0VneDVCazJoeVlMMm5xc3BOVVlsQmFYMXVSUS1rS0dKclQtVUYwRVQwYW44QndQZGFSSTRVcG10bUNxRzdLdWxEaXB4OVBNOVpheHpXdEtJbNIBtgFBVV95cUxPMkNfM29vRTRqRGNMN21IRlhGM01LVzRJbXhnVXhLTU5IMkFreHJHU1BWdHpkWTl1U2RIYzIyeU5tMi1XR1g3bVk2WGhUclJqZ2d1dFAyd0gwZnVZUXJQd0N4Umh0VWtSWTRVdnRKb0pyV3Rxek8xcFBKZzlqZllvalN4U21oenlkblRuVV9tNXNKLXFHTG1BYWJnX2FLWVJlcmJhNEtRdjQtYnVsTlp3cjJERUhndw?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 17:18:50 GMT",
+      "summary": "UP government plans to build biotechnology museum In Lucknow &nbsp;&nbsp; The Hans India",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-VVAgdG8gYnVpbG",
+      "title": "UP to build world-class biotechnology museum in Lucknow - The Statesman",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNODQzXzR4QTJKd24xdmllYmpXZ2hicnJMd0lWWWRvYTRfMkJ0eFpkZlU2UnhNbU0zbDNCT0tCT2hoSGZTaVZRclFlcUI2MFM1enJjT2ZKcUE0aW5BcWlCaEtBYUIyMXVIZUxyOVB6b1NINzQ1WEUtNDJ2UFBPR3ZnZVh2NFNORTViMEFWZVdlRDRrc2l2dVdNa3hGRTRKRUhvaEtHbzByRnI2MTg0M0t6d1FuVlBud9IBuwFBVV95cUxNMGZoTkQ0UDM5VnY4RXQ0c0p6d1AxWFA0VUM1d09vQ1l3cmdpNTRXckkxSng5eEhmWUFRLUREWTJmWUxxanVET0FkTnRwMTdWOWxtY3JFRXVPeVVBaV9QMUZIRGpySm9Fa1d2cXZhM1NabUJWMWN3R2JzbEltamVIY0ZRc0RzVXZyNHZEWDVrODduNlJyMWdDNVVEdDNYbGFSQ2E5VTB3eUljaUxjaXJ0Q3g0TVZTWERsdmxj?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 15:56:00 GMT",
+      "summary": "UP to build world-class biotechnology museum in Lucknow &nbsp;&nbsp; The Statesman",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-J0ZpeCBhIHBsYW",
+      "title": "'Fix a place in Lucknow, bring Akhilesh along': Owaisi challenges Rahul, SP chief to debate - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPR2ZhUko1OFpfMW1MTWE0Y3ppQW1nbHZ6MTNseGpXZUZzRGg4RjJTWjY2ZWpOUmxXaWNEeXotRnFNTlpCUGVwV3l5ZXoxQTFxV21XNmVfRmdQUnQ2TkVOMmZ2cUE4VUY1Rm9YN0c4TVJJRVd4eDB2ZVljR3JmSFlQYUttX3NqZXI0X0tmdjk3aE90R2ZqNG1zLXkzUm1mdEludjhXdGFtd2MwdXR3TV95MnhWOGZVbWNsWXE4MzdNbUFFTU8yYWRHTk9CY0NvdzRvMmhXb1hxVDRleUpxbHV3VjFHb2JKdm1ZYlHSAe8BQVVfeXFMT19PSEZYXzFmNHdWZEdUT3czVkVYOTMxVkROSTA5VWhmaGJpNVQ4Tm9CR0R2dzlEalBNTGF4eXY5cU5MclR6SFlLOHZ0OHdUcEtEc3pVOGRoNDVTQ090RUdCMnllTk90YXlYa09HMlExWEl4R3U1dlU1a05Sc2lqaWlPWW00aFdIQzAzcTZNY1VwSTVtSjg1ZEpWVUlNUkw5bG9ORHlMOEFCdGE5VDdkNWltRFd5UmdWaWpQWEozVFpoMVlWN21vdGVHWFd3S0JRYU1CQzlBZGdYbzFjQTViaUE1XzZ4TFlxbndYUFpESkU?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 15:39:00 GMT",
+      "summary": "'Fix a place in Lucknow, bring Akhilesh along': Owaisi challenges Rahul, SP chief to debate &nbsp;&nbsp; The Times of India",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-VXR0YXIgUHJhZG",
+      "title": "Uttar Pradesh plans world-class biotechnology museum in Lucknow - The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPR3FPM2RQQWUxaVFFY1prOVBhdXVoWEV3NExPbjRBYmlsSkJKend5LUxtYWJXRGY1dERiRXFjVFBfODdocXg2dnFxanZhNnJGTE1YVGMxbFI3UHZ0ajdwU2FHdjVZOVNVOG1tSHIwY0ZyVTdTMGVQN215UWwyYU9CaDQ0M25UZUlLWjcyUVJKcTJjNmxBaXlER1A5VXBRRzhLREptUTBxODVSUlFMc2FBWUFhdTkwZU5pcU1QTklFQ1lXU3hveDRn0gHMAUFVX3lxTE9Gdm9obDJjMndNXzVlWUs1NWctUHAtbUFwRVJ1ZGEzY082bEcyX2lQQXZ6eWNHS3UwVkhGcGdrSkZNTG1uOW16N0I1SHlUaUlINVYycEtFUlFqVWJKdm9oRlAxOUtNNHc2RlRZQVB3TGFzVHozUVBjaTVjbWFaUnBnNmdESUVnclJheG9mNEFfQ1l0LXlnZjRIRU5tMGpqamFnS1BGVjJ1bXJVNjJOU1BnXzlIYURiM2VsbDZpZ2E2eS1GT3pzVllMM3hRQw?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 15:26:59 GMT",
+      "summary": "Uttar Pradesh plans world-class biotechnology museum in Lucknow &nbsp;&nbsp; The Economic Times",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-TW9kZWwgQXJuYX",
+      "title": "Model Arnav’s death probe in Lucknow: No signs of accidental fall, postmortem reveals 11 antemortem injuries | Hindustan Times - Hindustan Times",
+      "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQOWY5NEdEWGE0bklHX0piNnd3QWJiN1FfWkd1eHhtR1NxM0l6Wm55MWRuVVByaThLcGVLOFRmdi04ZE82XzJVM3Y0aDBJdTdBVlZSUzItUU80WWl3TWNHeE50RTNRR3RaNjk3Und2QzBQVk0yZlg1NTRmaEpwRTJPTkVPdWpXWU0tZnRpdWd6RUkteENaXzQzMmVMYTV0MUJwT2pCR2VSUlpRenVMeE5rR0Mwd1ptUkt6azExQzVWbnB5b3hHbFN6NXIwUk0wV2JlWmh5eGhDOURZZ3BlVV9GVWt0SHNNNjBfbmZrUUQwTVdDWWk3RGZiZXh4STU0Qm5nV0l0VWhaTUlMZ9IBjwJBVV95cUxPT3pSMnJaNEQ0dVBoMTF5R21kSmtJemhiNlM2dl8yQ2xGSExGdGdyN005R1dfbkZqMFI5d1NHd2xHSGhMcDBwTVQwX2JzN3NfTXMtNm01WWVKdVZ1bXlhcm41ckNOYnVaVE1JZDFoX2ZxTDZKelhYMVo1XzIza0p3UFlwaVJoSjhmQmJTQ0p5cnpiX0lmbzBtRGNQVVZIX3JTM2E1Yll1Q3pLckxXU1VLVVhvOHJoUkhCTzVNWGtIQXZYS1B4N1poRHhWTmxfS3pHRG9xSm05V1A2c004SW8zVmxJMC1KU25QbzlQOFNSazJSOHVOZFpCWE9oRHlseHFTX2ZaRzh6eVVPSmxmcVA0?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 14:26:13 GMT",
+      "summary": "Model Arnav’s death probe in Lucknow: No signs of accidental fall, postmortem reveals 11 antemortem injuries | Hindustan Times &nbsp;&nbsp; Hindustan Times",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-QkpQLCBTYW1han",
+      "title": "BJP, Samajwadi Party announce MLC polls candidates in Uttar Pradesh - The Indian Express",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUWNsMDR3V01xVEk3em9WYXdiaFZiYUhhNWk1V1hvTTk2MlRnY3RId3NjWVRIeUM0OGNGcFNqaU5TT1hsdzVuX2xZU0d1MVl6VkRwc2kwaGpIdjI5RDVtbU5DdHU4ZVFkV19HemlYaXRITHRNMm1oVHkwODZWWTlpQ2xnTnZ5RmRBVWpFd3BodUVPWDViUWZnR3ZUYlVIUGx4VDlxSlVrR1pDUm1xQjZGcG1iejRHUjZGWGZRZDJodTZmRlXSAcoBQVVfeXFMT2RYUlJnUUlTQ3ZNVXVDZ2ptdFlnclNyV2hFS1ZsQ2EyMFYzOFRnYkNWWURhZ0h0all2YlNyRWdlYU44MldYcHdQOVV0R19XUWlhckRqWFNkMFRLNGxSMi1POEVYdEhyLWZuMVJaaDdpaEhvUVoxM0FwcTBIbGpXQ2E0a3BFdnFkejZlTmlJWGZVeGE0bk1kNzVPNURMMktDWGVUZ01zMXZZU2I2ZVNBelZwcndHNW5QOEdpZmdUTjA0T1BJNVBXX0N3dw?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Sat, 26 Dec 2026 23:25:50 GMT",
+      "summary": "BJP, Samajwadi Party announce MLC polls candidates in Uttar Pradesh &nbsp;&nbsp; The Indian Express",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
+      "id": "lucknow-U2l4IGFycmVzdG",
+      "title": "Six arrested for murder of 28-year-old man over financial dispute in Lucknow - ThePrint",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPbnJyTzR4cklGVEJtZ1F2RTU2MzIzbUkzd1NoeDVVMnA4X1h6RFVvN3lieF9nTWp5OVhlazVqMkVfcXBIVnV0aGF1RUxNTlQ4TFFSTTljV1lfU0E5bWNOSDBHYjdxNF9NYlVXTmkzQnR1VlpDZ004MDBPZkxHczJZT1gzM2o1WFlpb0swWjA1a3FiMHBvOTI1ZlA1RktrSlR5T1laX0FkZWxSV01tV2l5btIBtgFBVV95cUxNaURpajU2aDBRd3dkVXNQeG1iZWY0Z1ctUDZUWDJ2ejd6LURrVjRwZ1VOb0dPdzRTcTdXcmZoVTY1Nk9wMlZISWs5d1lMSU5MX05MZEtvTU82ZDFzZ3RaWnc5UDQxWGZBM3hubUkyQmw4c2dNeU9HTnFuR0JpcC1KMDFudkszSksyeERkaThOU1RhSEhxTDVzMnFqN2ZPTXpZLURwN25uQTFlNWQyTTNjdW9kd05BQQ?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sat, 26 Dec 2026 16:49:18 GMT",
+      "summary": "Six arrested for murder of 28-year-old man over financial dispute in Lucknow &nbsp;&nbsp; ThePrint",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-THVja25vdyBDYX",
+      "title": "Lucknow Cathedral Draws One Lakh Visitors for Christmas Celebrations - Catholic Connect",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOMGNZOGtmbDdFNjUtX3pYay1SRXpXd2RYeEZaTnBNTjA3VGFOcVVud3hRbFpPWXQ1QmxmSXM5RHZ0TW1jUi1xU01yeDlEMGFxUnVQSjZ6N0h1ZzA2SzZId0lTdFprcG51MG5RYUt6THhIaS0wQXFldjdPVV94allZd25jQ1FzVHlNMDNoTUpjd0dKeWdKRXQ3bk5hWEJDQ2RzNlE?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sat, 26 Dec 2026 16:23:02 GMT",
+      "summary": "Lucknow Cathedral Draws One Lakh Visitors for Christmas Celebrations &nbsp;&nbsp; Catholic Connect",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-R2xvYmFsIENhbG",
+      "title": "Global Call for Justice Over Vishal Singh’s Custodial Death and to Scrap NIAs Lucknow Conspiracy Case - TheWire.in",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNQmtSZVZzdVRJSXJFUWpham1jaUJmUWhVNHJnaWdzUnc1NExVZzZrTWZQR1Q2a05ZeWJEcVJBMUZLZmVTWGl6QW9pdEdteHpFSE4yWkRlbkc4a3k2XzFUUXNnNXR0T1NtNXg1QlVRNm14RTNxQXd4VkthMXg5RXZ3WVRacTY1NWcwUUItZ2RxUGRDQ1FKbWRpaWNIaFdwZTV5U2dsOGVUNTM2VW9UZFNrTGZMMVNNS3dzdHdHSnhhNjEtcDVo0gHXAUFVX3lxTE9FOV9WYkkwMGdYVU95MFRVcTdoNkVnQnpxcno1Zzd1WUpLRmMxY2U1WC12VUpjQjJTZk9kRHcxbTNYbFlvR191UGw2NVRKVGcwMHpMWG9xYldwUF9GS3Ita2t0QjE1QmxNVmJ5djM3V3Zkc29VRjg0RVh2U0M2WE04Tzd0dllhZFA1VDZ0ZzFMcThmYXhacF9CY1BsT01ucWlDZmlBdXdmUm0yNGFiSmU1Nkk1YWNCcVg3SjZieWtwMGNGM1hHWmZEaXNXcGJCb3JqSGJkbmtR?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sat, 26 Dec 2026 14:07:10 GMT",
+      "summary": "Global Call for Justice Over Vishal Singh’s Custodial Death and to Scrap NIAs Lucknow Conspiracy Case &nbsp;&nbsp; TheWire.in",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    }
+  ],
   "aiStories": [
     {
       "id": "50891739",
@@ -222,12 +2598,8 @@
     {
       "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
       "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-      "pubDate": "Sun, 27 Dec 2026 22:15:00 +0000"
-    },
-    {
-      "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
-      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-      "pubDate": "Sun, 27 Dec 2026 19:32:22 +0000"
+      "pubDate": "Sun, 27 Dec 2026 22:15:00 +0000",
+      "source": "TechCrunch AI"
     },
     {
       "title": "Asia-Pacific ends 2026 on high cyber alert",
@@ -248,15 +2620,22 @@
       "source": "The Verge AI"
     },
     {
-      "title": "2026 was the year AI pace-quitting became a thing",
-      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-      "pubDate": "Fri, 25 Dec 2026 23:25:29 +0000"
+      "title": "L&T spins out NVIDIA-backed LTN Compute in $156M AI infrastructure play - Dealroom",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUWxrbl9LbGRlLVlKWHNhd2FlX184b2daZDNtcWR1OW9YWW42NFpmYi1wTDRZc09iaWhEV2s4aGVMSEU0TFdqNXN1WDJNT3FKSTd0Q2RIWURRSV9kWEgwNW1ydFBzc0xGMzBSWlVvRUpOTW5LU2xtNG54SWtnaUhGZm5Oc09mR1NyNGNlUzF3RVVWZ3FUeUZLbTVyazh3N00tV3hydW11Zw?oc=5",
+      "pubDate": "Mon, 28 Dec 2026 11:07:55 GMT",
+      "source": "Google News AI Industry"
+    },
+    {
+      "title": "'Am I Doing The Right Thing Here?' Anthropic CEO Asks His Own AI - NDTV",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPSE9kSVpIVzJ1MFVlaHRGbUxnSFVPMUxpSTUyZWxTbGt2bTFfSXYyT2pKN1B6enBKQXhWaDE0NDAtNVNUb0VWZXBwTzdTaTBHRXFXQmtTQ1lWTDBsRWZxalhFMU1QMVFZTmdmMk9HSWN0aUIyLVduUkJtd3doWS1xRzktOHBMSmFQdjhJN0VvclZNamxIci1sTnU3YkhfQXl4Mlpjb0pRTll6TlhXT1FTQTZ3VVVyUdIBvgFBVV95cUxOd2VHb2tlS0hlcmlFby05c2RQODVmQjBpNTVMUlEyQ01ucGdHUnBNZmZHZEFmakNLRE1sQ193TFg1UWo0dkN3emJwMjZQMHhvT3dfWUxIMnh0RUdxRW1iRHZGTHdyNk1yWXUwV1gwNURqU2xBclBzTzJBc0FQenlJN2djVXVIZXNMWjRTOWtKSHM3TWpnSFFSWnhGMW9NQmZrNTlrNmhIRkFvbUpYMHpFOHZ1VmVUVDJta3ZkQTJR?oc=5",
+      "pubDate": "Mon, 28 Dec 2026 10:13:39 GMT",
+      "source": "Google News AI Industry"
     }
   ],
   "btcUsd": {
-    "price": 48165,
-    "change24hPct": -3.48,
-    "updatedAt": "2026-12-28T12:15:52.808Z"
+    "price": 48270,
+    "change24hPct": -3.08,
+    "updatedAt": "2026-12-28T12:52:20.987Z"
   },
   "skyToday": {
     "dateIso": "2026-12-28",
@@ -316,10 +2695,10 @@
     {
       "id": "AUTO-IN-2026-12-29",
       "domain": "India",
-      "prediction": "India national/policy cycle keeps focus on \"Winter Session of Parliament Day 5 LIVE: Govt labels people 'dimagi Naxal' when they\" alongside 1 Jan rule readiness.",
+      "prediction": "India national/policy cycle keeps focus on \"Eight Assam workers killed in explosion at illegal Meghalaya coal mine\" alongside 1 Jan rule readiness.",
       "chancePct": 71,
       "resolvesOn": "2026-12-29",
-      "basis": "Lead item from Google News India.",
+      "basis": "Lead item from The Hindu National.",
       "criteria": "Follow-up reported in The Hindu or Google News India."
     },
     {
@@ -347,19 +2726,31 @@
       "chancePct": 88,
       "resolvesOn": "2026-12-29",
       "basis": "NOAA SWPC live forecast peak Kp is 2.33.",
-      "criteria": "Verified via NOAA SWPC observed planetary Kp archive."
+      "criteria": "Verified via NOAA SWPC observed Kp archive."
     },
     {
-      "id": "AUTO-AI-2026-12-29",
-      "domain": "AI & Models",
-      "prediction": "AI developer chatter remains centered on \"Trump warns Republicans that chip export bill would make attack on Taiwa\" and agent tooling over the next 24h.",
-      "chancePct": 68,
+      "id": "AUTO-EQ-2026-12-29",
+      "domain": "Global / Disasters",
+      "prediction": "At least one M5.0+ global earthquake is logged on USGS over the next 24h (recent max: M5.8).",
+      "chancePct": 86,
       "resolvesOn": "2026-12-29",
       "basis": "Historical global seismic base rate (~3–4 M5.0+ quakes/day) + live USGS feed.",
       "criteria": "USGS 4.5_day GeoJSON feed."
     }
   ],
   "missedEvents": [
+    {
+      "id": "CATCH-global-QXMgWWVtZW7igJ",
+      "detectedAt": "2026-12-28T12:52:20.987Z",
+      "title": "As Yemen’s war escalates, consumers cut spending and businesses suffer",
+      "domain": "Gulf / Iran",
+      "url": "https://www.aljazeera.com/features/2026/12/28/as-yemens-war-escalates-consumers-cut-spending-and-businesses-suffer?traffic_source=rss",
+      "source": "Al Jazeera",
+      "reason": "Detected as high-severity breaking event outside previous cycle forecasts; auto-added for follow-up coverage.",
+      "followUpPrediction": "Follow-up reporting, official statements, or operational impact on (yemen, escalates, consumers, spending, businesses) persists over the next 24–48h.",
+      "followUpChancePct": 72,
+      "resolvesOn": "2026-12-29"
+    },
     {
       "id": "CATCH-india-SXJhbiBzYXlzIG",
       "detectedAt": "2026-12-28T12:50:13.178Z",
@@ -424,12 +2815,16 @@
   "history": [
     {
       "dateIst": "2026-12-28",
-      "updatedAt": "2026-12-28T12:15:52.808Z",
+      "updatedAt": "2026-12-28T12:52:20.987Z",
       "maxKp": 2.33,
-      "aiCount": 14,
+      "aiCount": 27,
+      "alertCount": 16,
+      "newsCount": 100,
       "nakshatra": "Magha",
       "tithi": "Krishna Paksha Panchami",
-      "btcPrice": 48165
+      "lucknowTempC": 20.3,
+      "lucknowAqi": 183,
+      "btcPrice": 48270
     }
   ]
 }
