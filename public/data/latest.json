@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T19:21:47.590Z",
+  "updatedAt": "2026-12-28T12:15:52.808Z",
   "todayIst": "2026-12-28",
   "dayAfterIst": "2026-12-29",
   "scheduleUtc": "03:30 UTC daily (09:00 IST)",
@@ -10,54 +10,6 @@
     "btc": true
   },
   "noaa": [
-    {
-      "timeTag": "2026-12-28T03:00:00",
-      "label": "12-28 03Z",
-      "kp": 1.33,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-28T06:00:00",
-      "label": "12-28 06Z",
-      "kp": 1.33,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-28T09:00:00",
-      "label": "12-28 09Z",
-      "kp": 1.33,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-28T12:00:00",
-      "label": "12-28 12Z",
-      "kp": 1.33,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-28T15:00:00",
-      "label": "12-28 15Z",
-      "kp": 1.33,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-28T18:00:00",
-      "label": "12-28 18Z",
-      "kp": 1.67,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-28T21:00:00",
-      "label": "12-28 21Z",
-      "kp": 1.67,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-29T00:00:00",
-      "label": "12-29 00Z",
-      "kp": 1.67,
-      "status": "predicted"
-    },
     {
       "timeTag": "2026-12-29T03:00:00",
       "label": "12-29 03Z",
@@ -105,9 +57,57 @@
       "label": "12-30 00Z",
       "kp": 1.67,
       "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-30T03:00:00",
+      "label": "12-30 03Z",
+      "kp": 1.33,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-30T06:00:00",
+      "label": "12-30 06Z",
+      "kp": 1.33,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-30T09:00:00",
+      "label": "12-30 09Z",
+      "kp": 1.33,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-30T12:00:00",
+      "label": "12-30 12Z",
+      "kp": 1.67,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-30T15:00:00",
+      "label": "12-30 15Z",
+      "kp": 1.33,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-30T18:00:00",
+      "label": "12-30 18Z",
+      "kp": 1.67,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-30T21:00:00",
+      "label": "12-30 21Z",
+      "kp": 1.33,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2026-12-31T00:00:00",
+      "label": "12-31 00Z",
+      "kp": 2.33,
+      "status": "predicted"
     }
   ],
-  "maxKp": 1.67,
+  "maxKp": 2.33,
   "aiStories": [
     {
       "id": "50891739",
@@ -184,6 +184,16 @@
   ],
   "aiHeadlines": [
     {
+      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+      "pubDate": "Sun, 27 Dec 2026 22:15:00 +0000"
+    },
+    {
+      "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "pubDate": "Sun, 27 Dec 2026 19:32:22 +0000"
+    },
+    {
       "title": "Asia-Pacific ends 2026 on high cyber alert",
       "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
       "pubDate": "Sun, 27 Dec 2026 17:00:00 +0000"
@@ -202,22 +212,12 @@
       "title": "2026 was the year AI pace-quitting became a thing",
       "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
       "pubDate": "Fri, 25 Dec 2026 23:25:29 +0000"
-    },
-    {
-      "title": "In defense of OpenAI's anti-capitalist poet AI agents",
-      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
-      "pubDate": "Thu, 24 Dec 2026 22:32:42 +0000"
-    },
-    {
-      "title": "Why tech made us feel insane this year",
-      "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
-      "pubDate": "Thu, 24 Dec 2026 16:01:28 +0000"
     }
   ],
   "btcUsd": {
-    "price": 50127,
-    "change24hPct": 1.33,
-    "updatedAt": "2026-12-27T19:21:47.590Z"
+    "price": 48165,
+    "change24hPct": -3.48,
+    "updatedAt": "2026-12-28T12:15:52.808Z"
   },
   "skyToday": {
     "dateIso": "2026-12-28",
@@ -244,13 +244,13 @@
       "prediction": "Geomagnetic activity stays below G1 storm (Kp < 5.0) through 2026-12-29 UTC.",
       "chancePct": 88,
       "resolvesOn": "2026-12-29",
-      "basis": "NOAA SWPC live forecast peak Kp is 1.67.",
+      "basis": "NOAA SWPC live forecast peak Kp is 2.33.",
       "criteria": "Verified via NOAA SWPC observed planetary Kp archive."
     },
     {
       "id": "AUTO-AI-2026-12-29",
       "domain": "AI & Models",
-      "prediction": "AI developer chatter remains centered on \"Asia-Pacific ends 2026 on high cyber alert\" and agent tooling over the next 24h.",
+      "prediction": "AI developer chatter remains centered on \"Trump warns Republicans that chip export bill would make attack on Taiwa\" and agent tooling over the next 24h.",
       "chancePct": 68,
       "resolvesOn": "2026-12-29",
       "basis": "Lead headline from TechCrunch AI RSS.",
@@ -260,12 +260,12 @@
   "history": [
     {
       "dateIst": "2026-12-28",
-      "updatedAt": "2026-12-27T19:21:47.590Z",
-      "maxKp": 1.67,
+      "updatedAt": "2026-12-28T12:15:52.808Z",
+      "maxKp": 2.33,
       "aiCount": 14,
       "nakshatra": "Magha",
       "tithi": "Krishna Paksha Panchami",
-      "btcPrice": 50127
+      "btcPrice": 48165
     }
   ]
 }
