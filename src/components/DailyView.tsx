@@ -30,7 +30,6 @@ export function DailyView({ selectedDate, todayIso, ephemeris, kpData, kpLive, s
 
   const hits = WORLD_FORECAST_AUDIT.filter((a) => a.verdict === 'hit').length;
   const blockedTrue = WORLD_FORECAST_AUDIT.filter((a) => a.verdict === 'blocked_actually_true').length;
-  const misses = WORLD_FORECAST_AUDIT.filter((a) => a.verdict === 'miss').length;
 
   const fallbackHighlights = [
     {
@@ -86,20 +85,101 @@ export function DailyView({ selectedDate, todayIso, ephemeris, kpData, kpLive, s
         </p>
       </section>
 
+      {/* Live Breaking Alerts Strip (Global + India + Lucknow) */}
+      {snapshot?.breakingAlerts && snapshot.breakingAlerts.length > 0 && (
+        <section className="section" style={{ marginBottom: '1.5rem' }}>
+          <div className="section-head" style={{ marginBottom: '0.7rem' }}>
+            <div>
+              <h2 style={{ fontSize: '1.08rem', color: 'var(--coral)' }}>
+                <AlertTriangle size={16} style={{ verticalAlign: '-2px', marginRight: '0.35rem' }} />
+                Live Breaking Alerts ({snapshot.breakingAlerts.length})
+              </h2>
+              <p className="section-desc">Captured automatically across BBC, Guardian, Al Jazeera, Google News, The Hindu &amp; Lucknow feeds every 4 hours.</p>
+            </div>
+            <button className="link-btn" onClick={() => onNavigate('world')}>
+              Open World &amp; Lucknow Radar <ArrowRight size={14} />
+            </button>
+          </div>
+          <div className="grid-3">
+            {snapshot.breakingAlerts.slice(0, 3).map((al) => (
+              <a
+                key={al.id}
+                href={al.url}
+                target="_blank"
+                rel="noreferrer"
+                className="card"
+                style={{ textDecoration: 'none', color: 'inherit', padding: '0.88rem 1rem', borderColor: 'rgba(224,109,83,0.34)' }}
+              >
+                <div className="card-meta">
+                  <span className="badge badge-coral">{al.regions[0] || al.bucket}</span>
+                  <span className="mono">{al.source}</span>
+                </div>
+                <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--text)', lineHeight: 1.38 }}>
+                  {al.title}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* For You: Lucknow + Active AI Builder Focus */}
+      <section className="section" style={{ marginBottom: '1.6rem' }}>
+        <div className="grid-2">
+          <div className="card">
+            <div className="card-meta">
+              <span className="badge badge-gold">Lucknow Focus</span>
+              <span className="mono">26.85°N, 80.95°E</span>
+            </div>
+            <h3>
+              {snapshot?.lucknowWeather
+                ? `${snapshot.lucknowWeather.tempC}°C · Rain risk ${snapshot.lucknowWeather.daily?.[0]?.rainProbPct ?? 0}% today / ${snapshot.lucknowWeather.daily?.[1]?.rainProbPct ?? 0}% tomorrow`
+                : 'Lucknow Live Weather & Local Pulse'}
+            </h3>
+            <p style={{ fontSize: '0.84rem', color: 'var(--text-soft)' }}>
+              {snapshot?.lucknowAqi
+                ? `US AQI ${snapshot.lucknowAqi.usAqi} (PM2.5: ${snapshot.lucknowAqi.pm25}). `
+                : ''}
+              {snapshot?.lucknowHeadlines?.[0]?.title
+                ? `Top local story: ${snapshot.lucknowHeadlines[0].title}`
+                : 'Check World & Lucknow Radar for live UP & local advisories.'}
+            </p>
+            <button className="link-btn" style={{ marginTop: 'auto' }} onClick={() => onNavigate('world')}>
+              All Lucknow news &amp; 3-day weather <ArrowRight size={14} />
+            </button>
+          </div>
+
+          <div className="card">
+            <div className="card-meta">
+              <span className="badge badge-blue">For You · Builder Suite</span>
+              <span className="mono">7 active products</span>
+            </div>
+            <h3>Direct Opportunities Across Your B2B AI Repos</h3>
+            <div style={{ fontSize: '0.83rem', color: 'var(--text-soft)', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+              <div><strong>Chatterdesk (WhatsApp AI):</strong> Ship a 1 Jan SIM-binding readiness check for Lucknow/India shops.</div>
+              <div><strong>Ledgermint (Invoice AI):</strong> Add CERT-In bank-change call-back &amp; maker-checker verification.</div>
+              <div><strong>Mediqo / BidLedger / Sitepulse:</strong> Position against MeitY’s 24 Dec AI agent draft (comments due 31 Jan).</div>
+            </div>
+            <button className="link-btn" style={{ marginTop: 'auto' }} onClick={() => onNavigate('digital')}>
+              Full AI &amp; Digital Products Hub <ArrowRight size={14} />
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* Audit Alert Banner on world-forecast-six.vercel.app */}
       <div className="callout warn" style={{ marginBottom: '1.6rem', justifyContent: 'space-between', flexWrap: 'wrap', alignItems: 'center' }}>
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start', maxWidth: '74ch' }}>
           <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: '0.18rem', color: 'var(--amber-warn)' }} />
           <div>
-            <div className="callout-title">Original app audit: world-forecast-six.vercel.app stopped updating on 20 Dec 2026 (7 days stale)</div>
+            <div className="callout-title">Retroactive catch-up active: 28 Dec Cuba strike logged + 4-hour scanning enabled</div>
             <div>
-              Its cron missed both the 21 Dec daily and 27 Dec weekly runs. Yet its predictions held up remarkably well:
-              {' '}<strong>{hits} verified hits</strong>, <strong>{blockedTrue} source-blocked calls that actually came true</strong> (H3 Gulf, H4 BTC), and only <strong>{misses} surprise miss</strong> (A2 MeitY AI paper at 25%).
+              Neither <code>world-forecast-six.vercel.app</code> (frozen 20 Dec) nor our v1 snapshot caught today’s Havana airstrike beforehand. v2 now polls <strong>18 live global/India/Lucknow/AI feeds every 4 hours</strong> and auto-logs any missed breaking event for immediate follow-up tracking.
             </div>
           </div>
         </div>
         <button className="link-btn" onClick={() => onNavigate('audit')}>
-          Full audit &amp; ledger <ArrowRight size={14} />
+          Catch-up ledger &amp; audit <ArrowRight size={14} />
         </button>
       </div>
 
@@ -113,17 +193,17 @@ export function DailyView({ selectedDate, todayIso, ephemeris, kpData, kpLive, s
         <div className="kpi-card">
           <div className="kpi-label"><Telescope size={14} color="var(--gold)" /> Moon &amp; Space Weather</div>
           <div className="kpi-value">{ephemeris.moonIlluminationPct}% lit</div>
-          <div className="kpi-sub">{ephemeris.moonPhaseName} · Kp ≤ {maxKp.toFixed(1)} ({kpLive ? 'live' : 'verified'})</div>
+          <div className="kpi-sub">{ephemeris.moonPhaseName} · Kp ≤ {maxKp.toFixed(1)} ({kpLive ? 'live' : 'daily'})</div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label"><Sparkles size={14} color="var(--coral)" /> Panchang Snapshot</div>
+          <div className="kpi-label"><Sparkles size={14} color="var(--coral)" /> {ephemeris.city.label} Panchang</div>
           <div className="kpi-value" style={{ fontSize: '1.22rem', marginTop: '0.25rem' }}>{ephemeris.panchang.nakshatra}</div>
           <div className="kpi-sub">{ephemeris.panchang.paksha} {ephemeris.panchang.tithiName}</div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label"><Cpu size={14} color="var(--blue)" /> Top Build Ideas</div>
-          <div className="kpi-value">{DIGITAL_PRODUCT_IDEAS.length} active</div>
-          <div className="kpi-sub">3 weekend MVPs · zero stock dependency</div>
+          <div className="kpi-label"><Cpu size={14} color="var(--blue)" /> Catch-Up Queue</div>
+          <div className="kpi-value">{snapshot?.missedEvents?.length ?? 0} tracked</div>
+          <div className="kpi-sub">{snapshot?.sourcesSummary ? `${snapshot.sourcesSummary.ok}/${snapshot.sourcesSummary.total} live sources` : `${DIGITAL_PRODUCT_IDEAS.length} build ideas active`}</div>
         </div>
       </div>
 

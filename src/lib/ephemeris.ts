@@ -11,6 +11,7 @@ export interface CityLocation {
 }
 
 export const CITIES: CityLocation[] = [
+  { id: 'lucknow', label: 'Lucknow', country: 'India', lat: 26.8467, lon: 80.9462, timeZone: 'Asia/Kolkata', utcOffsetHours: 5.5 },
   { id: 'delhi', label: 'New Delhi', country: 'India', lat: 28.6139, lon: 77.209, timeZone: 'Asia/Kolkata', utcOffsetHours: 5.5 },
   { id: 'mumbai', label: 'Mumbai', country: 'India', lat: 19.076, lon: 72.8777, timeZone: 'Asia/Kolkata', utcOffsetHours: 5.5 },
   { id: 'bengaluru', label: 'Bengaluru', country: 'India', lat: 12.9716, lon: 77.5946, timeZone: 'Asia/Kolkata', utcOffsetHours: 5.5 },

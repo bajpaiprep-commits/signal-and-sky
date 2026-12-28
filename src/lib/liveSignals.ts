@@ -19,11 +19,63 @@ export interface AiHeadline {
   title: string;
   url: string;
   pubDate: string;
+  source?: string;
+}
+
+export interface NewsItem {
+  id: string;
+  title: string;
+  url: string;
+  source: string;
+  bucket: 'global' | 'india' | 'lucknow' | 'ai';
+  pubDate: string;
+  summary: string;
+  severity: 'high' | 'medium' | 'info';
+  regions: string[];
+}
+
+export interface LucknowWeather {
+  tempC: number;
+  feelsLikeC: number;
+  humidityPct: number;
+  windKmh: number;
+  weatherCode: number;
+  daily: Array<{ date: string; maxC: number | null; minC: number | null; rainProbPct: number | null }>;
+  updatedAt: string;
+}
+
+export interface LucknowAqi {
+  pm25: number;
+  pm10: number;
+  usAqi: number;
+  updatedAt: string;
+}
+
+export interface EarthquakeItem {
+  id: string;
+  mag: number;
+  place: string;
+  time: string;
+  url: string;
+  tsunami: boolean;
+}
+
+export interface MissedEventItem {
+  id: string;
+  detectedAt: string;
+  title: string;
+  domain: string;
+  url: string;
+  source: string;
+  reason: string;
+  followUpPrediction: string;
+  followUpChancePct: number;
+  resolvesOn: string;
 }
 
 export interface AutoForecastItem {
   id: string;
-  domain: 'AI & Models' | 'Space & Astronomy';
+  domain: string;
   prediction: string;
   chancePct: number;
   resolvesOn: string;
@@ -32,24 +84,39 @@ export interface AutoForecastItem {
 }
 
 export interface DailyRefreshSnapshot {
+  version?: number;
   updatedAt: string;
   todayIst: string;
   dayAfterIst: string;
   scheduleUtc: string;
-  sourcesOk: { noaa: boolean; hn: boolean; techcrunch: boolean; btc: boolean };
+  sourcesOk: Record<string, boolean>;
+  sourcesSummary?: { ok: number; total: number };
   noaa: KpPoint[];
   maxKp: number | null;
+  lucknowWeather?: LucknowWeather | null;
+  lucknowAqi?: LucknowAqi | null;
+  earthquakes?: EarthquakeItem[];
+  breakingAlerts?: NewsItem[];
+  newsFeed?: NewsItem[];
+  globalHeadlines?: NewsItem[];
+  indiaHeadlines?: NewsItem[];
+  lucknowHeadlines?: NewsItem[];
   aiStories: LiveAiStory[];
   aiHeadlines: AiHeadline[];
   btcUsd: { price: number; change24hPct: number; updatedAt: string } | null;
   autoForecasts: AutoForecastItem[];
+  missedEvents?: MissedEventItem[];
   history: Array<{
     dateIst: string;
     updatedAt: string;
     maxKp: number | null;
     aiCount: number;
+    alertCount?: number;
+    newsCount?: number;
     nakshatra: string;
     tithi: string;
+    lucknowTempC?: number | null;
+    lucknowAqi?: number | null;
     btcPrice: number | null;
   }>;
 }

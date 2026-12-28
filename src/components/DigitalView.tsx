@@ -95,16 +95,16 @@ export function DigitalView({ aiStories, aiLive, aiHeadlines }: DigitalViewProps
         </div>
       </section>
 
-      {/* Daily TechCrunch AI Headlines (refreshed by GitHub Actions) */}
+      {/* Complete AI Press & arXiv Headlines (refreshed every 4h by GitHub Actions) */}
       {aiHeadlines.length > 0 && (
         <section className="section">
           <div className="section-head">
             <div>
-              <h2>Daily AI Headlines (TechCrunch RSS)</h2>
-              <p className="section-desc">Refreshed automatically every morning at 09:00 IST by GitHub Actions.</p>
+              <h2>Daily AI Industry Headlines (TechCrunch · Verge · GNews · arXiv)</h2>
+              <p className="section-desc">Refreshed automatically every 4 hours by GitHub Actions so no major AI launch or paper is missed.</p>
             </div>
             <span className="status-chip live">
-              <Radio size={12} /> DAILY RSS
+              <Radio size={12} /> 4H AI RSS
             </span>
           </div>
           <div className="grid-3">
@@ -118,8 +118,8 @@ export function DigitalView({ aiStories, aiLive, aiHeadlines }: DigitalViewProps
                 style={{ textDecoration: 'none', color: 'inherit' }}
               >
                 <div className="card-meta">
-                  <span className="badge badge-blue">AI Press</span>
-                  <span className="mono">{h.pubDate.slice(0, 16)}</span>
+                  <span className="badge badge-blue">{h.source || 'AI Press'}</span>
+                  <span className="mono">{h.pubDate ? h.pubDate.slice(0, 16) : 'Recent'}</span>
                 </div>
                 <h3 style={{ fontSize: '0.94rem', display: 'flex', justifyContent: 'space-between', gap: '0.4rem' }}>
                   <span>{h.title}</span>

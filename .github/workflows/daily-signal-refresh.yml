@@ -2,8 +2,8 @@ name: Daily Signal Refresh
 
 on:
   schedule:
-    # Runs every day at 03:30 UTC (09:00 IST)
-    - cron: '30 3 * * *'
+    # Runs every 4 hours (6x daily: 01:30, 05:30, 09:30, 13:30, 17:30, 21:30 IST) to minimize blind spots
+    - cron: '0 */4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,10 +25,10 @@ jobs:
       - name: Install astronomy-engine only (fast refresh)
         run: npm install --no-save astronomy-engine
 
-      - name: Run daily refresh script
+      - name: Run 18-source refresh & catch-up script
         run: node scripts/refresh-daily.mjs
 
-      - name: Commit and push updated daily JSON
+      - name: Commit and push updated JSON snapshot
         run: |
           git config user.name "signal-and-sky-bot"
           git config user.email "bot@users.noreply.github.com"
@@ -36,6 +36,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No snapshot changes to commit."
           else
-            git commit -m "chore(data): daily signal refresh $(date -u +%Y-%m-%d)"
+            git commit -m "chore(data): 4h signal refresh $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi

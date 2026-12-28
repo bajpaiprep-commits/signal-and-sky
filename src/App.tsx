@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Compass,
   Cpu,
+  Globe2,
   Moon,
   Radio,
   ShieldCheck,
@@ -25,19 +26,21 @@ import {
   type LiveAiStory,
 } from './lib/liveSignals';
 import { DailyView } from './components/DailyView';
+import { WorldRadarView } from './components/WorldRadarView';
 import { DigitalView } from './components/DigitalView';
 import { AstronomyView } from './components/AstronomyView';
 import { AstrologyView } from './components/AstrologyView';
 import { AuditView } from './components/AuditView';
 
-type RouteId = 'daily' | 'digital' | 'astronomy' | 'astrology' | 'audit';
+type RouteId = 'daily' | 'world' | 'digital' | 'astronomy' | 'astrology' | 'audit';
 
 const ROUTES: Array<{ id: RouteId; label: string; icon: typeof Compass }> = [
-  { id: 'daily', label: 'Daily Pulse', icon: Compass },
+  { id: 'daily', label: 'For You', icon: Compass },
+  { id: 'world', label: 'World & Lucknow', icon: Globe2 },
   { id: 'digital', label: 'AI & Builders', icon: Cpu },
   { id: 'astronomy', label: 'Astronomy', icon: Telescope },
   { id: 'astrology', label: 'Astrology', icon: Sparkles },
-  { id: 'audit', label: 'Audit & Ledger', icon: ShieldCheck },
+  { id: 'audit', label: 'Audit & Catch-Up', icon: ShieldCheck },
 ];
 
 const VALID_IDS = new Set<RouteId>(ROUTES.map((r) => r.id));
@@ -60,9 +63,11 @@ export default function App() {
   const [selectedDate, setSelectedDate] = useState<string>(todayIso);
   const [cityId, setCityId] = useState<string>(() => {
     try {
-      return localStorage.getItem('ss_city') || 'delhi';
+      const migrated = localStorage.getItem('ss_city_v2');
+      if (migrated) return migrated;
+      return 'lucknow';
     } catch {
-      return 'delhi';
+      return 'lucknow';
     }
   });
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -94,7 +99,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('ss_city', cityId);
+      localStorage.setItem('ss_city_v2', cityId);
     } catch {
       // ignore
     }
@@ -140,7 +145,7 @@ export default function App() {
     };
   }, []);
 
-  const cronFresh = snapshot ? isSnapshotFresh(snapshot.updatedAt, 26) : false;
+  const cronFresh = snapshot ? isSnapshotFresh(snapshot.updatedAt, 10) : false;
 
   const navigate = (target: string) => {
     const id = target as RouteId;
@@ -169,7 +174,7 @@ export default function App() {
             </span>
             <span>
               Signal &amp; Sky
-              <span className="brand-sub">AI · Digital · Astronomy · Astrology</span>
+              <span className="brand-sub">Lucknow · India · Global · AI · Sky</span>
             </span>
           </a>
 
@@ -209,7 +214,7 @@ export default function App() {
         {unknownNotice && (
           <div className="toast" role="status">
             <span>
-              Unknown route <code>#/{unknownNotice}</code> — redirected safely to <strong>Daily Pulse</strong>.
+              Unknown route <code>#/{unknownNotice}</code> — redirected safely to <strong>For You</strong>.
             </span>
             <button className="icon-btn" style={{ width: '26px', height: '26px' }} onClick={() => setUnknownNotice(null)} aria-label="Dismiss notice">
               <X size={13} />
@@ -257,16 +262,18 @@ export default function App() {
             <span className="status-chip live">
               <Radio size={11} /> EPHEMERIS LIVE
             </span>
+            {snapshot?.sourcesSummary && (
+              <span className="status-chip live">
+                {snapshot.sourcesSummary.ok}/{snapshot.sourcesSummary.total} FEEDS OK
+              </span>
+            )}
             <span className={`status-chip ${kpLive || snapshot?.sourcesOk.noaa ? 'live' : 'warn'}`}>
-              NOAA {kpLive ? 'LIVE' : snapshot?.sourcesOk.noaa ? 'DAILY' : 'SNAPSHOT'}
-            </span>
-            <span className={`status-chip ${aiLive || snapshot?.sourcesOk.hn ? 'live' : 'warn'}`}>
-              AI {aiLive ? 'LIVE' : snapshot?.sourcesOk.hn ? 'DAILY' : 'SNAPSHOT'}
+              NOAA {kpLive ? 'LIVE' : snapshot?.sourcesOk.noaa ? '4H' : 'SNAPSHOT'}
             </span>
             {snapshot && (
               <span
                 className={`status-chip ${cronFresh ? 'live' : 'warn'}`}
-                title={`Source: ${snapshotSource} · Scheduled daily 09:00 IST`}
+                title={`Source: ${snapshotSource} · Scheduled every 4 hours`}
               >
                 CRON {cronFresh ? 'FRESH' : 'STALE'} · {formatIstTimestamp(snapshot.updatedAt)}
               </span>
@@ -285,6 +292,7 @@ export default function App() {
             onNavigate={navigate}
           />
         )}
+        {route === 'world' && <WorldRadarView snapshot={snapshot} />}
         {route === 'digital' && (
           <DigitalView
             aiStories={aiStories}

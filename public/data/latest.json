@@ -2,12 +2,30 @@
   "updatedAt": "2026-12-28T12:15:52.808Z",
   "todayIst": "2026-12-28",
   "dayAfterIst": "2026-12-29",
-  "scheduleUtc": "03:30 UTC daily (09:00 IST)",
+  "scheduleUtc": "Every 4 hours (00:00, 04:00, 08:00, 12:00, 16:00, 20:00 UTC)",
   "sourcesOk": {
+    "guardian_world": true,
+    "bbc_world": true,
+    "gnews_india": true,
+    "gnews_lucknow": true,
+    "the_hindu": true,
+    "arxiv_ai": true,
+    "aljazeera": true,
+    "techcrunch_ai": true,
+    "verge_ai": true,
+    "gnews_ai": true,
+    "gnews_geo": true,
+    "gnews_up": true,
     "noaa": true,
     "hn": true,
-    "techcrunch": true,
+    "lucknow_weather": true,
+    "lucknow_aqi": true,
+    "usgs_quakes": true,
     "btc": true
+  },
+  "sourcesSummary": {
+    "ok": 18,
+    "total": 18
   },
   "noaa": [
     {
@@ -180,6 +198,24 @@
       "comments": 35,
       "createdAt": "2026-10-19T16:00:18Z",
       "author": "skull8888888"
+    },
+    {
+      "id": "50073471",
+      "title": "Launch HN: Consus (YC F24) – LLM gateway for companies handling sensitive data",
+      "url": "https://news.ycombinator.com/item?id=50073471",
+      "points": 36,
+      "comments": 22,
+      "createdAt": "2026-10-13T15:41:00Z",
+      "author": "ericmags"
+    },
+    {
+      "id": "49877515",
+      "title": "Show HN: OpenAPPA – open-source deterministic guardrails that don't break agents",
+      "url": "https://www.openappa.com/",
+      "points": 25,
+      "comments": 12,
+      "createdAt": "2026-09-28T13:20:44Z",
+      "author": "motakuk"
     }
   ],
   "aiHeadlines": [
@@ -196,17 +232,20 @@
     {
       "title": "Asia-Pacific ends 2026 on high cyber alert",
       "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
-      "pubDate": "Sun, 27 Dec 2026 17:00:00 +0000"
+      "pubDate": "Sun, 27 Dec 2026 17:00:00 +0000",
+      "source": "TechCrunch AI"
     },
     {
-      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
-      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
-      "pubDate": "Sat, 26 Dec 2026 21:30:32 +0000"
+      "title": "The year AI broke our faith in the written world",
+      "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "pubDate": "2026-12-28T07:30:00-05:00",
+      "source": "The Verge AI"
     },
     {
-      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
-      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
-      "pubDate": "Sat, 26 Dec 2026 18:25:12 +0000"
+      "title": "The AI race to where?",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+      "pubDate": "2026-12-28T07:00:00-05:00",
+      "source": "The Verge AI"
     },
     {
       "title": "2026 was the year AI pace-quitting became a thing",
@@ -239,6 +278,69 @@
   },
   "autoForecasts": [
     {
+      "id": "AUTO-LKO-WX-2026-12-29",
+      "domain": "Lucknow & UP",
+      "prediction": "Lucknow stays wet/cloudy on 2026-12-29 (rain chance 59%).",
+      "chancePct": 76,
+      "resolvesOn": "2026-12-29",
+      "basis": "Open-Meteo live Lucknow forecast (26.85°N, 80.95°E).",
+      "criteria": "Observed Lucknow temperature & precipitation on Open-Meteo archive."
+    },
+    {
+      "id": "AUTO-LKO-NEWS-2026-12-29",
+      "domain": "Lucknow & UP",
+      "prediction": "Local UP/Lucknow coverage tracks follow-ups on \"UP on alert as raging Cyclone Arnab likely to bring unseasonal rain to Lucknow | I\".",
+      "chancePct": 68,
+      "resolvesOn": "2026-12-29",
+      "basis": "Top signal from Uttar Pradesh News.",
+      "criteria": "Follow-up story appears in Lucknow RSS feed within 24–48h."
+    },
+    {
+      "id": "AUTO-GEO-2026-12-29",
+      "domain": "Global / Geopolitics",
+      "prediction": "Escalation/diplomatic fallout continues around \"Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for anothe\" over the next 24–48h.",
+      "chancePct": 82,
+      "resolvesOn": "2026-12-29",
+      "basis": "Flagged HIGH by Google News Geopolitics (Gulf / Iran).",
+      "criteria": "Continued front-page updates across BBC/Guardian/Al Jazeera."
+    },
+    {
+      "id": "AUTO-CUBA-2026-12-29",
+      "domain": "Global / Geopolitics",
+      "prediction": "Cuba-US tensions keep Havana flight disruptions or UN/regional diplomatic warnings active through 2026-12-29.",
+      "chancePct": 79,
+      "resolvesOn": "2026-12-29",
+      "basis": "28 Dec U.S. airstrikes on Havana Harbor + FAA commercial flight pause.",
+      "criteria": "Confirmed via Reuters/Guardian/The Hindu updates or airline notices."
+    },
+    {
+      "id": "AUTO-IN-2026-12-29",
+      "domain": "India",
+      "prediction": "India national/policy cycle keeps focus on \"Winter Session of Parliament Day 5 LIVE: Govt labels people 'dimagi Naxal' when they\" alongside 1 Jan rule readiness.",
+      "chancePct": 71,
+      "resolvesOn": "2026-12-29",
+      "basis": "Lead item from Google News India.",
+      "criteria": "Follow-up reported in The Hindu or Google News India."
+    },
+    {
+      "id": "AUTO-AI-2026-12-29",
+      "domain": "AI & Models",
+      "prediction": "AI industry discourse keeps momentum around \"Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevi\" & multi-agent tooling.",
+      "chancePct": 72,
+      "resolvesOn": "2026-12-29",
+      "basis": "Top AI item from TechCrunch AI.",
+      "criteria": "Sustained discussion in TechCrunch/Verge/HN AI feeds."
+    },
+    {
+      "id": "AUTO-ME-2026-12-29",
+      "domain": "For You / Builders",
+      "prediction": "Indian SMEs facing Jan 1 WhatsApp SIM-binding & ≤₹500 UPI alert changes drive immediate interest in checklist/compliance tools tied to your B2B AI suite.",
+      "chancePct": 74,
+      "resolvesOn": "2027-01-03",
+      "basis": "DoT/RBI Jan 1 cutover + CERT-In payment-tampering alert + MeitY AI draft.",
+      "criteria": "Measurable engagement on free safety/readiness checklist outreach."
+    },
+    {
       "id": "AUTO-KP-2026-12-29",
       "domain": "Space & Astronomy",
       "prediction": "Geomagnetic activity stays below G1 storm (Kp < 5.0) through 2026-12-29 UTC.",
@@ -253,8 +355,70 @@
       "prediction": "AI developer chatter remains centered on \"Trump warns Republicans that chip export bill would make attack on Taiwa\" and agent tooling over the next 24h.",
       "chancePct": 68,
       "resolvesOn": "2026-12-29",
-      "basis": "Lead headline from TechCrunch AI RSS.",
-      "criteria": "Appears in next day’s top-10 HN AI / TechCrunch AI pulse."
+      "basis": "Historical global seismic base rate (~3–4 M5.0+ quakes/day) + live USGS feed.",
+      "criteria": "USGS 4.5_day GeoJSON feed."
+    }
+  ],
+  "missedEvents": [
+    {
+      "id": "CATCH-india-SXJhbiBzYXlzIG",
+      "detectedAt": "2026-12-28T12:50:13.178Z",
+      "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended - Reuters",
+      "domain": "Gulf / Iran",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
+      "source": "Google News India",
+      "reason": "Detected as high-severity breaking event outside previous cycle forecasts; auto-added for follow-up coverage.",
+      "followUpPrediction": "Follow-up reporting, official statements, or operational impact on (iran, talks, unless, sanctions, lifted) persists over the next 24–48h.",
+      "followUpChancePct": 72,
+      "resolvesOn": "2026-12-29"
+    },
+    {
+      "id": "CATCH-india-RWlnaHQgQXNzYW",
+      "detectedAt": "2026-12-28T12:50:13.178Z",
+      "title": "Eight Assam workers killed in explosion at illegal Meghalaya coal mine",
+      "domain": "India",
+      "url": "https://www.thehindu.com/elections/meghalaya-assembly/meghalaya-coal-mine-workers-trapped/article71856166.ece",
+      "source": "The Hindu National",
+      "reason": "Detected as high-severity breaking event outside previous cycle forecasts; auto-added for follow-up coverage.",
+      "followUpPrediction": "Follow-up reporting, official statements, or operational impact on (eight, assam, workers, killed, explosion) persists over the next 24–48h.",
+      "followUpChancePct": 72,
+      "resolvesOn": "2026-12-29"
+    },
+    {
+      "id": "CATCH-global-SXJhbiBkaXNtaX",
+      "detectedAt": "2026-12-28T12:50:13.178Z",
+      "title": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’ - The Guardian",
+      "domain": "Gulf / Iran",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOZlc4a0pERC11dUlsei1zd1l3VDZSRFZmVlBMYXk2RDdLR05JVXFBQUVqM0xmT0QyWTFvOC12aWVvR3IwY1ZuXzU0aWhoUF85Wmp4TzZKaGxhd1pKcGJSUUxLdzlkcEpNT3QzY2txN2l5bGphNm11M0xEOFZUUmJKSDRNTUpnX3JsRVNtRGVTZDI2dw?oc=5",
+      "source": "Google News Geopolitics",
+      "reason": "Detected as high-severity breaking event outside previous cycle forecasts; auto-added for follow-up coverage.",
+      "followUpPrediction": "Follow-up reporting, official statements, or operational impact on (iran, dismisses, proposal, direct, talks) persists over the next 24–48h.",
+      "followUpChancePct": 72,
+      "resolvesOn": "2026-12-29"
+    },
+    {
+      "id": "CATCH-india-V2ludGVyIFNlc3",
+      "detectedAt": "2026-12-28T12:50:13.178Z",
+      "title": "Winter Session of Parliament Day 5 LIVE: Govt labels people 'dimagi Naxal' when they refuse to give up land, says Rahul Gandhi - The Hindu",
+      "domain": "India",
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNa2VZTlJrbDE2MnRlQVhUTjlHV3JtSlJRLTBxdm1YSHdWRldCX01yaXRsWXRHS09HZDd6SUkzMWlYWHpvQXJEOF9tSk1WdVhFS2tjei10d05Qdkx3eDJURGF6SmotR2pIX1RDdnllTWJKNG9PaTB2OWFwOFdDUXVTUzdyblk1WDFLeVgtLXFmQl8xRnlSaVZmYnBjY05ER05vOGQ4NU9GZ3JNWlNyc3AyczQ2WnZqblo3NnU0VVNWTjFBTmRTN1o0LS1DbGZSNkc2c3EzS3RINVRFQVU4ejBTVVBLUU9tdHRPR19PT3dxdGZxaEkxWXV5aEkyU0FBUmpLNUgw?oc=5",
+      "source": "Google News India",
+      "reason": "Detected as high-severity breaking event outside previous cycle forecasts; auto-added for follow-up coverage.",
+      "followUpPrediction": "Follow-up reporting, official statements, or operational impact on (winter, session, parliament, govt, labels) persists over the next 24–48h.",
+      "followUpChancePct": 72,
+      "resolvesOn": "2026-12-29"
+    },
+    {
+      "id": "MISS-CUBA-2026-12-28",
+      "detectedAt": "2026-12-28T12:44:00.000Z",
+      "title": "U.S. launched airstrikes on military & naval shipyard targets in Havana Harbor, Cuba",
+      "domain": "Geopolitics / Cuba",
+      "url": "https://www.thehindu.com/news/international/us-attacks-cuba-donald-trump-december-28-2026-live-updates/article71864419.ece",
+      "source": "The Hindu / The Guardian",
+      "reason": "Prior snapshot only polled AI, Space Weather, and BTC — geopolitical feeds were not connected yet.",
+      "followUpPrediction": "Heightened Havana airspace disruptions, airline reroutes, and diplomatic UN/CARICOM statements continue through 30 Dec 2026.",
+      "followUpChancePct": 82,
+      "resolvesOn": "2026-12-30"
     }
   ],
   "history": [

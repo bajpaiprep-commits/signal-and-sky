@@ -71,6 +71,57 @@ export function AuditView({ snapshot }: AuditViewProps) {
         </div>
       </div>
 
+      {/* Retroactive Missed Events & Catch-Up Queue */}
+      {snapshot?.missedEvents && snapshot.missedEvents.length > 0 && (
+        <section className="section">
+          <div className="section-head">
+            <div>
+              <h2>Retroactive Catch-Up Queue (Missed Events Automatically Covered)</h2>
+              <p className="section-desc">
+                Any major breaking event that wasn’t in the previous cycle’s predictions (including the 28 Dec Cuba airstrike) is logged here and immediately assigned a follow-up forecast.
+              </p>
+            </div>
+            <span className="badge badge-coral">{snapshot.missedEvents.length} caught up</span>
+          </div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Domain</th>
+                  <th>Missed Breaking Event &amp; Reason</th>
+                  <th>Follow-Up Forecast</th>
+                  <th>Resolves</th>
+                </tr>
+              </thead>
+              <tbody>
+                {snapshot.missedEvents.map((m) => (
+                  <tr key={m.id}>
+                    <td className="mono" style={{ fontWeight: 700, whiteSpace: 'nowrap', color: 'var(--coral)' }}>{m.id}</td>
+                    <td><span className="badge badge-amber">{m.domain}</span></td>
+                    <td style={{ maxWidth: '340px' }}>
+                      <a href={m.url} target="_blank" rel="noreferrer" style={{ color: 'var(--text)', fontWeight: 600 }}>
+                        {m.title}
+                      </a>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--muted)', marginTop: '0.18rem' }}>
+                        {m.source} · {m.reason}
+                      </div>
+                    </td>
+                    <td style={{ maxWidth: '320px' }}>
+                      <div>{m.followUpPrediction}</div>
+                      <span className="mono" style={{ color: 'var(--gold-ink)', fontSize: '0.78rem' }}>
+                        Chance: {m.followUpChancePct}%
+                      </span>
+                    </td>
+                    <td className="mono" style={{ whiteSpace: 'nowrap' }}>{m.resolvesOn}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       {/* Full Verification Table */}
       <section className="section">
         <div className="section-head">
