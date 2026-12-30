@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Compass,
   Cpu,
+  Crosshair,
   Globe2,
   Moon,
   Orbit,
@@ -28,6 +29,7 @@ import {
   type LiveAiStory,
 } from './lib/liveSignals';
 import { DailyView } from './components/DailyView';
+import { IronManCityHud } from './components/IronManCityHud';
 import { KrrishChamberView } from './components/KrrishChamberView';
 import { FutureOracleView } from './components/FutureOracleView';
 import { WorldRadarView } from './components/WorldRadarView';
@@ -36,11 +38,12 @@ import { AstronomyView } from './components/AstronomyView';
 import { AstrologyView } from './components/AstrologyView';
 import { AuditView } from './components/AuditView';
 
-type RouteId = 'daily' | 'krrish' | 'oracle' | 'world' | 'digital' | 'astronomy' | 'astrology' | 'audit';
+type RouteId = 'hud' | 'krrish' | 'daily' | 'oracle' | 'world' | 'digital' | 'astronomy' | 'astrology' | 'audit';
 
 const ROUTES: Array<{ id: RouteId; label: string; icon: typeof Compass }> = [
+  { id: 'hud', label: 'Iron Man HUD', icon: Crosshair },
+  { id: 'krrish', label: 'Krrish Chronos', icon: Orbit },
   { id: 'daily', label: 'For You', icon: Compass },
-  { id: 'krrish', label: 'Chronos', icon: Orbit },
   { id: 'oracle', label: 'Future Oracle', icon: ScanEye },
   { id: 'world', label: 'World & Lucknow', icon: Globe2 },
   { id: 'digital', label: 'AI & Builders', icon: Cpu },
@@ -53,9 +56,9 @@ const VALID_IDS = new Set<RouteId>(ROUTES.map((r) => r.id));
 
 function parseHashRoute(): { route: RouteId; unknownHash: string | null } {
   const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim().toLowerCase();
-  if (!raw || raw === '') return { route: 'daily', unknownHash: null };
+  if (!raw || raw === '') return { route: 'hud', unknownHash: null };
   if (VALID_IDS.has(raw as RouteId)) return { route: raw as RouteId, unknownHash: null };
-  return { route: 'daily', unknownHash: raw };
+  return { route: 'hud', unknownHash: raw };
 }
 
 export default function App() {
@@ -216,7 +219,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="container">
+      <main className="container" style={route === 'hud' ? { maxWidth: '1440px', paddingTop: '1rem' } : undefined}>
         {unknownNotice && (
           <div className="toast" role="status">
             <span>
@@ -228,65 +231,74 @@ export default function App() {
           </div>
         )}
 
-        {/* Shared Date, City & Telemetry Control Strip */}
-        <div className="control-strip">
-          <div className="control-group">
-            <button
-              className={`seg-btn ${selectedDate === todayIso ? 'active' : ''}`}
-              onClick={() => setSelectedDate(todayIso)}
-            >
-              Today ({todayIso.slice(5)})
-            </button>
-            <button
-              className={`seg-btn ${selectedDate === tomorrowIso ? 'active' : ''}`}
-              onClick={() => setSelectedDate(tomorrowIso)}
-            >
-              Day After ({tomorrowIso.slice(5)})
-            </button>
-            <input
-              type="date"
-              className="ctrl-input"
-              aria-label="Pick forecast date"
-              value={selectedDate}
-              onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
-            />
-            <select
-              className="ctrl-input"
-              aria-label="Select city for sunrise and Panchang"
-              value={cityId}
-              onChange={(e) => setCityId(e.target.value)}
-            >
-              {CITIES.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.label}, {c.country}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="status-row">
-            <span className="status-chip live">
-              <Radio size={11} /> EPHEMERIS LIVE
-            </span>
-            {snapshot?.sourcesSummary && (
-              <span className="status-chip live">
-                {snapshot.sourcesSummary.ok}/{snapshot.sourcesSummary.total} FEEDS OK
-              </span>
-            )}
-            <span className={`status-chip ${kpLive || snapshot?.sourcesOk.noaa ? 'live' : 'warn'}`}>
-              NOAA {kpLive ? 'LIVE' : snapshot?.sourcesOk.noaa ? '4H' : 'SNAPSHOT'}
-            </span>
-            {snapshot && (
-              <span
-                className={`status-chip ${cronFresh ? 'live' : 'warn'}`}
-                title={`Source: ${snapshotSource} · Scheduled every 4 hours`}
+        {/* Shared Date, City & Telemetry Control Strip (hidden in full Movie Mode HUD) */}
+        {route !== 'hud' && (
+          <div className="control-strip">
+            <div className="control-group">
+              <button
+                className={`seg-btn ${selectedDate === todayIso ? 'active' : ''}`}
+                onClick={() => setSelectedDate(todayIso)}
               >
-                CRON {cronFresh ? 'FRESH' : 'STALE'} · {formatIstTimestamp(snapshot.updatedAt)}
-              </span>
-            )}
-          </div>
-        </div>
+                Today ({todayIso.slice(5)})
+              </button>
+              <button
+                className={`seg-btn ${selectedDate === tomorrowIso ? 'active' : ''}`}
+                onClick={() => setSelectedDate(tomorrowIso)}
+              >
+                Day After ({tomorrowIso.slice(5)})
+              </button>
+              <input
+                type="date"
+                className="ctrl-input"
+                aria-label="Pick forecast date"
+                value={selectedDate}
+                onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
+              />
+              <select
+                className="ctrl-input"
+                aria-label="Select city for sunrise and Panchang"
+                value={cityId}
+                onChange={(e) => setCityId(e.target.value)}
+              >
+                {CITIES.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.label}, {c.country}
+                  </option>
+                ))}
+              </select>
+            </div>
 
+            <div className="status-row">
+              <span className="status-chip live">
+                <Radio size={11} /> EPHEMERIS LIVE
+              </span>
+              {snapshot?.sourcesSummary && (
+                <span className="status-chip live">
+                  {snapshot.sourcesSummary.ok}/{snapshot.sourcesSummary.total} FEEDS OK
+                </span>
+              )}
+              <span className={`status-chip ${kpLive || snapshot?.sourcesOk.noaa ? 'live' : 'warn'}`}>
+                NOAA {kpLive ? 'LIVE' : snapshot?.sourcesOk.noaa ? '4H' : 'SNAPSHOT'}
+              </span>
+              {snapshot && (
+                <span
+                  className={`status-chip ${cronFresh ? 'live' : 'warn'}`}
+                  title={`Source: ${snapshotSource} · Scheduled every 4 hours`}
+                >
+                  CRON {cronFresh ? 'FRESH' : 'STALE'} · {formatIstTimestamp(snapshot.updatedAt)}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
+
+        {route === 'hud' && (
+          <IronManCityHud
+            snapshot={snapshot}
+            ephemeris={ephemeris}
+            onSwitchToKrrish={() => navigate('krrish')}
+          />
+        )}
         {route === 'daily' && (
           <DailyView
             selectedDate={selectedDate}
