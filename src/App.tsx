@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  Box,
   Compass,
   Cpu,
-  Crosshair,
   Globe2,
   Moon,
-  Orbit,
   Radio,
   ScanEye,
   ShieldCheck,
@@ -31,8 +30,7 @@ import {
 } from './lib/liveSignals';
 import { DailyView } from './components/DailyView';
 import { KrrishFutureWall } from './components/KrrishFutureWall';
-import { IronManCityHud } from './components/IronManCityHud';
-import { KrrishChamberView } from './components/KrrishChamberView';
+import { JarvisReconstructionView } from './components/JarvisReconstructionView';
 import { FutureOracleView } from './components/FutureOracleView';
 import { WorldRadarView } from './components/WorldRadarView';
 import { DigitalView } from './components/DigitalView';
@@ -40,12 +38,11 @@ import { AstronomyView } from './components/AstronomyView';
 import { AstrologyView } from './components/AstrologyView';
 import { AuditView } from './components/AuditView';
 
-type RouteId = 'wall' | 'hud' | 'krrish' | 'daily' | 'oracle' | 'world' | 'digital' | 'astronomy' | 'astrology' | 'audit';
+type RouteId = 'wall' | 'recon' | 'daily' | 'oracle' | 'world' | 'digital' | 'astronomy' | 'astrology' | 'audit';
 
 const ROUTES: Array<{ id: RouteId; label: string; icon: typeof Compass }> = [
   { id: 'wall', label: 'Emerald Wall', icon: Tv },
-  { id: 'hud', label: 'Iron Man HUD', icon: Crosshair },
-  { id: 'krrish', label: 'Krrish Chronos', icon: Orbit },
+  { id: 'recon', label: '3D Recon', icon: Box },
   { id: 'daily', label: 'For You', icon: Compass },
   { id: 'oracle', label: 'Future Oracle', icon: ScanEye },
   { id: 'world', label: 'World & Lucknow', icon: Globe2 },
@@ -59,9 +56,10 @@ const VALID_IDS = new Set<RouteId>(ROUTES.map((r) => r.id));
 
 function parseHashRoute(): { route: RouteId; unknownHash: string | null } {
   const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim().toLowerCase();
-  if (!raw || raw === '') return { route: 'wall', unknownHash: null };
+  if (!raw || raw === '') return { route: 'recon', unknownHash: null };
+  if (raw === 'hud' || raw === 'krrish') return { route: 'recon', unknownHash: null };
   if (VALID_IDS.has(raw as RouteId)) return { route: raw as RouteId, unknownHash: null };
-  return { route: 'wall', unknownHash: raw };
+  return { route: 'recon', unknownHash: raw };
 }
 
 export default function App() {
@@ -222,11 +220,11 @@ export default function App() {
         </div>
       </header>
 
-      <main className="container" style={route === 'hud' || route === 'wall' ? { maxWidth: '1440px', paddingTop: '1rem' } : undefined}>
+      <main className="container" style={route === 'recon' || route === 'wall' ? { maxWidth: '1440px', paddingTop: '1rem' } : undefined}>
         {unknownNotice && (
           <div className="toast" role="status">
             <span>
-              Unknown route <code>#/{unknownNotice}</code> — redirected safely to <strong>Emerald Wall</strong>.
+              Unknown route <code>#/{unknownNotice}</code> — redirected safely to <strong>3D Recon</strong>.
             </span>
             <button className="icon-btn" style={{ width: '26px', height: '26px' }} onClick={() => setUnknownNotice(null)} aria-label="Dismiss notice">
               <X size={13} />
@@ -235,7 +233,7 @@ export default function App() {
         )}
 
         {/* Shared Date, City & Telemetry Control Strip (hidden in full Movie Mode views) */}
-        {route !== 'hud' && route !== 'wall' && (
+        {route !== 'recon' && route !== 'wall' && (
           <div className="control-strip">
             <div className="control-group">
               <button
@@ -302,12 +300,8 @@ export default function App() {
             onSwitchMode={(target) => navigate(target)}
           />
         )}
-        {route === 'hud' && (
-          <IronManCityHud
-            snapshot={snapshot}
-            ephemeris={ephemeris}
-            onSwitchToKrrish={() => navigate('krrish')}
-          />
+        {route === 'recon' && (
+          <JarvisReconstructionView snapshot={snapshot} ephemeris={ephemeris} />
         )}
         {route === 'daily' && (
           <DailyView
@@ -320,7 +314,6 @@ export default function App() {
             onNavigate={navigate}
           />
         )}
-        {route === 'krrish' && <KrrishChamberView snapshot={snapshot} ephemeris={ephemeris} />}
         {route === 'oracle' && <FutureOracleView snapshot={snapshot} ephemeris={ephemeris} />}
         {route === 'world' && <WorldRadarView snapshot={snapshot} />}
         {route === 'digital' && (

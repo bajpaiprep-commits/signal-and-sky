@@ -6,7 +6,7 @@ import type { DailyRefreshSnapshot } from '../lib/liveSignals';
 interface KrrishFutureWallProps {
   snapshot: DailyRefreshSnapshot | null;
   ephemeris: EphemerisReport;
-  onSwitchMode: (route: 'hud' | 'krrish') => void;
+  onSwitchMode: (route: 'recon') => void;
 }
 
 interface VisionItem {
@@ -251,8 +251,7 @@ export function KrrishFutureWall({ snapshot, ephemeris, onSwitchMode }: KrrishFu
         <div className="kw-top mono">
           <span>KRRISH · EMERALD FUTURE WALL</span>
           <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <button className="kw-chip-btn" onClick={() => onSwitchMode('hud')}>Iron Man HUD</button>
-            <button className="kw-chip-btn" onClick={() => onSwitchMode('krrish')}>Chronos Rings</button>
+            <button className="kw-chip-btn" onClick={() => onSwitchMode('recon')}>3D Recon (Jarvis)</button>
             <button className="kw-chip-btn" onClick={() => setAutoPlay((a) => !a)}>
               {autoPlay ? <Pause size={12} style={{ verticalAlign: '-2px' }} /> : <Play size={12} style={{ verticalAlign: '-2px' }} />} AUTO
             </button>
