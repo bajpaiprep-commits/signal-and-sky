@@ -227,9 +227,12 @@ export function FutureOracleView({ snapshot, ephemeris }: FutureOracleViewProps)
       <section className="section">
         <div className="section-head">
           <div>
-            <h2><Clock size={18} style={{ verticalAlign: '-3px', marginRight: '0.35rem', color: 'var(--gold-ink)' }} />Time-Jump Horizon Scanner</h2>
-            <p className="section-desc">Jump forward from the next 6 hours out to 5 years across Lucknow, India, Geopolitics, AI, Astronomy &amp; Earth.</p>
+            <h2><Clock size={18} style={{ verticalAlign: '-3px', marginRight: '0.35rem', color: 'var(--gold-ink)' }} />Time-Jump Horizon Scanner ({horizons[horizon].length} predictions in {horizon.toUpperCase()})</h2>
+            <p className="section-desc">Jump forward from the next 6 hours out to 5 years across Lucknow, India, Geopolitics, AI, Cyber, Astronomy &amp; Earth.</p>
           </div>
+          <span className="badge badge-gold">
+            {Object.values(horizons).reduce((s, arr) => s + arr.length, 0)} total horizon calls
+          </span>
         </div>
 
         <div className="horizon-strip">
@@ -240,7 +243,7 @@ export function FutureOracleView({ snapshot, ephemeris }: FutureOracleViewProps)
               onClick={() => setHorizon(h.id)}
             >
               <span className="horizon-label">{h.label}</span>
-              <span className="horizon-sub">{h.sub}</span>
+              <span className="horizon-sub">{h.sub} · {horizons[h.id].length}</span>
             </button>
           ))}
         </div>

@@ -104,17 +104,35 @@ export function KrrishFutureWall({ snapshot, ephemeris, onSwitchMode }: KrrishFu
   const lkoAqi = snapshot?.lucknowAqi?.usAqi ?? 174;
   const maxKp = snapshot?.maxKp ?? 3.67;
 
-  const visions: VisionItem[] = useMemo(
-    () => [
+  const visions: VisionItem[] = useMemo(() => {
+    const core: VisionItem[] = [
       { id: '01', tier: 'PHYSICAL 87%', date: '31 DEC 2026 – 1 JAN 2027', label: 'Lucknow Cold Snap & Fog', title: `Lucknow Drops to ${lkoMin}°C · Unhealthy AQI ${lkoAqi} & Dawn Mist`, detail: `${lkoRh}% humidity + sharp temperature dip traps PM2.5 near ground. Expect clear daytime sun, zero rain, and morning fog delays at Amausi (LKO).`, basis: 'Open-Meteo / CPCB Lucknow', scene: 'skyline' },
       { id: '02', tier: 'LOCKED 100%', date: '1 JAN 2027 · 00:00 IST', label: 'India Jan 1 Digital Cutover', title: 'WhatsApp SIM-Binding, ≤₹500 SMS Cutoff & TRAI Rebates', detail: 'Published DoT / RBI / TRAI mandates take effect at midnight. Strong lead window for Chatterdesk & Ledgermint readiness checks.', basis: 'DoT / RBI / Economic Times', scene: 'shield' },
       { id: '03', tier: 'LIVE SIGNAL 76%', date: '30 DEC – 6 JAN 2027', label: 'Cuba Strikes → UNSC Standoff', title: 'Diplomatic Clash Escalates After Havana Harbor Airstrikes', detail: 'UN Security Council emergency meeting intensifies standoff; flight reroutes continue with 24% tail risk of secondary retaliation.', basis: 'BBC / Guardian / Al Jazeera', scene: 'globe' },
       { id: '04', tier: 'LIVE SIGNAL 82%', date: 'JAN 2027', label: 'Gemini Breach & AI Chip Bill', title: 'Post-Breach AI Security & Multi-Model Routing Wave', detail: 'Following Google’s confirmed 2-model code breach & U.S. chip export-control bill, enterprises accelerate multi-provider failover.', basis: 'Reuters / CNBC / The Verge', scene: 'chip' },
       { id: '05', tier: 'LOCKED 99%', date: '31 DEC – 7 JAN 2027', label: 'Quadrantid Meteors & New Moon', title: 'Moon–Venus–Spica → Quadrantids (4 Jan) → New Moon (7 Jan)', detail: 'Deterministic orbital geometry verified by astronomy-engine. Cleanest launch reset window opens after 7 Jan.', basis: 'NASA SKYCAL / EarthSky', scene: 'cosmos' },
       { id: '06', tier: 'LOCKED 100%', date: '31 DEC & 31 JAN 2027', label: 'ITR, Fusion & MeitY Deadlines', title: 'ITR & Copilot Fusion Discount (31 Dec) · MeitY Draft (31 Jan)', detail: 'Statutory tax window & 30% discount expire 31 Dec; India’s 26-question AI consultation closes 31 Jan 2027.', basis: 'Income Tax India / MyGov MeitY', scene: 'timeline' },
-    ],
-    [lkoTemp, lkoMin, lkoRh, lkoAqi],
-  );
+    ];
+    const sceneFor = (d: string): VisionItem['scene'] => {
+      if (/lucknow/i.test(d)) return 'skyline';
+      if (/india/i.test(d)) return 'shield';
+      if (/global|cuba|gulf|ukraine|china/i.test(d)) return 'globe';
+      if (/ai|cyber|hn/i.test(d)) return 'chip';
+      if (/space|astro/i.test(d)) return 'cosmos';
+      return 'timeline';
+    };
+    const liveExtras: VisionItem[] = (snapshot?.autoForecasts || []).slice(0, 18).map((af, idx) => ({
+      id: String(7 + idx).padStart(2, '0'),
+      tier: `LIVE ${af.chancePct}%`,
+      date: af.resolvesOn,
+      label: `${af.domain.slice(0, 16)} · ${af.prediction.slice(0, 20)}`,
+      title: af.prediction,
+      detail: `${af.criteria} (Domain: ${af.domain})`,
+      basis: af.basis,
+      scene: sceneFor(af.domain),
+    }));
+    return [...core, ...liveExtras];
+  }, [lkoTemp, lkoMin, lkoRh, lkoAqi, snapshot]);
 
   useEffect(() => {
     if (!autoPlay) return;
@@ -305,15 +323,15 @@ export function KrrishFutureWall({ snapshot, ephemeris, onSwitchMode }: KrrishFu
 
           <aside className="kw-side">
             <div className="kw-panel">
-              <div className="kw-phead mono"><span>FUTURE QUEUE</span><span>{current.id}/0{visions.length}</span></div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+              <div className="kw-phead mono"><span>FUTURE QUEUE</span><span>{current.id}/{visions.length}</span></div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', maxHeight: '320px', overflowY: 'auto', paddingRight: '0.15rem' }}>
                 {visions.map((v, i) => (
                   <button
                     key={v.id}
                     className={`kw-item ${i === idx ? 'active' : ''}`}
                     onClick={() => setIdx(i)}
                   >
-                    <span>{v.id} · {v.label}</span>
+                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{v.id} · {v.label}</span>
                     <span className="mono">{v.tier.split(' ')[1]}</span>
                   </button>
                 ))}

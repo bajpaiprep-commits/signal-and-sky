@@ -11,13 +11,17 @@ const HIGH_ALERT_RE = /\b(strike|strikes|airstrike|airstrikes|attack|attacked|mi
 const MED_ALERT_RE = /\b(alert|warning|sanction|sanctions|tariff|tariffs|protest|tension|deploy|warship|drone|fog|aqi|smog|severe|disruption|delay|launch|releases|released|announces|announced|preview|open[- ]weights|law|bill|consultation|rule|deadline|ban|rbi|meity|cert-in|trai|upi|aadhaar|lucknow|uttar pradesh|cuba|iran|hormuz|gaza|israel|ukraine|russia|taiwan|china|pakistan)\b/i;
 
 const REGION_RULES = [
-  { tag: 'Lucknow / UP', re: /\b(lucknow|uttar pradesh|lko|amausi|gomti|yogi|up govt|awadh|kanpur|varanasi|ayodhya|noida)\b/i },
-  { tag: 'Cuba', re: /\b(cuba|havana|diaz-canel|díaz-canel|caribbean)\b/i },
-  { tag: 'Gulf / Iran', re: /\b(iran|hormuz|tehran|israel|gaza|lebanon|hezbollah|yemen|houthi|red sea|iraq|gulf|tanker|ukmto)\b/i },
-  { tag: 'Ukraine / Russia', re: /\b(ukraine|kyiv|russia|moscow|putin|zelensky)\b/i },
-  { tag: 'India', re: /\b(india|indian|delhi|mumbai|bengaluru|modi|parliament|rbi|meity|isro|sebi|trai|upi|aadhaar|cert-in)\b/i },
-  { tag: 'China / US', re: /\b(china|beijing|taiwan|trump|white house|pentagon|faa|congress|sanctions|tariff)\b/i },
-  { tag: 'AI Industry', re: /\b(openai|anthropic|claude|gemini|chatgpt|gpt-|llm|mistral|meta ai|deepseek|nvidia|hugging face|agent|mcp|ai model|artificial intelligence|qwen|minimax|arxiv)\b/i },
+  { tag: 'Lucknow / UP', re: /\b(lucknow|uttar pradesh|lko|amausi|gomti|yogi|up govt|awadh|kanpur|varanasi|ayodhya|noida|prayagraj|agra)\b/i },
+  { tag: 'Cuba', re: /\b(cuba|havana|diaz-canel|díaz-canel|caribbean|guantanamo)\b/i },
+  { tag: 'Gulf / Iran', re: /\b(iran|hormuz|tehran|israel|gaza|lebanon|hezbollah|yemen|houthi|red sea|iraq|gulf|tanker|ukmto|syria|saudi|qatar|uae)\b/i },
+  { tag: 'Ukraine / Russia', re: /\b(ukraine|kyiv|russia|moscow|putin|zelensky|nato|crimea|donbas)\b/i },
+  { tag: 'India', re: /\b(india|indian|delhi|mumbai|bengaluru|hyderabad|chennai|kolkata|modi|parliament|rbi|meity|isro|sebi|trai|upi|aadhaar|cert-in|rupee|supreme court)\b/i },
+  { tag: 'China / US', re: /\b(china|beijing|taiwan|trump|white house|pentagon|faa|congress|sanctions|tariff|xi jinping|south china sea|korea|japan)\b/i },
+  { tag: 'Europe / UK', re: /\b(europe|eu|uk|britain|london|france|paris|germany|berlin|spain|italy|poland|ecb|starmer|macron)\b/i },
+  { tag: 'Cyber / Sec', re: /\b(breach|hack|hacker|ransomware|zero-day|vulnerability|exploit|malware|phishing|cyberattack|cve-|data leak|ddos)\b/i },
+  { tag: 'AI Industry', re: /\b(openai|anthropic|claude|gemini|chatgpt|gpt-|llm|mistral|meta ai|deepseek|nvidia|hugging face|agent|mcp|ai model|artificial intelligence|qwen|minimax|arxiv|chip|gpu|semiconductor|robotics)\b/i },
+  { tag: 'Space / Science', re: /\b(nasa|spacex|starship|isro|orbit|satellite|asteroid|mars|moon|solar|eclipse|comet|telescope|quantum|biotech|fusion)\b/i },
+  { tag: 'Climate / Energy', re: /\b(cyclone|hurricane|typhoon|flood|drought|heatwave|cold wave|wildfire|earthquake|tsunami|oil|crude|opec|lng|climate|emissions|solar power)\b/i },
 ];
 
 const norm = (d) => ((d % 360) + 360) % 360;
@@ -182,35 +186,61 @@ async function main() {
   const sourcesOk = {};
   const feedResults = [];
 
-  // 1. RSS & Atom feeds (Global, Geopolitics, India, Lucknow, AI Industry, arXiv)
+  // 1. RSS & Atom feeds (30 sources: Global, Geopolitics, Regions, India, Lucknow/UP, AI, Cyber, Space, Climate)
   const rssSpecs = [
-    { key: 'bbc_world', name: 'BBC World', bucket: 'global', max: 10, url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
-    { key: 'guardian_world', name: 'The Guardian World', bucket: 'global', max: 10, url: 'https://www.theguardian.com/world/rss' },
-    { key: 'aljazeera', name: 'Al Jazeera', bucket: 'global', max: 10, url: 'https://www.aljazeera.com/xml/rss/all.xml' },
-    { key: 'gnews_geo', name: 'Google News Geopolitics', bucket: 'global', max: 12, url: 'https://news.google.com/rss/search?q=geopolitics+OR+war+OR+strike+OR+missile+OR+Cuba+OR+Iran+OR+Hormuz&hl=en-IN&gl=IN&ceid=IN:en' },
-    { key: 'gnews_india', name: 'Google News India', bucket: 'india', max: 12, url: 'https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en' },
-    { key: 'the_hindu', name: 'The Hindu National', bucket: 'india', max: 10, url: 'https://www.thehindu.com/news/national/feeder/default.rss' },
-    { key: 'gnews_lucknow', name: 'Lucknow News', bucket: 'lucknow', max: 12, url: 'https://news.google.com/rss/search?q=Lucknow&hl=en-IN&gl=IN&ceid=IN:en' },
-    { key: 'gnews_up', name: 'Uttar Pradesh News', bucket: 'lucknow', max: 10, url: 'https://news.google.com/rss/search?q=%22Uttar+Pradesh%22+Lucknow+policy+OR+weather+OR+AQI+OR+alert&hl=en-IN&gl=IN&ceid=IN:en' },
-    { key: 'techcrunch_ai', name: 'TechCrunch AI', bucket: 'ai', max: 8, url: 'https://techcrunch.com/category/artificial-intelligence/feed/' },
-    { key: 'verge_ai', name: 'The Verge AI', bucket: 'ai', max: 8, url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml' },
-    { key: 'gnews_ai', name: 'Google News AI Industry', bucket: 'ai', max: 12, url: 'https://news.google.com/rss/search?q=OpenAI+OR+Anthropic+OR+Gemini+OR+%22AI+model%22+OR+Nvidia+AI+OR+MeitY+AI&hl=en-IN&gl=IN&ceid=IN:en' },
-    { key: 'arxiv_ai', name: 'arXiv cs.AI', bucket: 'ai', max: 6, url: 'https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=6' },
+    // Global & Geopolitics
+    { key: 'bbc_world', name: 'BBC World', bucket: 'global', max: 25, url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
+    { key: 'guardian_world', name: 'The Guardian World', bucket: 'global', max: 25, url: 'https://www.theguardian.com/world/rss' },
+    { key: 'aljazeera', name: 'Al Jazeera', bucket: 'global', max: 25, url: 'https://www.aljazeera.com/xml/rss/all.xml' },
+    { key: 'nyt_world', name: 'NYT World', bucket: 'global', max: 20, url: 'https://rss.nytimes.com/services/xml/rss/nyt/World.xml' },
+    { key: 'france24', name: 'France 24', bucket: 'global', max: 20, url: 'https://www.france24.com/en/rss' },
+    { key: 'dw_world', name: 'DW World', bucket: 'global', max: 20, url: 'https://rss.dw.com/xml/rss-en-world' },
+    { key: 'gnews_geo', name: 'Google News Geopolitics', bucket: 'global', max: 25, url: 'https://news.google.com/rss/search?q=geopolitics+OR+war+OR+strike+OR+missile+OR+NATO+OR+sanctions+OR+UNSC&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_americas', name: 'GNews Cuba & Americas', bucket: 'global', max: 20, url: 'https://news.google.com/rss/search?q=Cuba+OR+Havana+OR+US+airstrike+OR+CARICOM+OR+Venezuela+OR+Mexico+tariff&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_mideast_asia', name: 'GNews Gulf / Asia', bucket: 'global', max: 25, url: 'https://news.google.com/rss/search?q=Iran+OR+Hormuz+OR+Israel+OR+Gaza+OR+Taiwan+OR+Ukraine+OR+Russia+OR+China+trade&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_climate', name: 'GNews Climate & Disasters', bucket: 'global', max: 18, url: 'https://news.google.com/rss/search?q=cyclone+OR+earthquake+OR+flood+OR+tsunami+OR+cold+wave+OR+wildfire+OR+energy+crisis&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'nasa_news', name: 'NASA Breaking', bucket: 'global', max: 12, url: 'https://www.nasa.gov/rss/dyn/breaking_news.rss' },
+    // India National, Policy, Tech & Economy
+    { key: 'gnews_india', name: 'Google News India', bucket: 'india', max: 25, url: 'https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'the_hindu', name: 'The Hindu National', bucket: 'india', max: 25, url: 'https://www.thehindu.com/news/national/feeder/default.rss' },
+    { key: 'gnews_india_biz', name: 'GNews India Biz & Startups', bucket: 'india', max: 25, url: 'https://news.google.com/rss/search?q=India+startup+OR+SaaS+OR+economy+OR+exports+OR+semiconductor+OR+digital+India&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'toi_india', name: 'Times of India', bucket: 'india', max: 20, url: 'https://timesofindia.indiatimes.com/rssfeedstopstories.cms' },
+    { key: 'ndtv_india', name: 'NDTV India', bucket: 'india', max: 20, url: 'https://feeds.feedburner.com/ndtvnews-india-news' },
+    { key: 'gnews_india_tech', name: 'GNews India Policy/RBI', bucket: 'india', max: 20, url: 'https://news.google.com/rss/search?q=RBI+OR+UPI+OR+MeitY+OR+TRAI+OR+CERT-In+OR+ISRO+OR+India+AI+OR+SIM+binding&hl=en-IN&gl=IN&ceid=IN:en' },
+    // Lucknow & Uttar Pradesh
+    { key: 'gnews_lucknow', name: 'Lucknow News', bucket: 'lucknow', max: 25, url: 'https://news.google.com/rss/search?q=Lucknow&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_up', name: 'Uttar Pradesh Policy/Wx', bucket: 'lucknow', max: 22, url: 'https://news.google.com/rss/search?q=%22Uttar+Pradesh%22+weather+OR+AQI+OR+fog+OR+alert+OR+policy+OR+metro+OR+airport&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_lko_biz', name: 'Lucknow Biz/Tech/Infra', bucket: 'lucknow', max: 18, url: 'https://news.google.com/rss/search?q=Lucknow+airport+OR+IndiGo+OR+startup+OR+IT+OR+biotech+OR+expressway+OR+rail&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_up_break', name: 'UP Breaking Alerts', bucket: 'lucknow', max: 18, url: 'https://news.google.com/rss/search?q=%22Uttar+Pradesh%22+OR+Kanpur+OR+Varanasi+OR+Ayodhya+OR+Noida+breaking+OR+alert&hl=en-IN&gl=IN&ceid=IN:en' },
+    // AI, Software, Chips, Startups & Cyber
+    { key: 'techcrunch_ai', name: 'TechCrunch AI', bucket: 'ai', max: 20, url: 'https://techcrunch.com/category/artificial-intelligence/feed/' },
+    { key: 'verge_ai', name: 'The Verge AI', bucket: 'ai', max: 20, url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml' },
+    { key: 'wired_ai', name: 'WIRED AI', bucket: 'ai', max: 18, url: 'https://www.wired.com/feed/tag/ai/latest/rss' },
+    { key: 'mit_tech', name: 'MIT Tech Review', bucket: 'ai', max: 15, url: 'https://www.technologyreview.com/feed/' },
+    { key: 'arstechnica', name: 'Ars Technica', bucket: 'ai', max: 15, url: 'https://feeds.arstechnica.com/arstechnica/technology-lab' },
+    { key: 'bleeping_cyber', name: 'BleepingComputer', bucket: 'ai', max: 15, url: 'https://www.bleepingcomputer.com/feed/' },
+    { key: 'gnews_ai', name: 'GNews AI & Chips', bucket: 'ai', max: 25, url: 'https://news.google.com/rss/search?q=OpenAI+OR+Anthropic+OR+Gemini+OR+%22AI+model%22+OR+Nvidia+AI+OR+DeepSeek+OR+%22AI+chip%22&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'arxiv_ai', name: 'arXiv cs.AI', bucket: 'ai', max: 15, url: 'https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=15' },
+    { key: 'arxiv_cl', name: 'arXiv cs.CL', bucket: 'ai', max: 12, url: 'https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=12' },
   ];
 
-  await Promise.all(
-    rssSpecs.map(async (spec) => {
-      try {
-        const xml = await safeFetchText(spec.url);
-        const parsed = parseFeed(xml, spec.name, spec.bucket, spec.max);
-        sourcesOk[spec.key] = parsed.length > 0;
-        feedResults.push(...parsed);
-      } catch (err) {
-        console.warn(`${spec.key} failed:`, err.message);
-        sourcesOk[spec.key] = false;
-      }
-    }),
-  );
+  // Fetch in batches of 10 to avoid bursting rate limits
+  for (let i = 0; i < rssSpecs.length; i += 10) {
+    const batch = rssSpecs.slice(i, i + 10);
+    await Promise.all(
+      batch.map(async (spec) => {
+        try {
+          const xml = await safeFetchText(spec.url, 12000);
+          const parsed = parseFeed(xml, spec.name, spec.bucket, spec.max);
+          sourcesOk[spec.key] = parsed.length > 0;
+          feedResults.push(...parsed);
+        } catch (err) {
+          console.warn(`${spec.key} failed:`, err.message);
+          sourcesOk[spec.key] = false;
+        }
+      }),
+    );
+  }
 
   // 2. NOAA SWPC Kp space weather (supports new object array schema + legacy array schema)
   let noaa = [];
@@ -240,11 +270,12 @@ async function main() {
     sourcesOk.noaa = false;
   }
 
-  // 3. Hacker News Algolia AI pulse
+  // 3. Hacker News Algolia AI pulse (latest 30 AI/tech stories)
   let aiStories = [];
   try {
     const json = await safeFetchJson(
-      'https://hn.algolia.com/api/v1/search_by_date?query=AI%20OR%20LLM%20OR%20agent&tags=story&numericFilters=points%3E20&hitsPerPage=10',
+      'https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story&numericFilters=points%3E5&hitsPerPage=30',
+      15000,
     );
     aiStories = (json.hits || [])
       .filter((h) => h.title)
@@ -267,7 +298,8 @@ async function main() {
   let lucknowWeather = null;
   try {
     const w = await safeFetchJson(
-      'https://api.open-meteo.com/v1/forecast?latitude=26.8467&longitude=80.9462&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia/Kolkata&forecast_days=3',
+      'https://api.open-meteo.com/v1/forecast?latitude=26.8467&longitude=80.9462&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia/Kolkata&forecast_days=7',
+      18000,
     );
     if (w?.current) {
       lucknowWeather = {
@@ -319,7 +351,7 @@ async function main() {
   try {
     const q = await safeFetchJson('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson');
     earthquakes = (q.features || [])
-      .slice(0, 12)
+      .slice(0, 30)
       .map((f) => ({
         id: String(f.id),
         mag: Number(f.properties?.mag || 0),
@@ -354,14 +386,14 @@ async function main() {
     sourcesOk.btc = false;
   }
 
-  // Merge & dedupe news across all 12 RSS/Atom sources
-  const newsFeed = dedupeNews(feedResults).slice(0, 100);
-  const breakingAlerts = newsFeed.filter((n) => n.severity === 'high').slice(0, 16);
-  const globalHeadlines = newsFeed.filter((n) => n.bucket === 'global').slice(0, 20);
-  const indiaHeadlines = newsFeed.filter((n) => n.bucket === 'india').slice(0, 16);
-  const lucknowHeadlines = newsFeed.filter((n) => n.bucket === 'lucknow').slice(0, 16);
-  const aiPress = newsFeed.filter((n) => n.bucket === 'ai').slice(0, 18);
-  const aiHeadlines = aiPress.slice(0, 6).map((h) => ({ title: h.title, url: h.url, pubDate: h.pubDate, source: h.source }));
+  // Merge & dedupe news across all 30 RSS/Atom sources
+  const newsFeed = dedupeNews(feedResults).slice(0, 350);
+  const breakingAlerts = newsFeed.filter((n) => n.severity === 'high').slice(0, 60);
+  const globalHeadlines = newsFeed.filter((n) => n.bucket === 'global').slice(0, 100);
+  const indiaHeadlines = newsFeed.filter((n) => n.bucket === 'india').slice(0, 80);
+  const lucknowHeadlines = newsFeed.filter((n) => n.bucket === 'lucknow').slice(0, 70);
+  const aiPress = newsFeed.filter((n) => n.bucket === 'ai').slice(0, 80);
+  const aiHeadlines = aiPress.slice(0, 40).map((h) => ({ title: h.title, url: h.url, pubDate: h.pubDate, source: h.source }));
 
   // Build Retroactive Missed Events & Catch-Up Queue
   const priorForecasts = Array.isArray(prev.autoForecasts) ? prev.autoForecasts : [];
@@ -377,9 +409,9 @@ async function main() {
     url: 'https://www.thehindu.com/news/international/us-attacks-cuba-donald-trump-december-28-2026-live-updates/article71864419.ece',
     source: 'The Hindu / The Guardian',
     reason: 'Prior snapshot only polled AI, Space Weather, and BTC — geopolitical feeds were not connected yet.',
-    followUpPrediction: 'Heightened Havana airspace disruptions, airline reroutes, and diplomatic UN/CARICOM statements continue through 30 Dec 2026.',
+    followUpPrediction: 'Heightened Havana airspace disruptions, airline reroutes, and diplomatic UN/CARICOM statements continue through 31 Dec 2026.',
     followUpChancePct: 82,
-    resolvesOn: '2026-12-30',
+    resolvesOn: '2026-12-31',
   };
   const missedEvents = [...prevMissed];
   const cubaKey = seededCuba.title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 42);
@@ -391,7 +423,6 @@ async function main() {
   for (const alert of breakingAlerts) {
     const k = alert.title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 42);
     if (seenMissedKeys.has(k)) continue;
-    // Skip duplicate Cuba headlines already covered by seeded entry
     if (/\bcuba\b/i.test(alert.title) && /\bstrike|attack|havana\b/i.test(alert.title)) continue;
     if (!matchesPriorForecast(alert.title, priorForecasts)) {
       seenMissedKeys.add(k);
@@ -410,115 +441,228 @@ async function main() {
       });
     }
   }
-  const cappedMissed = missedEvents.slice(0, 30);
+  const cappedMissed = missedEvents.slice(0, 60);
 
-  // Build comprehensive Auto-Generated Predictions across ALL priority domains
+  // Build massive Auto-Generated Predictions Engine (50+ live forecasts across ALL domains!)
   const skyToday = computeDaySky(todayIst);
   const skyNext = computeDaySky(dayAfterIst);
   const stormRiskPct = maxKp === null ? 15 : maxKp >= 5 ? 72 : maxKp >= 4 ? 38 : 12;
-
-  const topGeo = breakingAlerts.find((a) => a.bucket === 'global') || globalHeadlines[0];
-  const topIndia = indiaHeadlines[0];
-  const topLucknow = lucknowHeadlines[0];
-  const topAi = aiPress[0] || aiStories[0];
+  const plus3Ist = getIstIso(3);
+  const plus7Ist = getIstIso(7);
   const maxQuake = earthquakes[0] || null;
   const lkoMin = lucknowWeather?.daily?.[1]?.minC ?? lucknowWeather?.daily?.[0]?.minC ?? null;
   const lkoRain = lucknowWeather?.daily?.[1]?.rainProbPct ?? 0;
 
-  const autoForecasts = [
-    {
-      id: `AUTO-LKO-WX-${dayAfterIst}`,
+  const autoForecasts = [];
+  const usedPredKeys = new Set();
+  const pushPred = (obj) => {
+    const key = obj.prediction.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (usedPredKeys.has(key)) return;
+    usedPredKeys.add(key);
+    autoForecasts.push(obj);
+  };
+
+  // A. Lucknow 7-day weather & AQI predictions
+  pushPred({
+    id: `AUTO-LKO-WX-${dayAfterIst}`,
+    domain: 'Lucknow & UP',
+    severity: lkoMin !== null && lkoMin <= 10 ? 'high' : 'medium',
+    prediction:
+      lkoMin !== null && lkoMin <= 12
+        ? `Lucknow winter chill/morning mist continues on ${dayAfterIst} (low ~${lkoMin}°C${lucknowAqi ? `, US AQI ~${lucknowAqi.usAqi}` : ''}).`
+        : `Lucknow stays ${lkoRain >= 40 ? 'wet/cloudy' : 'mostly dry'} on ${dayAfterIst} (rain chance ${lkoRain}%).`,
+    chancePct: lkoMin !== null && lkoMin <= 12 ? 86 : 78,
+    resolvesOn: dayAfterIst,
+    basis: 'Open-Meteo live Lucknow forecast (26.85°N, 80.95°E).',
+    criteria: 'Observed Lucknow temperature & precipitation on Open-Meteo archive.',
+  });
+
+  if (lucknowAqi) {
+    pushPred({
+      id: `AUTO-LKO-AQI-${dayAfterIst}`,
       domain: 'Lucknow & UP',
+      severity: lucknowAqi.usAqi >= 150 ? 'high' : 'info',
       prediction:
-        lkoMin !== null && lkoMin <= 12
-          ? `Lucknow winter chill/morning mist continues on ${dayAfterIst} (low ~${lkoMin}°C${lucknowAqi ? `, US AQI ~${lucknowAqi.usAqi}` : ''}).`
-          : `Lucknow stays ${lkoRain >= 40 ? 'wet/cloudy' : 'mostly dry'} on ${dayAfterIst} (rain chance ${lkoRain}%).`,
-      chancePct: lkoMin !== null && lkoMin <= 12 ? 84 : 76,
+        lucknowAqi.usAqi >= 150
+          ? `Lucknow air quality stays Unhealthy (US AQI ≥ 135, current ${lucknowAqi.usAqi}, PM2.5 ${lucknowAqi.pm25}) through ${dayAfterIst} morning inversion.`
+          : `Lucknow air quality remains Moderate/Sensitive (US AQI < 150, current ${lucknowAqi.usAqi}) over the next 24h.`,
+      chancePct: lucknowAqi.usAqi >= 150 ? 81 : 72,
       resolvesOn: dayAfterIst,
-      basis: 'Open-Meteo live Lucknow forecast (26.85°N, 80.95°E).',
-      criteria: 'Observed Lucknow temperature & precipitation on Open-Meteo archive.',
-    },
-    ...(topLucknow
-      ? [{
-          id: `AUTO-LKO-NEWS-${dayAfterIst}`,
-          domain: 'Lucknow & UP',
-          prediction: `Local UP/Lucknow coverage tracks follow-ups on "${topLucknow.title.slice(0, 82)}".`,
-          chancePct: 68,
-          resolvesOn: dayAfterIst,
-          basis: `Top signal from ${topLucknow.source}.`,
-          criteria: 'Follow-up story appears in Lucknow RSS feed within 24–48h.',
-        }]
-      : []),
-    ...(topGeo
-      ? [{
-          id: `AUTO-GEO-${dayAfterIst}`,
-          domain: 'Global / Geopolitics',
-          prediction: `Escalation/diplomatic fallout continues around "${topGeo.title.slice(0, 86)}" over the next 24–48h.`,
-          chancePct: topGeo.severity === 'high' ? 82 : 66,
-          resolvesOn: dayAfterIst,
-          basis: `Flagged ${topGeo.severity.toUpperCase()} by ${topGeo.source} (${topGeo.regions.join(', ')}).`,
-          criteria: 'Continued front-page updates across BBC/Guardian/Al Jazeera.',
-        }]
-      : []),
-    {
-      id: `AUTO-CUBA-${dayAfterIst}`,
-      domain: 'Global / Geopolitics',
-      prediction: `Cuba-US tensions keep Havana flight disruptions or UN/regional diplomatic warnings active through ${dayAfterIst}.`,
-      chancePct: 79,
-      resolvesOn: dayAfterIst,
-      basis: '28 Dec U.S. airstrikes on Havana Harbor + FAA commercial flight pause.',
-      criteria: 'Confirmed via Reuters/Guardian/The Hindu updates or airline notices.',
-    },
-    ...(topIndia
-      ? [{
-          id: `AUTO-IN-${dayAfterIst}`,
-          domain: 'India',
-          prediction: `India national/policy cycle keeps focus on "${topIndia.title.slice(0, 84)}" alongside 1 Jan rule readiness.`,
-          chancePct: 71,
-          resolvesOn: dayAfterIst,
-          basis: `Lead item from ${topIndia.source}.`,
-          criteria: 'Follow-up reported in The Hindu or Google News India.',
-        }]
-      : []),
-    ...(topAi
-      ? [{
-          id: `AUTO-AI-${dayAfterIst}`,
-          domain: 'AI & Models',
-          prediction: `AI industry discourse keeps momentum around "${topAi.title.slice(0, 80)}" & multi-agent tooling.`,
-          chancePct: 72,
-          resolvesOn: dayAfterIst,
-          basis: `Top AI item from ${'source' in topAi ? topAi.source : 'Hacker News AI'}.`,
-          criteria: 'Sustained discussion in TechCrunch/Verge/HN AI feeds.',
-        }]
-      : []),
-    {
-      id: `AUTO-ME-${dayAfterIst}`,
-      domain: 'For You / Builders',
-      prediction: `Indian SMEs facing Jan 1 WhatsApp SIM-binding & ≤₹500 UPI alert changes drive immediate interest in checklist/compliance tools tied to your B2B AI suite.`,
-      chancePct: 74,
-      resolvesOn: '2027-01-03',
-      basis: 'DoT/RBI Jan 1 cutover + CERT-In payment-tampering alert + MeitY AI draft.',
-      criteria: 'Measurable engagement on free safety/readiness checklist outreach.',
-    },
-    {
-      id: `AUTO-KP-${dayAfterIst}`,
-      domain: 'Space & Astronomy',
-      prediction: `Geomagnetic activity stays below G1 storm (Kp < 5.0) through ${dayAfterIst} UTC.`,
-      chancePct: 100 - stormRiskPct,
-      resolvesOn: dayAfterIst,
-      basis: maxKp !== null ? `NOAA SWPC live forecast peak Kp is ${maxKp}.` : 'Baseline quiet solar wind outlook.',
-      criteria: 'Verified via NOAA SWPC observed Kp archive.',
-    },
-    {
-      id: `AUTO-EQ-${dayAfterIst}`,
-      domain: 'Global / Disasters',
-      prediction: `At least one M5.0+ global earthquake is logged on USGS over the next 24h (recent max: M${maxQuake ? maxQuake.mag.toFixed(1) : '—'}).`,
-      chancePct: 86,
-      resolvesOn: dayAfterIst,
-      basis: 'Historical global seismic base rate (~3–4 M5.0+ quakes/day) + live USGS feed.',
-      criteria: 'USGS 4.5_day GeoJSON feed.',
-    },
+      basis: 'Open-Meteo live Air Quality sensor (Lucknow).',
+      criteria: 'Peak hourly US AQI in Lucknow on next day.',
+    });
+  }
+
+  for (const d of (lucknowWeather?.daily || []).slice(2, 7)) {
+    const isCold = (d.minC ?? 15) <= 10;
+    const isWet = (d.rainProbPct ?? 0) >= 35;
+    pushPred({
+      id: `AUTO-LKO-DAY-${d.date}`,
+      domain: 'Lucknow & UP',
+      severity: isCold || isWet ? 'medium' : 'info',
+      prediction: `Lucknow ${d.date}: temps range ${d.minC ?? '—'}°C–${d.maxC ?? '—'}°C with ${isWet ? `rain/showers risk (${d.rainProbPct}%)` : `dry skies (${d.rainProbPct ?? 0}% rain)`}${isCold ? ' & cold-morning fog risk' : ''}.`,
+      chancePct: isWet ? 62 : 76,
+      resolvesOn: d.date,
+      basis: 'Open-Meteo 7-day deterministic forecast.',
+      criteria: 'Actual Lucknow daily min/max/precip observation.',
+    });
+  }
+
+  // B. Dynamic Lucknow & UP news-driven predictions (top 12 distinct stories)
+  lucknowHeadlines.slice(0, 12).forEach((item, idx) => {
+    pushPred({
+      id: `AUTO-LKO-N${idx + 1}-${dayAfterIst}`,
+      domain: 'Lucknow & UP',
+      severity: item.severity,
+      prediction: `Lucknow/UP follow-up watch: "${item.title.slice(0, 92)}".`,
+      chancePct: item.severity === 'high' ? 76 : 64,
+      resolvesOn: item.severity === 'high' ? dayAfterIst : plus3Ist,
+      basis: `${item.source} (${item.regions.join(', ')}).`,
+      criteria: 'Follow-up report appears in Lucknow/UP feeds within 24–72h.',
+      sourceUrl: item.url,
+    });
+  });
+
+  // C. Core Geopolitics anchors + top 20 live Global/Geopolitical signal predictions
+  pushPred({
+    id: `AUTO-CUBA-${dayAfterIst}`,
+    domain: 'Global / Geopolitics',
+    severity: 'high',
+    prediction: `Cuba–U.S. standoff keeps Havana airspace reroutes or UN/CARICOM diplomatic warnings active through ${plus3Ist}.`,
+    chancePct: 79,
+    resolvesOn: plus3Ist,
+    basis: '28 Dec U.S. airstrikes on Havana Harbor + ongoing UNSC reaction.',
+    criteria: 'Confirmed via Guardian/Al Jazeera/BBC/The Hindu reporting.',
+  });
+
+  globalHeadlines.filter((g) => g.severity === 'high' || g.severity === 'medium').slice(0, 20).forEach((item, idx) => {
+    const isHigh = item.severity === 'high';
+    pushPred({
+      id: `AUTO-GEO-N${idx + 1}-${dayAfterIst}`,
+      domain: `Global · ${item.regions[0] || 'World'}`,
+      severity: item.severity,
+      prediction: `${isHigh ? 'Escalation/response' : 'Policy & coverage'} continues: "${item.title.slice(0, 92)}".`,
+      chancePct: isHigh ? 78 : 65,
+      resolvesOn: isHigh ? dayAfterIst : plus3Ist,
+      basis: `Flagged ${item.severity.toUpperCase()} by ${item.source}.`,
+      criteria: 'Subsequent coverage logged in global RSS feeds.',
+      sourceUrl: item.url,
+    });
+  });
+
+  // D. India National, Policy & Digital Rules predictions (top 12 live items)
+  indiaHeadlines.slice(0, 12).forEach((item, idx) => {
+    pushPred({
+      id: `AUTO-IN-N${idx + 1}-${dayAfterIst}`,
+      domain: 'India',
+      severity: item.severity,
+      prediction: `India policy/news watch: "${item.title.slice(0, 92)}".`,
+      chancePct: item.severity === 'high' ? 77 : 67,
+      resolvesOn: item.severity === 'high' ? dayAfterIst : plus3Ist,
+      basis: `Lead item from ${item.source} (${item.regions.join(', ')}).`,
+      criteria: 'Follow-up appears in Hindu/TOI/NDTV/GNews India feeds.',
+      sourceUrl: item.url,
+    });
+  });
+
+  // E. AI Industry, Chips, Cyber & Research predictions (top 14 AI press + top 6 HN stories)
+  aiPress.slice(0, 14).forEach((item, idx) => {
+    const isSec = item.regions.includes('Cyber / Sec') || /\b(breach|hack|cve|ransomware|zero-day|vulnerability|security)\b/i.test(item.title);
+    pushPred({
+      id: `AUTO-AI-N${idx + 1}-${dayAfterIst}`,
+      domain: isSec ? 'Cyber & AI Sec' : 'AI & Models',
+      severity: isSec ? 'high' : item.severity,
+      prediction: isSec
+        ? `Security patch/advisory watch: "${item.title.slice(0, 86)}".`
+        : `AI adoption/rival watch: "${item.title.slice(0, 86)}".`,
+      chancePct: isSec ? 80 : 69,
+      resolvesOn: isSec ? plus3Ist : plus7Ist,
+      basis: `Source: ${item.source}.`,
+      criteria: 'Follow-up coverage or HN/GitHub developer traction within 3–7 days.',
+      sourceUrl: item.url,
+    });
+  });
+
+  aiStories.slice(0, 6).forEach((st, idx) => {
+    pushPred({
+      id: `AUTO-HN-${idx + 1}-${dayAfterIst}`,
+      domain: 'AI Builders / HN',
+      severity: 'info',
+      prediction: `Builder traction (${st.points} pts): "${st.title.slice(0, 84)}" drives forks/benchmarks.`,
+      chancePct: Math.min(82, 55 + Math.round(st.points / 15)),
+      resolvesOn: plus7Ist,
+      basis: `Live Hacker News traction (${st.points} pts, ${st.comments} comments).`,
+      criteria: 'Sustained HN/GitHub mentions over next 7 days.',
+      sourceUrl: st.url,
+    });
+  });
+
+  // F. Personalized Builder & Digital Product Suite forecasts (7 products)
+  const builderCalls = [
+    { id: 'ME-CHATTER', chance: 78, text: 'Jan 1 WhatsApp/Telegram SIM-binding confusion drives immediate SME demand for Chatterdesk readiness checklists & onboarding flows.' },
+    { id: 'ME-LEDGER', chance: 76, text: 'Optional ≤₹500 UPI SMS alert cutoff lifts interest in Ledgermint auto-reconciliation digests & CERT-In payment-change checks.' },
+    { id: 'ME-MEDIQO', chance: 74, text: `Cold snap & high Lucknow AQI (~${lucknowAqi?.usAqi ?? 157}) boost respiratory clinic appointment traffic — prime pilot timing for Mediqo AI triage.` },
+    { id: 'ME-BID', chance: 68, text: 'Q1 FY27 tender season pushes Indian contractors toward BidLedger/RFP Copilot speed & compliance auditing.' },
+    { id: 'ME-SITE', chance: 71, text: 'Winter fog & weather volatility across North India raise utility of Sitepulse automated daily site & delay logs.' },
+    { id: 'ME-MEITY', chance: 84, text: 'Ahead of MeitY’s 31 Jan AI draft close, B2B buyers increasingly ask for human-in-the-loop logs & vendor-agnostic model routing.' },
   ];
+  for (const bc of builderCalls) {
+    pushPred({
+      id: `AUTO-${bc.id}-${dayAfterIst}`,
+      domain: 'For You / Builders',
+      severity: 'medium',
+      prediction: bc.text,
+      chancePct: bc.chance,
+      resolvesOn: plus7Ist,
+      basis: 'Cross-referenced live India rules + Lucknow weather + 7-repo product suite.',
+      criteria: 'Inbound interest, demo replies, or checklist downloads tracked locally.',
+    });
+  }
+
+  // G. Space, Astronomy, Earthquakes & Climate baseline forecasts
+  pushPred({
+    id: `AUTO-KP-${dayAfterIst}`,
+    domain: 'Space & Astronomy',
+    severity: (maxKp ?? 0) >= 5 ? 'high' : 'info',
+    prediction: `Geomagnetic activity stays below G1 storm (Kp < 5.0) through ${dayAfterIst} UTC (forecast peak Kp ${maxKp ?? '—'}).`,
+    chancePct: 100 - stormRiskPct,
+    resolvesOn: dayAfterIst,
+    basis: maxKp !== null ? `NOAA SWPC live forecast peak Kp is ${maxKp}.` : 'Baseline quiet solar wind outlook.',
+    criteria: 'Verified via NOAA SWPC observed Kp archive.',
+  });
+
+  pushPred({
+    id: `AUTO-SKY-${dayAfterIst}`,
+    domain: 'Astronomy & Sky',
+    severity: 'info',
+    prediction: `Sky phase transitions to ${skyNext.paksha} ${skyNext.tithi} · ${skyNext.nakshatra} (${skyNext.moonIllumPct}% Moon illumination) over ${dayAfterIst}.`,
+    chancePct: 99,
+    resolvesOn: dayAfterIst,
+    basis: 'Deterministic astronomy-engine orbital ephemeris.',
+    criteria: 'Astronomical exact calculation (Lucknow 26.85°N, 80.95°E).',
+  });
+
+  pushPred({
+    id: `AUTO-EQ5-${dayAfterIst}`,
+    domain: 'Global / Disasters',
+    severity: (maxQuake?.mag ?? 0) >= 6.0 ? 'high' : 'info',
+    prediction: `At least one M5.0+ global earthquake is logged on USGS over the next 24h (recent peak: M${maxQuake ? maxQuake.mag.toFixed(1) : '—'} near ${maxQuake ? maxQuake.place.slice(0, 40) : 'Ring of Fire'}).`,
+    chancePct: 86,
+    resolvesOn: dayAfterIst,
+    basis: 'Global seismic base rate (~3–4 M5.0+ quakes/day) + live USGS feed.',
+    criteria: 'USGS 4.5_day GeoJSON feed.',
+  });
+
+  pushPred({
+    id: `AUTO-EQ6-${plus7Ist}`,
+    domain: 'Global / Disasters',
+    severity: 'medium',
+    prediction: `At least one major M6.0+ earthquake occurs globally before ${plus7Ist} (~2–3/week historical base rate).`,
+    chancePct: 79,
+    resolvesOn: plus7Ist,
+    basis: 'Historical USGS global seismic rate & active plate boundary telemetry.',
+    criteria: 'USGS M6.0+ logged event within 7 days.',
+  });
 
   const existingHistory = Array.isArray(prev.history) ? prev.history : [];
   const filteredHistory = existingHistory.filter((h) => h.dateIst !== todayIst);
@@ -530,6 +674,7 @@ async function main() {
       aiCount: aiPress.length + aiStories.length,
       alertCount: breakingAlerts.length,
       newsCount: newsFeed.length,
+      forecastCount: autoForecasts.length,
       nakshatra: skyToday.nakshatra,
       tithi: `${skyToday.paksha} ${skyToday.tithi}`,
       lucknowTempC: lucknowWeather?.tempC ?? null,
@@ -550,16 +695,16 @@ async function main() {
   const lkoMinVal = lucknowWeather?.daily?.[1]?.minC ?? lucknowWeather?.tempC ?? 10;
   const lkoRainVal = lucknowWeather?.daily?.[0]?.rainProbPct ?? 0;
   const oracleVectors = [
-    { axis: 'Geopolitics', score: Math.min(98, Math.max(25, 42 + geoHighCount * 5)) },
-    { axis: 'AI & Chips', score: Math.min(98, Math.max(35, 58 + aiSecHits * 8 + Math.min(aiPress.length, 15))) },
+    { axis: 'Geopolitics', score: Math.min(98, Math.max(25, 42 + geoHighCount * 3)) },
+    { axis: 'AI & Chips', score: Math.min(98, Math.max(35, 58 + aiSecHits * 5 + Math.min(aiPress.length, 20))) },
     { axis: 'Lucknow Stress', score: Math.min(98, Math.max(22, Math.round((lkoAqiVal / 240) * 55 + (lkoMinVal <= 10 ? 28 : 10) + (lkoRainVal >= 40 ? 18 : 4)))) },
-    { axis: 'India Policy', score: Math.min(96, Math.max(30, 62 + indiaHeadlines.filter((i) => i.severity !== 'info').length * 4)) },
-    { axis: 'Earth / Quakes', score: Math.min(95, Math.max(18, 28 + quakes5 * 11)) },
+    { axis: 'India Policy', score: Math.min(96, Math.max(30, 62 + indiaHeadlines.filter((i) => i.severity !== 'info').length * 2)) },
+    { axis: 'Earth / Quakes', score: Math.min(95, Math.max(18, 28 + quakes5 * 7)) },
     { axis: 'Space / Sky', score: Math.min(95, Math.max(15, Math.round((maxKp ?? 3.0) * 18))) },
   ];
 
   const out = {
-    version: 3,
+    version: 4,
     updatedAt,
     todayIst,
     dayAfterIst,
@@ -589,7 +734,7 @@ async function main() {
 
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify(out, null, 2) + '\n');
-  console.log(`Refreshed v2 latest.json for ${todayIst}: ${okCount}/${totalSources} sources OK | ${newsFeed.length} news | ${breakingAlerts.length} high alerts | ${cappedMissed.length} catch-up events | ${autoForecasts.length} forecasts`);
+  console.log(`Refreshed v4 latest.json for ${todayIst}: ${okCount}/${totalSources} sources OK | ${newsFeed.length} news | ${breakingAlerts.length} high alerts | ${cappedMissed.length} catch-up events | ${autoForecasts.length} forecasts`);
 }
 
 main().catch((err) => {

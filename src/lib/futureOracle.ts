@@ -297,7 +297,7 @@ export function buildFutureHorizons(snapshot: DailyRefreshSnapshot | null, ephem
   const lkoAqi = snapshot?.lucknowAqi?.usAqi ?? 179;
   const maxKp = snapshot?.maxKp ?? 3.67;
 
-  return {
+  const baseHorizons: Record<HorizonId, HorizonPrediction[]> = {
     '6h': [
       {
         domain: 'Lucknow Weather',
@@ -320,7 +320,7 @@ export function buildFutureHorizons(snapshot: DailyRefreshSnapshot | null, ephem
         tone: 'coral',
         call: 'Ongoing UN & Washington fallout headlines following Cuba airstrike meeting',
         chancePct: 84,
-        driver: 'BBC / Guardian / Al Jazeera / WaPo active breaking cluster.',
+        driver: 'BBC / Guardian / Al Jazeera / NYT / DW active breaking cluster.',
         action: 'Monitor the next 4h cron refresh for retaliatory signals.',
       },
       {
@@ -338,7 +338,7 @@ export function buildFutureHorizons(snapshot: DailyRefreshSnapshot | null, ephem
         tone: 'gold',
         call: `Temperature drops sharply toward ~${lkoMin}°C min with dry haze/fog risk`,
         chancePct: 84,
-        driver: 'Open-Meteo 3-day outlook (31 Dec low 8.5°C, 1 Jan low 8.4°C).',
+        driver: 'Open-Meteo 7-day outlook (31 Dec–1 Jan cold snap).',
         action: 'Prepare for colder mornings & potential early flight/train delays.',
       },
       {
@@ -467,6 +467,22 @@ export function buildFutureHorizons(snapshot: DailyRefreshSnapshot | null, ephem
         driver: '2026 conflict trajectory & export-control escalation.',
         action: 'Build resilient India-first SaaS economics independent of fragile logistics.',
       },
+      {
+        domain: 'Open-Weight Parity',
+        tone: 'blue',
+        call: 'Self-hosted open-weight models match 2026 frontier quality at <15% inference cost',
+        chancePct: 83,
+        driver: 'Rapid distillation, quantization & sovereign cloud buildout.',
+        action: 'Design every app with pluggable open-weight backend support.',
+      },
+      {
+        domain: 'Climate Resilience',
+        tone: 'gold',
+        call: 'Extreme North India winter fog + monsoon surges push demand for weather-aware field ops SaaS',
+        chancePct: 79,
+        driver: 'Repeated Indo-Gangetic inversion & precipitation variance.',
+        action: 'Integrate automated weather-delay alerts inside Sitepulse.',
+      },
     ],
     '5y': [
       {
@@ -501,8 +517,54 @@ export function buildFutureHorizons(snapshot: DailyRefreshSnapshot | null, ephem
         driver: 'Observed North India & UP winter anomaly patterns.',
         action: 'Health, logistics & construction scheduling apps gain enduring utility.',
       },
+      {
+        domain: 'Synthetic Cyber Defense',
+        tone: 'amber',
+        call: 'AI-driven phishing & model-weight theft make continuous verification mandatory for SMBs',
+        chancePct: 86,
+        driver: 'Escalating zero-day automation & Dec 2026 frontier breaches.',
+        action: 'Bundle audit logs, voice/callback verification & MFA into B2B tiers.',
+      },
+      {
+        domain: 'UP / Lucknow Tech Corridor',
+        tone: 'gold',
+        call: 'Lucknow expands as a Tier-2 IT, biotech & healthcare AI hub tied to expressway/air links',
+        chancePct: 71,
+        driver: 'New international routes, UP IT/biotech investment & talent retention.',
+        action: 'Keep local enterprise relationships warm for multi-year pilots.',
+      },
     ],
   };
+
+  // Inject live autoForecasts dynamically into 6h / 24h / 7d / 30d horizons!
+  const autos = snapshot?.autoForecasts || [];
+  const toneForDomain = (d: string): HorizonPrediction['tone'] => {
+    if (/lucknow/i.test(d)) return 'gold';
+    if (/global|cuba|gulf|ukraine|china/i.test(d)) return 'coral';
+    if (/india/i.test(d)) return 'amber';
+    if (/cyber|ai|hn/i.test(d)) return 'blue';
+    return 'teal';
+  };
+  const toHorizonPred = (af: (typeof autos)[number]): HorizonPrediction => ({
+    domain: af.domain,
+    tone: toneForDomain(af.domain),
+    call: af.prediction,
+    chancePct: af.chancePct,
+    driver: af.basis,
+    action: `Resolves ${af.resolvesOn} · ${af.criteria}`,
+  });
+
+  const highAutos = autos.filter((a) => a.severity === 'high').map(toHorizonPred);
+  const all24h = autos.slice(0, 12).map(toHorizonPred);
+  const all7d = autos.slice(12, 26).map(toHorizonPred);
+  const all30d = autos.slice(26, 36).map(toHorizonPred);
+
+  baseHorizons['6h'] = [...baseHorizons['6h'], ...highAutos.slice(0, 6)];
+  baseHorizons['24h'] = [...baseHorizons['24h'], ...all24h];
+  baseHorizons['7d'] = [...baseHorizons['7d'], ...all7d];
+  baseHorizons['30d'] = [...baseHorizons['30d'], ...all30d];
+
+  return baseHorizons;
 }
 
 export const BUTTERFLY_CHAINS: ButterflyChain[] = [
@@ -541,13 +603,57 @@ export const BUTTERFLY_CHAINS: ButterflyChain[] = [
   },
   {
     id: 'bf-lko',
-    title: 'Lucknow Cold Snap (8.5°C) + AQI 179',
+    title: 'Lucknow Cold Snap (8–9°C) + Unhealthy AQI',
     tone: 'gold',
     steps: [
-      { stage: 'Trigger', detail: 'Unhealthy PM2.5 (82.7) meets a sharp temperature drop to 8.4–8.5°C over 31 Dec–1 Jan.' },
+      { stage: 'Trigger', detail: 'High PM2.5 meets a sharp winter drop & 80–95% morning humidity across Awadh.' },
       { stage: '2nd Order', detail: 'Morning haze/fog risks flight/train delays and increases respiratory clinic visits.' },
       { stage: '3rd Order', detail: 'Local businesses need automated patient rescheduling, field-site alerts & indoor air prep.' },
     ],
     opportunity: 'Showcase Mediqo (clinic triage/reminders) & Sitepulse (weather-aware site logs) locally.',
+  },
+  {
+    id: 'bf-hormuz',
+    title: 'Gulf / Hormuz Maritime Risk → Freight Cost',
+    tone: 'coral',
+    steps: [
+      { stage: 'Trigger', detail: 'Naval drones & diplomatic deadlock sustain Strait of Hormuz tanker risk warnings.' },
+      { stage: '2nd Order', detail: 'War-risk insurance premiums keep crude, LNG & container shipping volatile.' },
+      { stage: '3rd Order', detail: 'Indian procurement teams scrutinize vendor price-lock clauses & delivery buffers.' },
+    ],
+    opportunity: 'Bake inflation/freight buffers into Pitchloom proposals & Vendorsure supplier scorecards.',
+  },
+  {
+    id: 'bf-meity',
+    title: 'MeitY AI Agent Draft (Due 31 Jan 2027)',
+    tone: 'teal',
+    steps: [
+      { stage: 'Trigger', detail: '26-question Indian AI governance consultation closes end of January.' },
+      { stage: '2nd Order', detail: 'Regulated clinics, finance & govt buyers demand explainability & human-in-the-loop logs.' },
+      { stage: '3rd Order', detail: 'Compliant vertical SaaS wins procurement faster than black-box wrapper startups.' },
+    ],
+    opportunity: 'Add a 1-click "Approval & Audit Trail" badge across your entire B2B AI suite.',
+  },
+  {
+    id: 'bf-cyber',
+    title: 'AI-Assisted Zero-Days & Payment Tampering',
+    tone: 'blue',
+    steps: [
+      { stage: 'Trigger', detail: 'Automated exploit discovery speeds up attacks on exposed APIs & invoice email threads.' },
+      { stage: '2nd Order', detail: 'CERT-In issues sharper advisories around supplier bank-detail impersonation.' },
+      { stage: '3rd Order', detail: 'Mid-market CFOs pay for automated callback checks & signed audit receipts.' },
+    ],
+    opportunity: 'Ship vendor-bank-change verification inside Ledgermint & Vendorsure.',
+  },
+  {
+    id: 'bf-space',
+    title: 'Reusable Launch Boom → Edge & Satellite Data',
+    tone: 'gold',
+    steps: [
+      { stage: 'Trigger', detail: 'Heavy reusable rocket milestones drive launch $/kg steeply lower entering 2027.' },
+      { stage: '2nd Order', detail: 'Cheaper Earth-observation imagery & rural satellite backhaul expand coverage.' },
+      { stage: '3rd Order', detail: 'Tier-2/3 logistics, infra & agri monitoring apps become economically viable.' },
+    ],
+    opportunity: 'Watch aerial/satellite site-progress checks as a future Sitepulse differentiator.',
   },
 ];

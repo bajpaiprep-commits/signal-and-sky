@@ -37,6 +37,8 @@ export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
   const [bucket, setBucket] = useState<'all' | 'lucknow' | 'india' | 'global' | 'ai'>('all');
   const [highOnly, setHighOnly] = useState(false);
   const [query, setQuery] = useState('');
+  const [showAllBreaking, setShowAllBreaking] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(120);
 
   const feed: NewsItem[] = snapshot?.newsFeed || [];
   const breaking = snapshot?.breakingAlerts || [];
@@ -63,10 +65,10 @@ export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
   return (
     <div>
       <section className="hero">
-        <div className="eyebrow">GLOBAL · INDIA · LUCKNOW · AI NEWS RADAR</div>
-        <h1>Zero-blind-spot live intelligence across 18 sources</h1>
+        <div className="eyebrow">GLOBAL · INDIA · LUCKNOW · AI · CYBER · SPACE RADAR</div>
+        <h1>Complete live intelligence across {totalCount || 36} sources</h1>
         <p className="hero-lead">
-          Polls BBC World, The Guardian, Al Jazeera, Google News (Geopolitics, India, Lucknow, UP, AI), The Hindu, TechCrunch AI, The Verge AI, Hacker News, arXiv <code>cs.AI</code>, Open-Meteo (Lucknow weather &amp; AQI), USGS earthquakes, and NOAA SWPC every 4 hours.
+          Polls BBC World, The Guardian, Al Jazeera, NYT World, France 24, DW, Google News (Geopolitics, Americas/Cuba, Gulf/Asia, Climate, India, Biz/Policy, Lucknow, UP, AI), The Hindu, TOI, NDTV, TechCrunch AI, The Verge AI, WIRED AI, MIT Tech Review, Ars Technica, BleepingComputer, NASA, arXiv (<code>cs.AI</code> + <code>cs.CL</code>), Hacker News, Open-Meteo (7-day Lucknow weather &amp; AQI), USGS, and NOAA SWPC every 4 hours.
         </p>
       </section>
 
@@ -74,7 +76,7 @@ export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
       <section className="section">
         <div className="section-head">
           <div>
-            <h2><MapPin size={18} style={{ verticalAlign: '-3px', marginRight: '0.35rem', color: 'var(--gold-ink)' }} />Lucknow Live Conditions &amp; Forecast</h2>
+            <h2><MapPin size={18} style={{ verticalAlign: '-3px', marginRight: '0.35rem', color: 'var(--gold-ink)' }} />Lucknow Live Conditions &amp; 7-Day Forecast</h2>
             <p className="section-desc">Primary local focus (26.85°N, 80.95°E) via Open-Meteo weather &amp; air quality feeds.</p>
           </div>
           {snapshot && (
@@ -124,16 +126,16 @@ export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
         </div>
 
         {weather?.daily && weather.daily.length > 0 && (
-          <div className="grid-3" style={{ marginTop: '0.85rem' }}>
+          <div className="grid-4" style={{ marginTop: '0.85rem' }}>
             {weather.daily.map((d) => (
-              <div className="card" key={d.date} style={{ padding: '0.85rem 1rem' }}>
+              <div className="card" key={d.date} style={{ padding: '0.78rem 0.92rem' }}>
                 <div className="card-meta">
                   <span className="mono">{d.date}</span>
-                  <span className={`badge ${(d.rainProbPct || 0) >= 50 ? 'badge-coral' : 'badge-muted'}`}>
+                  <span className={`badge ${(d.rainProbPct || 0) >= 40 ? 'badge-coral' : 'badge-muted'}`}>
                     Rain {d.rainProbPct ?? 0}%
                   </span>
                 </div>
-                <div style={{ fontWeight: 600, fontSize: '1.05rem', color: 'var(--text)' }}>
+                <div style={{ fontWeight: 600, fontSize: '1.02rem', color: 'var(--text)' }}>
                   {d.minC ?? '—'}°C – {d.maxC ?? '—'}°C
                 </div>
               </div>
@@ -148,11 +150,16 @@ export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
           <div className="section-head">
             <div>
               <h2><AlertTriangle size={18} style={{ verticalAlign: '-3px', marginRight: '0.35rem', color: 'var(--coral)' }} />Breaking &amp; High-Severity Alerts ({breaking.length})</h2>
-              <p className="section-desc">Automatically surfaced for strikes, war/conflict escalations, airspace halts, cyclones, outages, and major policy alerts.</p>
+              <p className="section-desc">Automatically surfaced for strikes, war/conflict escalations, airspace halts, cyclones, outages, breaches &amp; major policy alerts.</p>
             </div>
+            {breaking.length > 12 && (
+              <button className="seg-btn" onClick={() => setShowAllBreaking((v) => !v)}>
+                {showAllBreaking ? 'Show Top 12' : `Show All ${breaking.length} Alerts`}
+              </button>
+            )}
           </div>
           <div className="grid-2">
-            {breaking.slice(0, 8).map((item) => (
+            {(showAllBreaking ? breaking : breaking.slice(0, 12)).map((item) => (
               <a
                 key={item.id}
                 href={item.url}
@@ -184,8 +191,8 @@ export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
       <section className="section">
         <div className="section-head">
           <div>
-            <h2>Complete Multi-Region News Feed ({filtered.length} shown)</h2>
-            <p className="section-desc">Filter by region or search any keyword (e.g. <code>Cuba</code>, <code>Lucknow</code>, <code>Cyclone</code>, <code>Iran</code>, <code>OpenAI</code>).</p>
+            <h2>Complete Multi-Region News Feed ({Math.min(visibleCount, filtered.length)} of {filtered.length} shown)</h2>
+            <p className="section-desc">Filter by region or search any keyword (e.g. <code>Cuba</code>, <code>Lucknow</code>, <code>Cyclone</code>, <code>Iran</code>, <code>OpenAI</code>, <code>CVE</code>).</p>
           </div>
         </div>
 
@@ -213,7 +220,7 @@ export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
             <input
               type="search"
               className="ctrl-input"
-              placeholder="Search Cuba, Lucknow, AI..."
+              placeholder="Search Cuba, Lucknow, AI, cyber..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               style={{ width: '100%', paddingLeft: '2rem' }}
@@ -233,7 +240,7 @@ export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
               </tr>
             </thead>
             <tbody>
-              {filtered.slice(0, 60).map((item) => (
+              {filtered.slice(0, visibleCount).map((item) => (
                 <tr key={item.id}>
                   <td>
                     <span className={`badge ${item.severity === 'high' ? 'badge-coral' : item.severity === 'medium' ? 'badge-amber' : 'badge-muted'}`}>
@@ -268,6 +275,16 @@ export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
             </tbody>
           </table>
         </div>
+        {filtered.length > visibleCount && (
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.6rem', marginTop: '0.85rem' }}>
+            <button className="seg-btn" onClick={() => setVisibleCount((c) => c + 120)}>
+              Load 120 More ({filtered.length - visibleCount} remaining)
+            </button>
+            <button className="seg-btn active" onClick={() => setVisibleCount(filtered.length)}>
+              Show All {filtered.length}
+            </button>
+          </div>
+        )}
       </section>
 
       {/* Live Global Earthquakes (USGS) */}
@@ -275,12 +292,12 @@ export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
         <section className="section">
           <div className="section-head">
             <div>
-              <h2><Activity size={18} style={{ verticalAlign: '-3px', marginRight: '0.35rem', color: 'var(--gold-ink)' }} />Global Earthquakes (USGS M4.5+, Last 24h)</h2>
+              <h2><Activity size={18} style={{ verticalAlign: '-3px', marginRight: '0.35rem', color: 'var(--gold-ink)' }} />Global Earthquakes (USGS M4.5+, {quakes.length} logged)</h2>
               <p className="section-desc">Live seismic feed included so natural disasters are never missed.</p>
             </div>
           </div>
           <div className="grid-3">
-            {quakes.slice(0, 6).map((qItem) => (
+            {quakes.slice(0, 18).map((qItem) => (
               <a
                 key={qItem.id}
                 href={qItem.url}

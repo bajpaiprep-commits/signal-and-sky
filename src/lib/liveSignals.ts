@@ -81,6 +81,8 @@ export interface AutoForecastItem {
   resolvesOn: string;
   basis: string;
   criteria: string;
+  sourceUrl?: string;
+  severity?: 'high' | 'medium' | 'info';
 }
 
 export interface DailyRefreshSnapshot {
@@ -264,7 +266,7 @@ export async function fetchLiveAiStories(): Promise<{ data: LiveAiStory[]; live:
   const timeout = setTimeout(() => controller.abort(), 5000);
   try {
     const res = await fetch(
-      'https://hn.algolia.com/api/v1/search_by_date?query=AI%20OR%20LLM%20OR%20agent&tags=story&numericFilters=points%3E20&hitsPerPage=8',
+      'https://hn.algolia.com/api/v1/search_by_date?query=AI%20OR%20LLM%20OR%20agent%20OR%20SaaS&tags=story&numericFilters=points%3E10&hitsPerPage=25',
       { signal: controller.signal },
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

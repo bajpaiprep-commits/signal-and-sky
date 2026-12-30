@@ -15,6 +15,7 @@ const CATEGORIES = ['All', 'AI Agents', 'Compliance', 'Cyber Safety', 'DevTools'
 export function DigitalView({ aiStories, aiLive, aiHeadlines }: DigitalViewProps) {
   const [effort, setEffort] = useState<(typeof EFFORTS)[number]>('All');
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('All');
+  const [showAllAi, setShowAllAi] = useState(false);
 
   const filteredIdeas = DIGITAL_PRODUCT_IDEAS.filter((idea) => {
     const matchEffort = effort === 'All' || idea.effort === effort;
@@ -100,15 +101,15 @@ export function DigitalView({ aiStories, aiLive, aiHeadlines }: DigitalViewProps
         <section className="section">
           <div className="section-head">
             <div>
-              <h2>Daily AI Industry Headlines (TechCrunch · Verge · GNews · arXiv)</h2>
-              <p className="section-desc">Refreshed automatically every 4 hours by GitHub Actions so no major AI launch or paper is missed.</p>
+              <h2>Daily AI Industry Headlines ({aiHeadlines.length} items · TechCrunch · Verge · WIRED · MIT · Ars · Bleeping · arXiv)</h2>
+              <p className="section-desc">Refreshed automatically every 4 hours by GitHub Actions so no major AI launch, security breach, or paper is missed.</p>
             </div>
             <span className="status-chip live">
               <Radio size={12} /> 4H AI RSS
             </span>
           </div>
           <div className="grid-3">
-            {aiHeadlines.map((h, i) => (
+            {aiHeadlines.slice(0, showAllAi ? aiHeadlines.length : 15).map((h, i) => (
               <a
                 key={i}
                 href={h.url}
@@ -128,6 +129,13 @@ export function DigitalView({ aiStories, aiLive, aiHeadlines }: DigitalViewProps
               </a>
             ))}
           </div>
+          {aiHeadlines.length > 15 && (
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '0.85rem' }}>
+              <button className="seg-btn active" onClick={() => setShowAllAi((v) => !v)}>
+                {showAllAi ? 'Show Top 15' : `Show All ${aiHeadlines.length} AI Headlines`}
+              </button>
+            </div>
+          )}
         </section>
       )}
 

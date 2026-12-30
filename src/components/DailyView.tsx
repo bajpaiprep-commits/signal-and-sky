@@ -109,14 +109,14 @@ export function DailyView({ selectedDate, todayIso, ephemeris, kpData, kpLive, s
                 <AlertTriangle size={16} style={{ verticalAlign: '-2px', marginRight: '0.35rem' }} />
                 Live Breaking Alerts ({snapshot.breakingAlerts.length})
               </h2>
-              <p className="section-desc">Captured automatically across BBC, Guardian, Al Jazeera, Google News, The Hindu &amp; Lucknow feeds every 4 hours.</p>
+              <p className="section-desc">Captured automatically across {snapshot.sourcesSummary?.total ?? 36} live feeds (BBC, Guardian, Al Jazeera, NYT, DW, Hindu, TOI, NDTV, Lucknow, AI, Cyber &amp; NASA) every 4 hours.</p>
             </div>
             <button className="link-btn" onClick={() => onNavigate('world')}>
               Open World &amp; Lucknow Radar <ArrowRight size={14} />
             </button>
           </div>
           <div className="grid-3">
-            {snapshot.breakingAlerts.slice(0, 3).map((al) => (
+            {snapshot.breakingAlerts.slice(0, 9).map((al) => (
               <a
                 key={al.id}
                 href={al.url}
