@@ -263,6 +263,17 @@ p {
   }
 }
 
+@media (max-width: 1380px) and (min-width: 1080px) {
+  .brand-sub {
+    display: none;
+  }
+  .nav-btn {
+    padding: 0.34rem 0.48rem;
+    font-size: 0.74rem;
+    gap: 0.24rem;
+  }
+}
+
 .icon-btn {
   width: 34px;
   height: 34px;

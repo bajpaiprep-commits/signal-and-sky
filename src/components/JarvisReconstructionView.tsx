@@ -509,7 +509,7 @@ export function JarvisReconstructionView({ snapshot, ephemeris }: JarvisReconstr
           </div>
         </div>
 
-        <div className="jr-intel-grid">
+        <div className="jr-intel-grid" key={intelTab}>
           {intelTab === 'predictions'
             ? (snapshot?.autoForecasts || [])
                 .filter((p) => {
