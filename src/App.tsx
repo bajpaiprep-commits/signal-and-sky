@@ -12,6 +12,7 @@ import {
   Sparkles,
   Sun,
   Telescope,
+  Tv,
   X,
 } from 'lucide-react';
 import { FALLBACK_AI_STORIES, FALLBACK_KP_DATA } from './data/forecastData';
@@ -29,6 +30,7 @@ import {
   type LiveAiStory,
 } from './lib/liveSignals';
 import { DailyView } from './components/DailyView';
+import { KrrishFutureWall } from './components/KrrishFutureWall';
 import { IronManCityHud } from './components/IronManCityHud';
 import { KrrishChamberView } from './components/KrrishChamberView';
 import { FutureOracleView } from './components/FutureOracleView';
@@ -38,9 +40,10 @@ import { AstronomyView } from './components/AstronomyView';
 import { AstrologyView } from './components/AstrologyView';
 import { AuditView } from './components/AuditView';
 
-type RouteId = 'hud' | 'krrish' | 'daily' | 'oracle' | 'world' | 'digital' | 'astronomy' | 'astrology' | 'audit';
+type RouteId = 'wall' | 'hud' | 'krrish' | 'daily' | 'oracle' | 'world' | 'digital' | 'astronomy' | 'astrology' | 'audit';
 
 const ROUTES: Array<{ id: RouteId; label: string; icon: typeof Compass }> = [
+  { id: 'wall', label: 'Emerald Wall', icon: Tv },
   { id: 'hud', label: 'Iron Man HUD', icon: Crosshair },
   { id: 'krrish', label: 'Krrish Chronos', icon: Orbit },
   { id: 'daily', label: 'For You', icon: Compass },
@@ -56,9 +59,9 @@ const VALID_IDS = new Set<RouteId>(ROUTES.map((r) => r.id));
 
 function parseHashRoute(): { route: RouteId; unknownHash: string | null } {
   const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim().toLowerCase();
-  if (!raw || raw === '') return { route: 'hud', unknownHash: null };
+  if (!raw || raw === '') return { route: 'wall', unknownHash: null };
   if (VALID_IDS.has(raw as RouteId)) return { route: raw as RouteId, unknownHash: null };
-  return { route: 'hud', unknownHash: raw };
+  return { route: 'wall', unknownHash: raw };
 }
 
 export default function App() {
@@ -219,11 +222,11 @@ export default function App() {
         </div>
       </header>
 
-      <main className="container" style={route === 'hud' ? { maxWidth: '1440px', paddingTop: '1rem' } : undefined}>
+      <main className="container" style={route === 'hud' || route === 'wall' ? { maxWidth: '1440px', paddingTop: '1rem' } : undefined}>
         {unknownNotice && (
           <div className="toast" role="status">
             <span>
-              Unknown route <code>#/{unknownNotice}</code> — redirected safely to <strong>For You</strong>.
+              Unknown route <code>#/{unknownNotice}</code> — redirected safely to <strong>Emerald Wall</strong>.
             </span>
             <button className="icon-btn" style={{ width: '26px', height: '26px' }} onClick={() => setUnknownNotice(null)} aria-label="Dismiss notice">
               <X size={13} />
@@ -231,8 +234,8 @@ export default function App() {
           </div>
         )}
 
-        {/* Shared Date, City & Telemetry Control Strip (hidden in full Movie Mode HUD) */}
-        {route !== 'hud' && (
+        {/* Shared Date, City & Telemetry Control Strip (hidden in full Movie Mode views) */}
+        {route !== 'hud' && route !== 'wall' && (
           <div className="control-strip">
             <div className="control-group">
               <button
@@ -292,6 +295,13 @@ export default function App() {
           </div>
         )}
 
+        {route === 'wall' && (
+          <KrrishFutureWall
+            snapshot={snapshot}
+            ephemeris={ephemeris}
+            onSwitchMode={(target) => navigate(target)}
+          />
+        )}
         {route === 'hud' && (
           <IronManCityHud
             snapshot={snapshot}
