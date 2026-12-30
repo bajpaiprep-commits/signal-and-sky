@@ -4,6 +4,7 @@ import {
   Cpu,
   Globe2,
   Moon,
+  Orbit,
   Radio,
   ScanEye,
   ShieldCheck,
@@ -27,6 +28,7 @@ import {
   type LiveAiStory,
 } from './lib/liveSignals';
 import { DailyView } from './components/DailyView';
+import { KrrishChamberView } from './components/KrrishChamberView';
 import { FutureOracleView } from './components/FutureOracleView';
 import { WorldRadarView } from './components/WorldRadarView';
 import { DigitalView } from './components/DigitalView';
@@ -34,10 +36,11 @@ import { AstronomyView } from './components/AstronomyView';
 import { AstrologyView } from './components/AstrologyView';
 import { AuditView } from './components/AuditView';
 
-type RouteId = 'daily' | 'oracle' | 'world' | 'digital' | 'astronomy' | 'astrology' | 'audit';
+type RouteId = 'daily' | 'krrish' | 'oracle' | 'world' | 'digital' | 'astronomy' | 'astrology' | 'audit';
 
 const ROUTES: Array<{ id: RouteId; label: string; icon: typeof Compass }> = [
   { id: 'daily', label: 'For You', icon: Compass },
+  { id: 'krrish', label: 'Chronos', icon: Orbit },
   { id: 'oracle', label: 'Future Oracle', icon: ScanEye },
   { id: 'world', label: 'World & Lucknow', icon: Globe2 },
   { id: 'digital', label: 'AI & Builders', icon: Cpu },
@@ -295,6 +298,7 @@ export default function App() {
             onNavigate={navigate}
           />
         )}
+        {route === 'krrish' && <KrrishChamberView snapshot={snapshot} ephemeris={ephemeris} />}
         {route === 'oracle' && <FutureOracleView snapshot={snapshot} ephemeris={ephemeris} />}
         {route === 'world' && <WorldRadarView snapshot={snapshot} />}
         {route === 'digital' && (

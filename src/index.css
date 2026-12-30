@@ -1052,6 +1052,59 @@ tr:hover td {
   z-index: 2;
 }
 
+/* Krrish Chronos Chamber */
+@keyframes kSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes kSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+.krrish-shell {
+  display: grid;
+  grid-template-columns: minmax(280px, 370px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  background:
+    radial-gradient(circle at 22% 50%, rgba(47, 168, 155, 0.10), transparent 50%),
+    radial-gradient(circle at 86% 20%, rgba(217, 164, 65, 0.08), transparent 44%),
+    var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-md);
+}
+
+.krrish-ring-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.krrish-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
+
+.krrish-cw {
+  transform-origin: 180px 180px;
+  animation: kSpin 44s linear infinite;
+}
+
+.krrish-ccw {
+  transform-origin: 180px 180px;
+  animation: kSpinRev 30s linear infinite;
+}
+
+.krrish-sweep {
+  transform-origin: 180px 180px;
+  animation: kSpin 8.5s linear infinite;
+}
+
+.krrish-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 980px) {
   .kpi-grid {
@@ -1066,7 +1119,8 @@ tr:hover td {
   .horizon-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .wheel-panel {
+  .wheel-panel,
+  .krrish-shell {
     grid-template-columns: 1fr;
   }
   .sign-grid {
