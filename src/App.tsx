@@ -342,7 +342,12 @@ export default function App() {
           <GovtView snapshot={snapshot} onOpenNews={openNews} onSearchGlobal={openSearch} />
         )}
         {route === 'predictions' && (
-          <PredictionsLabView snapshot={snapshot} ephemeris={ephemeris} />
+          <PredictionsLabView
+            snapshot={snapshot}
+            ephemeris={ephemeris}
+            onOpenReader={setReaderPayload}
+            onNavigate={navigate}
+          />
         )}
         {route === 'sky' && <SkyView ephemeris={ephemeris} kpData={kpData} kpLive={kpLive} />}
       </main>

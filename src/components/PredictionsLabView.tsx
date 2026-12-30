@@ -4,13 +4,18 @@ import {
   Clock,
   ExternalLink,
   History,
+  Landmark,
+  Orbit,
   ScanEye,
   ShieldCheck,
   Sliders,
   Sparkles,
+  TrendingUp,
   XCircle,
 } from 'lucide-react';
 import {
+  Area,
+  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
@@ -22,18 +27,24 @@ import {
 } from 'recharts';
 import { WORLD_FORECAST_AUDIT, WF_CALIBRATION } from '../data/forecastData';
 import {
+  EXOPLANET_TARGETS,
+  EXPONENTIAL_CURVE_DATA,
   HISTORICAL_BACKTEST,
   LAB_HORIZON_PREDICTIONS,
   MISS_POST_MORTEMS,
   type LabHorizon,
+  type LabPrediction,
 } from '../data/predictionLab';
 import type { EphemerisReport } from '../lib/ephemeris';
 import type { DailyRefreshSnapshot, ForecastFactors } from '../lib/liveSignals';
 import { FutureOracleView } from './FutureOracleView';
+import type { ReaderPayload } from './ReaderDrawer';
 
 interface PredictionsLabViewProps {
   snapshot: DailyRefreshSnapshot | null;
   ephemeris: EphemerisReport;
+  onOpenReader: (payload: ReaderPayload) => void;
+  onNavigate: (route: string) => void;
 }
 
 const HORIZONS: Array<{ id: LabHorizon; label: string; sub: string }> = [
@@ -43,18 +54,30 @@ const HORIZONS: Array<{ id: LabHorizon; label: string; sub: string }> = [
   { id: '1y', label: '1 Year', sub: '2027' },
   { id: '50y', label: '50 Years', sub: '2026–2076' },
   { id: '100y', label: '100 Years', sub: '2026–2126' },
+  { id: '500y', label: '500 Years', sub: '2026–2526' },
+  { id: '1000y', label: '1,000 Years', sub: '2026–3026' },
+  { id: '5000y', label: '5,000 Years', sub: '2026–7026' },
 ];
 
-function fuseFactors(f: ForecastFactors, weights: ForecastFactors): number {
+function fuseFactors(
+  f: ForecastFactors,
+  weights: ForecastFactors,
+  growthMode: 'exponential' | 'linear',
+  expBoostPct = 0,
+): number {
   const sum = weights.science + weights.ml + weights.astronomy + weights.astrology;
-  if (sum <= 0) return Math.round((f.science + f.ml) / 2);
-  return Math.round((f.science * weights.science + f.ml * weights.ml + f.astronomy * weights.astronomy + f.astrology * weights.astrology) / sum);
+  const raw = sum <= 0
+    ? (f.science + f.ml) / 2
+    : (f.science * weights.science + f.ml * weights.ml + f.astronomy * weights.astronomy + f.astrology * weights.astrology) / sum;
+  const adjusted = growthMode === 'exponential' ? raw : raw - expBoostPct * 0.6;
+  return Math.max(8, Math.min(99, Math.round(adjusted)));
 }
 
-export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewProps) {
+export function PredictionsLabView({ snapshot, ephemeris, onOpenReader, onNavigate }: PredictionsLabViewProps) {
   const [sub, setSub] = useState<'horizons' | 'oracle' | 'reviews' | 'backtest'>('horizons');
-  const [horizon, setHorizon] = useState<LabHorizon>('1d');
-  const [btSpan, setBtSpan] = useState<'all' | '50y' | '100y'>('all');
+  const [horizon, setHorizon] = useState<LabHorizon>('500y');
+  const [growthMode, setGrowthMode] = useState<'exponential' | 'linear'>('exponential');
+  const [btSpan, setBtSpan] = useState<'all' | '50y' | '100y' | '5000y'>('all');
   const [weights, setWeights] = useState<ForecastFactors>({
     science: 45,
     ml: 35,
@@ -63,13 +86,18 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
   });
 
   // Combine curated multi-horizon lab items + live 4h autoForecasts
-  const allPredictions = useMemo(() => {
-    const liveItems = (snapshot?.autoForecasts || []).map((af) => ({
+  const allPredictions: LabPrediction[] = useMemo(() => {
+    const liveItems: LabPrediction[] = (snapshot?.autoForecasts || []).map((af) => ({
       id: af.id,
       horizon: (af.horizon || '7d') as LabHorizon,
       domain: af.domain,
       title: af.prediction,
       detail: af.criteria,
+      deepAnalysis: [
+        `Auto-generated from live 44-source telemetry (${af.basis}).`,
+        `Resolution criteria: ${af.criteria}. Scheduled evaluation date: ${af.resolvesOn}.`,
+      ],
+      regions: [af.domain],
       targetWindow: af.resolvesOn,
       factors: af.factors || {
         science: af.chancePct,
@@ -77,6 +105,7 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
         astronomy: 55,
         astrology: 58,
       },
+      expBoostPct: 2,
       status: 'open' as const,
       driver: af.basis,
       sourceUrl: af.sourceUrl,
@@ -90,40 +119,72 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
   );
 
   const horizonCounts = useMemo(() => {
-    const map: Record<LabHorizon, number> = { '1d': 0, '7d': 0, '30d': 0, '1y': 0, '50y': 0, '100y': 0 };
-    for (const p of allPredictions) {
-      map[p.horizon] = (map[p.horizon] || 0) + 1;
-    }
+    const map: Record<LabHorizon, number> = {
+      '1d': 0, '7d': 0, '30d': 0, '1y': 0, '50y': 0, '100y': 0, '500y': 0, '1000y': 0, '5000y': 0,
+    };
+    for (const p of allPredictions) map[p.horizon] = (map[p.horizon] || 0) + 1;
     return map;
   }, [allPredictions]);
 
-  // Verified scoreboard stats (honest benchmark combining audit + backtest)
+  const openPredictionDetail = (p: LabPrediction, fused: number) => {
+    const links: Array<{ label: string; url: string }> = [
+      ...(p.sources || []),
+      ...(p.sourceUrl ? [{ label: 'Primary Source Link', url: p.sourceUrl }] : []),
+      { label: 'Wikipedia / Research Search', url: `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(p.title.slice(0, 80))}` },
+    ];
+    onOpenReader({
+      kind: 'prediction',
+      title: p.title,
+      badge: `${p.domain} · ${p.targetWindow}`,
+      meta: `${fused}% (${growthMode === 'exponential' ? 'Exponential/S-Curve' : 'Linear'}) · SCI ${p.factors.science}% · ML ${p.factors.ml}% · AST ${p.factors.astronomy}% · VED ${p.factors.astrology}%`,
+      paragraphs: [
+        p.detail,
+        ...(p.deepAnalysis || []),
+        `Driver & methodology: ${p.driver}. Regions/Systems: ${(p.regions || ['Global']).join(', ')}.`,
+      ],
+      links,
+      googleQuery: p.title.slice(0, 100),
+      relatedNews: (snapshot?.newsFeed || [])
+        .filter((n) => p.domain.toLowerCase().split(/[\s/]+/).some((tok) => tok.length >= 4 && `${n.title} ${n.regions.join(' ')}`.toLowerCase().includes(tok)))
+        .slice(0, 5),
+    });
+  };
+
   const auditHits = WORLD_FORECAST_AUDIT.filter((r) => r.verdict !== 'miss').length;
   const auditTotal = WORLD_FORECAST_AUDIT.length;
   const btHits = HISTORICAL_BACKTEST.filter((b) => b.wouldPredict === 'hit').length;
   const btPartial = HISTORICAL_BACKTEST.filter((b) => b.wouldPredict === 'partial').length;
   const btMiss = HISTORICAL_BACKTEST.filter((b) => b.wouldPredict === 'missed').length;
   const avgBrier = (WORLD_FORECAST_AUDIT.reduce((s, r) => s + r.brier, 0) / auditTotal).toFixed(3);
-
   const filteredBacktest = HISTORICAL_BACKTEST.filter((b) => btSpan === 'all' || b.span === btSpan);
+  const isDeepSpace = horizon === '500y' || horizon === '1000y' || horizon === '5000y';
 
   return (
     <div>
       <section className="hero">
-        <div className="eyebrow">UNIFIED MULTI-FACTOR PREDICTION &amp; VERIFICATION LAB</div>
-        <h1>Science + ML + Astronomy + Astrology — tracked from 24 hours to 100 years</h1>
+        <div className="eyebrow">UNIFIED MULTI-FACTOR PREDICTION &amp; VERIFICATION LAB · 24H TO 5,000 YEARS</div>
+        <h1>Science + ML + Astronomy + Astrology — from tomorrow out to 5,000 years</h1>
         <p className="hero-lead">
-          Combines live sensors &amp; base rates (<strong>Science</strong>), statistical ensemble momentum (<strong>ML</strong>), deterministic orbital cycles (<strong>Astronomy</strong>), and traditional Vedic Panchang timing (<strong>Astrology</strong>) — paired with transparent hit/miss reviews and 100-year historical backtesting so every miss drives a concrete upgrade.
-          <span style={{ display: 'block', marginTop: '0.3rem', fontSize: '0.82rem', color: 'var(--muted)' }}>
-            Honesty note: Only deterministic astronomy (eclipses, lunar phases) approaches 100% accuracy. For chaotic real-world events, no model can guarantee 100% — instead, we measure every miss, fix blind spots, and maximize calibration.
-          </span>
+          Combines live sensors &amp; physics (<strong>Science</strong>), base rates &amp; compounding curves (<strong>ML / Exponential</strong>), deterministic orbital cycles (<strong>Astronomy</strong>), and traditional Vedic timing (<strong>Astrology</strong>) — including geopolitics, exoplanet habitability, and a <strong>5,000-year historical backtest</strong>.
         </p>
+        <div style={{ marginTop: '0.8rem', display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
+          <button className="oracle-submit" onClick={() => onNavigate('govt')} style={{ fontSize: '0.8rem', padding: '0.45rem 0.9rem' }}>
+            <Landmark size={14} /> Open Govt Pay (Railways ₹1.5Cr · Army iDEX · UP StartInUP)
+          </button>
+          <button
+            className={`seg-btn ${growthMode === 'exponential' ? 'active' : ''}`}
+            onClick={() => setGrowthMode((m) => (m === 'exponential' ? 'linear' : 'exponential'))}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+          >
+            <TrendingUp size={13} /> Growth Model: <strong>{growthMode === 'exponential' ? 'Exponential / S-Curve' : 'Linear Baseline'}</strong>
+          </button>
+        </div>
       </section>
 
       {/* Clean Sub-tab Strip */}
-      <div className="filter-row" style={{ marginBottom: '1.2rem' }}>
+      <div className="filter-row" style={{ marginBottom: '1.15rem' }}>
         <button className={`pill-btn ${sub === 'horizons' ? 'active' : ''}`} onClick={() => setSub('horizons')}>
-          <Clock size={13} style={{ verticalAlign: '-2px', marginRight: '0.3rem' }} /> 24h → 100y Predictions ({allPredictions.length})
+          <Clock size={13} style={{ verticalAlign: '-2px', marginRight: '0.3rem' }} /> 24h → 5,000y Predictions ({allPredictions.length})
         </button>
         <button className={`pill-btn ${sub === 'oracle' ? 'active' : ''}`} onClick={() => setSub('oracle')}>
           <ScanEye size={13} style={{ verticalAlign: '-2px', marginRight: '0.3rem' }} /> Ask &amp; Simulate
@@ -132,20 +193,20 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
           <ShieldCheck size={13} style={{ verticalAlign: '-2px', marginRight: '0.3rem' }} /> Accuracy Reviews &amp; Miss Lab
         </button>
         <button className={`pill-btn ${sub === 'backtest' ? 'active' : ''}`} onClick={() => setSub('backtest')}>
-          <History size={13} style={{ verticalAlign: '-2px', marginRight: '0.3rem' }} /> 50y &amp; 100y Backtest ({HISTORICAL_BACKTEST.length})
+          <History size={13} style={{ verticalAlign: '-2px', marginRight: '0.3rem' }} /> 5,000y Backtest ({HISTORICAL_BACKTEST.length})
         </button>
       </div>
 
       {/* 1. HORIZONS + INTERACTIVE FUSION WEIGHTS */}
       {sub === 'horizons' && (
         <div>
-          <div className="card" style={{ marginBottom: '1.1rem' }}>
+          <div className="card" style={{ marginBottom: '1.05rem' }}>
             <div className="card-meta" style={{ marginBottom: '0.45rem' }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontWeight: 700, color: 'var(--gold-ink)' }}>
-                <Sliders size={14} /> Multi-Factor Ensemble Weights (Live Recalculation)
+                <Sliders size={14} /> Multi-Factor Ensemble Weights (Click any prediction below to Read More!)
               </span>
-              <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--muted)' }}>
-                Adjust how Science, ML, Astronomy &amp; Astrology fuse into the combined %
+              <span className="mono" style={{ fontSize: '0.73rem', color: 'var(--muted)' }}>
+                Mode: {growthMode === 'exponential' ? 'Exponential / S-Curve' : 'Linear Baseline'}
               </span>
             </div>
             <div className="grid-4" style={{ gap: '0.75rem' }}>
@@ -173,7 +234,7 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
             </div>
           </div>
 
-          <div className="horizon-strip" style={{ gridTemplateColumns: 'repeat(6, minmax(0, 1fr))' }}>
+          <div className="horizon-strip" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(112px, 1fr))' }}>
             {HORIZONS.map((h) => (
               <button
                 key={h.id}
@@ -188,20 +249,32 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
 
           <div className="grid-2">
             {activeHorizonList.map((p) => {
-              const fused = fuseFactors(p.factors, weights);
+              const fused = fuseFactors(p.factors, weights, growthMode, p.expBoostPct || 0);
               return (
-                <article key={p.id} className="card">
+                <article
+                  key={p.id}
+                  className="card"
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => openPredictionDetail(p, fused)}
+                >
                   <div className="card-meta">
                     <span className="badge badge-blue">{p.domain}</span>
-                    <span className="mono" style={{ color: 'var(--gold-ink)', fontWeight: 700, fontSize: '0.92rem' }}>
-                      {fused}% fused
+                    <span className="mono" style={{ color: 'var(--gold-ink)', fontWeight: 700, fontSize: '0.9rem' }}>
+                      {fused}% {growthMode === 'exponential' ? 'exp' : 'lin'}
                     </span>
                   </div>
-                  <div className="prob-track" style={{ height: '6px' }}>
+                  <div className="prob-track" style={{ height: '7px' }}>
                     <div className="prob-fill teal" style={{ width: `${fused}%` }} />
                   </div>
                   <h3 style={{ fontSize: '0.96rem', lineHeight: 1.38 }}>{p.title}</h3>
                   <p style={{ fontSize: '0.82rem', color: 'var(--text-soft)' }}>{p.detail}</p>
+                  {p.regions && p.regions.length > 0 && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
+                      {p.regions.slice(0, 4).map((r) => (
+                        <span key={r} className="badge badge-muted" style={{ fontSize: '0.66rem' }}>{r}</span>
+                      ))}
+                    </div>
+                  )}
                   <div className="mono" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', fontSize: '0.68rem', color: 'var(--muted)' }}>
                     <span style={{ color: 'var(--teal)' }}>SCI {p.factors.science}%</span>
                     <span style={{ color: 'var(--blue)' }}>ML {p.factors.ml}%</span>
@@ -209,22 +282,84 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
                     <span style={{ color: 'var(--coral)' }}>VED {p.factors.astrology}%</span>
                     <span>· {p.targetWindow}</span>
                   </div>
-                  <div style={{ marginTop: 'auto', paddingTop: '0.45rem', borderTop: '1px solid var(--line)', fontSize: '0.78rem', color: 'var(--muted)', display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
-                    <span><strong>Driver:</strong> {p.driver}</span>
-                    {p.sourceUrl && (
-                      <a href={p.sourceUrl} target="_blank" rel="noreferrer" style={{ whiteSpace: 'nowrap' }}>
-                        Source <ExternalLink size={11} />
-                      </a>
-                    )}
+                  <div style={{ marginTop: 'auto', paddingTop: '0.45rem', borderTop: '1px solid var(--line)', fontSize: '0.78rem', color: 'var(--muted)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}><strong>Driver:</strong> {p.driver}</span>
+                    <span style={{ color: 'var(--gold-ink)', fontWeight: 600, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                      Read more <ExternalLink size={11} />
+                    </span>
                   </div>
                 </article>
               );
             })}
           </div>
+
+          {/* Deep-Future Exponential Chart & Exoplanet Habitability Table */}
+          {isDeepSpace && (
+            <div style={{ marginTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <div className="chart-box">
+                <h3 style={{ fontSize: '1rem', marginBottom: '0.3rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <TrendingUp size={16} color="var(--teal)" /> 5,000-Year Backtrack + Projection: Linear vs Exponential Reality (3000 BCE → 7026 CE)
+                </h3>
+                <p style={{ fontSize: '0.8rem', color: 'var(--muted)', marginBottom: '0.6rem' }}>
+                  Human history breaks linear trends repeatedly (printing press → Industrial Revolution → rockets → AI). Toggle the Growth Model above to compare probability impacts.
+                </p>
+                <div className="chart-inner">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={EXPONENTIAL_CURVE_DATA} margin={{ top: 10, right: 16, left: -12, bottom: 4 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
+                      <XAxis dataKey="era" tick={{ fill: 'var(--muted)', fontSize: 10.5 }} />
+                      <YAxis tick={{ fill: 'var(--muted)', fontSize: 11 }} />
+                      <Tooltip contentStyle={{ background: 'var(--bg-elevated)', border: '1px solid var(--line-strong)', borderRadius: '10px', fontSize: '0.8rem' }} />
+                      <Legend wrapperStyle={{ fontSize: '0.76rem' }} />
+                      <Area type="monotone" dataKey="exponentialIndex" name="Exponential / S-Curve Capability" stroke="#2fa89b" fill="#2fa89b" fillOpacity={0.25} strokeWidth={2.5} />
+                      <Area type="monotone" dataKey="linearIndex" name="Naive Linear Extrapolation" stroke="#d9a441" fill="#d9a441" fillOpacity={0.12} strokeWidth={2} strokeDasharray="5 4" />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              <div className="section" style={{ marginBottom: 0 }}>
+                <div className="section-head">
+                  <div>
+                    <h2><Orbit size={18} style={{ verticalAlign: '-3px', marginRight: '0.35rem', color: 'var(--gold-ink)' }} />Other Planetary Systems &amp; Exoplanet Habitability Outlook</h2>
+                    <p className="section-desc">Physics-grounded comparison of travel times (chemical vs 0.1c laser sail), biosignature odds, and realistic habitation windows.</p>
+                  </div>
+                </div>
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>World / Target</th>
+                        <th>Distance</th>
+                        <th>Chemical Rocket</th>
+                        <th>0.1c Laser Sail</th>
+                        <th>Simple Life Odds (500y)</th>
+                        <th>Habitation Window</th>
+                        <th>Key Physics Hurdle</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {EXOPLANET_TARGETS.map((ex) => (
+                        <tr key={ex.name}>
+                          <td><strong>{ex.name}</strong><div style={{ fontSize: '0.72rem', color: 'var(--muted)' }}>{ex.system}</div></td>
+                          <td className="mono" style={{ fontSize: '0.78rem' }}>{ex.distance}</td>
+                          <td className="mono" style={{ fontSize: '0.78rem' }}>{ex.chemTravel}</td>
+                          <td className="mono" style={{ fontSize: '0.78rem', color: 'var(--teal)' }}>{ex.laserSail01c}</td>
+                          <td className="mono" style={{ fontWeight: 700, color: 'var(--gold-ink)' }}>{ex.biosignatureChance500y}%</td>
+                          <td style={{ fontSize: '0.8rem' }}>{ex.habitationWindow}</td>
+                          <td style={{ fontSize: '0.79rem', color: 'var(--muted)', maxWidth: '220px' }}>{ex.keyChallenge}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
-      {/* 2. INTERACTIVE ASK & SIMULATE (reuses FutureOracleView) */}
+      {/* 2. INTERACTIVE ASK & SIMULATE */}
       {sub === 'oracle' && <FutureOracleView snapshot={snapshot} ephemeris={ephemeris} />}
 
       {/* 3. ACCURACY REVIEWS & MISS POST-MORTEM LAB */}
@@ -257,7 +392,7 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
             <div className="section-head">
               <div>
                 <h2>Why Misses Happened &amp; Fixes Applied</h2>
-                <p className="section-desc">Treating every miss as training feedback to systematically close blind spots.</p>
+                <p className="section-desc">Treating every miss &amp; linear bias as training feedback to systematically tighten calibration.</p>
               </div>
             </div>
             <div className="table-wrap">
@@ -276,9 +411,7 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
                     <tr key={m.id}>
                       <td style={{ fontWeight: 600, maxWidth: '240px' }}>{m.event}</td>
                       <td>
-                        <span className={`badge ${m.outcome === 'Missed' ? 'badge-coral' : 'badge-amber'}`}>
-                          {m.outcome}
-                        </span>
+                        <span className={`badge ${m.outcome === 'Missed' ? 'badge-coral' : 'badge-amber'}`}>{m.outcome}</span>
                       </td>
                       <td><span className="badge badge-muted">{m.category}</span></td>
                       <td style={{ maxWidth: '260px', fontSize: '0.84rem' }}>{m.whyItFailed}</td>
@@ -308,43 +441,10 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
               </div>
             </div>
           </section>
-
-          <section className="section">
-            <div className="section-head">
-              <div>
-                <h2>Auto-Logged Catch-Up Events ({snapshot?.missedEvents?.length ?? 0})</h2>
-                <p className="section-desc">Live breaking stories outside prior cycle forecasts automatically receive a follow-up prediction.</p>
-              </div>
-            </div>
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Domain</th>
-                    <th>Missed Breaking Event</th>
-                    <th>Auto Follow-Up Forecast</th>
-                    <th>Resolves</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {(snapshot?.missedEvents || []).slice(0, 30).map((m) => (
-                    <tr key={m.id}>
-                      <td><span className="badge badge-amber">{m.domain}</span></td>
-                      <td style={{ maxWidth: '300px' }}>
-                        <a href={m.url} target="_blank" rel="noreferrer" style={{ color: 'var(--text)', fontWeight: 500 }}>{m.title}</a>
-                      </td>
-                      <td style={{ maxWidth: '320px', fontSize: '0.82rem' }}>{m.followUpPrediction} <span className="mono" style={{ color: 'var(--gold-ink)' }}>({m.followUpChancePct}%)</span></td>
-                      <td className="mono" style={{ whiteSpace: 'nowrap' }}>{m.resolvesOn}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
         </div>
       )}
 
-      {/* 4. 50-YEAR & 100-YEAR HISTORICAL BACKTEST (1926–2026) */}
+      {/* 4. 5,000-YEAR HISTORICAL BACKTEST (3000 BCE → 2026 CE) */}
       {sub === 'backtest' && (
         <div>
           <div className="kpi-grid" style={{ marginBottom: '1.1rem' }}>
@@ -354,9 +454,9 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
               <div className="kpi-sub">Clear science / macro / orbital convergence</div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-label">Partial (Window Only)</div>
+              <div className="kpi-label">Partial (Linear Bias)</div>
               <div className="kpi-value" style={{ color: 'var(--gold-ink)' }}>{btPartial}</div>
-              <div className="kpi-sub">Right pressure, imprecise exact date</div>
+              <div className="kpi-sub">Underestimated exponential speed / timing</div>
             </div>
             <div className="kpi-card">
               <div className="kpi-label">Missed (Lessons Learned)</div>
@@ -364,16 +464,17 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
               <div className="kpi-sub">Black swans &amp; blind spots → fixed rules</div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-label"><Sparkles size={14} color="var(--blue)" /> Core Insight</div>
-              <div className="kpi-value" style={{ fontSize: '1.1rem', marginTop: '0.25rem' }}>Physics &gt; Chaos</div>
-              <div className="kpi-sub">Combine astronomy + science + ML + feeds</div>
+              <div className="kpi-label"><Sparkles size={14} color="var(--blue)" /> Core Lesson</div>
+              <div className="kpi-value" style={{ fontSize: '1.1rem', marginTop: '0.25rem' }}>Exp &gt; Linear</div>
+              <div className="kpi-sub">Tech leaps compound; orbital physics locks</div>
             </div>
           </div>
 
           <div className="filter-row" style={{ marginBottom: '1rem' }}>
-            <button className={`pill-btn ${btSpan === 'all' ? 'active' : ''}`} onClick={() => setBtSpan('all')}>All 100 Years (1926–2026)</button>
-            <button className={`pill-btn ${btSpan === '50y' ? 'active' : ''}`} onClick={() => setBtSpan('50y')}>Last 50 Years (1976–2026)</button>
-            <button className={`pill-btn ${btSpan === '100y' ? 'active' : ''}`} onClick={() => setBtSpan('100y')}>Earlier Century (1926–1975)</button>
+            <button className={`pill-btn ${btSpan === 'all' ? 'active' : ''}`} onClick={() => setBtSpan('all')}>Full 5,000 Years (3000 BCE–2026)</button>
+            <button className={`pill-btn ${btSpan === '5000y' ? 'active' : ''}`} onClick={() => setBtSpan('5000y')}>Deep History (3000 BCE–1903)</button>
+            <button className={`pill-btn ${btSpan === '100y' ? 'active' : ''}`} onClick={() => setBtSpan('100y')}>Last 100 Years</button>
+            <button className={`pill-btn ${btSpan === '50y' ? 'active' : ''}`} onClick={() => setBtSpan('50y')}>Last 50 Years</button>
           </div>
 
           <div className="table-wrap">
@@ -391,7 +492,7 @@ export function PredictionsLabView({ snapshot, ephemeris }: PredictionsLabViewPr
               <tbody>
                 {filteredBacktest.map((b) => (
                   <tr key={b.id}>
-                    <td className="mono" style={{ fontWeight: 700, color: 'var(--gold-ink)' }}>{b.year}</td>
+                    <td className="mono" style={{ fontWeight: 700, color: 'var(--gold-ink)', whiteSpace: 'nowrap' }}>{b.year}</td>
                     <td style={{ maxWidth: '210px' }}>
                       <a href={b.sourceUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--text)', fontWeight: 600 }}>
                         {b.event} <ExternalLink size={11} style={{ verticalAlign: 'middle' }} />
