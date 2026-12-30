@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import {
+  Car,
   CheckCircle2,
   Clock,
   ExternalLink,
+  Factory,
   History,
   Landmark,
   Orbit,
@@ -35,6 +37,13 @@ import {
   type LabHorizon,
   type LabPrediction,
 } from '../data/predictionLab';
+import {
+  ALL_INDUSTRY_FIELDS,
+  CROSS_DOMAIN_PREDICTIONS,
+  TRANSPORT_ERAS,
+  type FieldEvolutionRow,
+  type TransportEraRow,
+} from '../data/civilizationEvolution';
 import type { EphemerisReport } from '../lib/ephemeris';
 import type { DailyRefreshSnapshot, ForecastFactors } from '../lib/liveSignals';
 import { FutureOracleView } from './FutureOracleView';
@@ -73,9 +82,33 @@ function fuseFactors(
   return Math.max(8, Math.min(99, Math.round(adjusted)));
 }
 
+type FieldFilterId = 'all' | 'transport' | 'tech' | 'industries' | 'geo' | 'lucknow' | 'space';
+
+const FIELD_FILTERS: Array<{ id: FieldFilterId; label: string }> = [
+  { id: 'all', label: 'All Fields' },
+  { id: 'transport', label: 'Transport & Vehicles' },
+  { id: 'tech', label: 'Tech, AI & Cyber' },
+  { id: 'industries', label: 'Industries, Food & Med' },
+  { id: 'geo', label: 'Geopolitics & Society' },
+  { id: 'lucknow', label: 'Lucknow & India' },
+  { id: 'space', label: 'Space & Sky' },
+];
+
+function matchesField(domain: string, filter: FieldFilterId): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'transport') return /transport|vehicle|ev|telepresence/i.test(domain);
+  if (filter === 'tech') return /ai|cyber|tech|compute|digital|hn/i.test(domain);
+  if (filter === 'industries') return /industr|econom|food|med|energy|work|govt/i.test(domain);
+  if (filter === 'geo') return /geo|global|cuba|society|policy|disaster|rule/i.test(domain);
+  if (filter === 'lucknow') return /lucknow|india/i.test(domain);
+  if (filter === 'space') return /space|astro|exoplanet|kardashev|planet|alien/i.test(domain);
+  return true;
+}
+
 export function PredictionsLabView({ snapshot, ephemeris, onOpenReader, onNavigate }: PredictionsLabViewProps) {
-  const [sub, setSub] = useState<'horizons' | 'oracle' | 'reviews' | 'backtest'>('horizons');
+  const [sub, setSub] = useState<'horizons' | 'transport' | 'oracle' | 'reviews' | 'backtest'>('horizons');
   const [horizon, setHorizon] = useState<LabHorizon>('500y');
+  const [fieldFilter, setFieldFilter] = useState<FieldFilterId>('all');
   const [growthMode, setGrowthMode] = useState<'exponential' | 'linear'>('exponential');
   const [btSpan, setBtSpan] = useState<'all' | '50y' | '100y' | '5000y'>('all');
   const [weights, setWeights] = useState<ForecastFactors>({
@@ -85,7 +118,7 @@ export function PredictionsLabView({ snapshot, ephemeris, onOpenReader, onNaviga
     astrology: 8,
   });
 
-  // Combine curated multi-horizon lab items + live 4h autoForecasts
+  // Combine curated multi-horizon lab items + cross-domain transport/industry calls + live 4h autoForecasts
   const allPredictions: LabPrediction[] = useMemo(() => {
     const liveItems: LabPrediction[] = (snapshot?.autoForecasts || []).map((af) => ({
       id: af.id,
@@ -110,21 +143,23 @@ export function PredictionsLabView({ snapshot, ephemeris, onOpenReader, onNaviga
       driver: af.basis,
       sourceUrl: af.sourceUrl,
     }));
-    return [...LAB_HORIZON_PREDICTIONS, ...liveItems];
+    return [...LAB_HORIZON_PREDICTIONS, ...CROSS_DOMAIN_PREDICTIONS, ...liveItems];
   }, [snapshot]);
 
   const activeHorizonList = useMemo(
-    () => allPredictions.filter((p) => p.horizon === horizon),
-    [allPredictions, horizon],
+    () => allPredictions.filter((p) => p.horizon === horizon && matchesField(p.domain, fieldFilter)),
+    [allPredictions, horizon, fieldFilter],
   );
 
   const horizonCounts = useMemo(() => {
     const map: Record<LabHorizon, number> = {
       '1d': 0, '7d': 0, '30d': 0, '1y': 0, '50y': 0, '100y': 0, '500y': 0, '1000y': 0, '5000y': 0,
     };
-    for (const p of allPredictions) map[p.horizon] = (map[p.horizon] || 0) + 1;
+    for (const p of allPredictions) {
+      if (matchesField(p.domain, fieldFilter)) map[p.horizon] = (map[p.horizon] || 0) + 1;
+    }
     return map;
-  }, [allPredictions]);
+  }, [allPredictions, fieldFilter]);
 
   const openPredictionDetail = (p: LabPrediction, fused: number) => {
     const links: Array<{ label: string; url: string }> = [
@@ -147,6 +182,42 @@ export function PredictionsLabView({ snapshot, ephemeris, onOpenReader, onNaviga
       relatedNews: (snapshot?.newsFeed || [])
         .filter((n) => p.domain.toLowerCase().split(/[\s/]+/).some((tok) => tok.length >= 4 && `${n.title} ${n.regions.join(' ')}`.toLowerCase().includes(tok)))
         .slice(0, 5),
+    });
+  };
+
+  const openTransportDetail = (t: TransportEraRow) => {
+    onOpenReader({
+      kind: 'prediction',
+      title: `Transport Era: ${t.era}`,
+      badge: `Vehicle Needed: ${t.personalVehicleNeeded}`,
+      meta: `Top speed: ${t.topSpeed} · Power: ${t.powerSource}`,
+      paragraphs: [
+        `Modes: ${t.primaryModes}`,
+        t.summary,
+        ...t.deepDive,
+        `Lucknow / Global Impact: ${t.lucknowOrGlobalImpact}`,
+      ],
+      links: t.sources,
+      googleQuery: t.googleQuery,
+    });
+  };
+
+  const openFieldDetail = (f: FieldEvolutionRow) => {
+    onOpenReader({
+      kind: 'prediction',
+      title: `${f.field} — Past to 5,000 Years Ahead`,
+      badge: 'ALL-FIELDS EVOLUTION',
+      meta: `Vehicle impact: ${f.vehicleDependency}`,
+      paragraphs: [
+        f.summary,
+        `Previous Era: ${f.previousEra}`,
+        `Today (2026): ${f.today2026}`,
+        `50–100 Years Ahead: ${f.future50_100y}`,
+        `500–5,000 Years Ahead: ${f.future500_5000y}`,
+        ...f.deepDive,
+      ],
+      links: f.sources,
+      googleQuery: f.googleQuery,
     });
   };
 
@@ -185,6 +256,9 @@ export function PredictionsLabView({ snapshot, ephemeris, onOpenReader, onNaviga
       <div className="filter-row" style={{ marginBottom: '1.15rem' }}>
         <button className={`pill-btn ${sub === 'horizons' ? 'active' : ''}`} onClick={() => setSub('horizons')}>
           <Clock size={13} style={{ verticalAlign: '-2px', marginRight: '0.3rem' }} /> 24h → 5,000y Predictions ({allPredictions.length})
+        </button>
+        <button className={`pill-btn ${sub === 'transport' ? 'active' : ''}`} onClick={() => setSub('transport')}>
+          <Car size={13} style={{ verticalAlign: '-2px', marginRight: '0.3rem' }} /> Transport, Vehicles &amp; All Industries ({TRANSPORT_ERAS.length + ALL_INDUSTRY_FIELDS.length})
         </button>
         <button className={`pill-btn ${sub === 'oracle' ? 'active' : ''}`} onClick={() => setSub('oracle')}>
           <ScanEye size={13} style={{ verticalAlign: '-2px', marginRight: '0.3rem' }} /> Ask &amp; Simulate
@@ -232,6 +306,18 @@ export function PredictionsLabView({ snapshot, ephemeris, onOpenReader, onNaviga
                 </label>
               ))}
             </div>
+          </div>
+
+          <div className="filter-row" style={{ marginBottom: '0.75rem' }}>
+            {FIELD_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                className={`seg-btn ${fieldFilter === f.id ? 'active' : ''}`}
+                onClick={() => setFieldFilter(f.id)}
+              >
+                {f.label}
+              </button>
+            ))}
           </div>
 
           <div className="horizon-strip" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(112px, 1fr))' }}>
@@ -292,6 +378,17 @@ export function PredictionsLabView({ snapshot, ephemeris, onOpenReader, onNaviga
               );
             })}
           </div>
+
+          {activeHorizonList.length === 0 && (
+            <div className="card" style={{ textAlign: 'center', padding: '1.4rem', marginTop: '0.75rem' }}>
+              <p style={{ color: 'var(--muted)' }}>
+                No predictions in <strong>{HORIZONS.find((h) => h.id === horizon)?.label}</strong> match that single field filter.
+              </p>
+              <button className="seg-btn active" style={{ marginTop: '0.55rem', alignSelf: 'center' }} onClick={() => setFieldFilter('all')}>
+                Show All Fields
+              </button>
+            </div>
+          )}
 
           {/* Deep-Future Exponential Chart & Exoplanet Habitability Table */}
           {isDeepSpace && (
@@ -356,6 +453,94 @@ export function PredictionsLabView({ snapshot, ephemeris, onOpenReader, onNaviga
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {/* 1B. TRANSPORT ERAS, VEHICLE NECESSITY & ALL-FIELDS INDUSTRIES */}
+      {sub === 'transport' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <section className="section" style={{ marginBottom: 0 }}>
+            <div className="section-head">
+              <div>
+                <h2><Car size={18} style={{ verticalAlign: '-3px', marginRight: '0.35rem', color: 'var(--gold-ink)' }} />Modes of Transport: Past Eras → 5,000 Years Ahead</h2>
+                <p className="section-desc">Tracks how humans &amp; cargo move — and explicitly predicts when personal vehicles are required vs obsolete. Click any row to expand full details or Google it.</p>
+              </div>
+            </div>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Era</th>
+                    <th>Primary Modes of Transport</th>
+                    <th>Power Source</th>
+                    <th>Top Speed</th>
+                    <th>Personal Vehicle Required?</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {TRANSPORT_ERAS.map((t) => {
+                    const isReq = /required|optional/i.test(t.personalVehicleNeeded);
+                    const isObs = /obsolete|no on earth/i.test(t.personalVehicleNeeded);
+                    return (
+                      <tr key={t.id} style={{ cursor: 'pointer' }} onClick={() => openTransportDetail(t)}>
+                        <td className="mono" style={{ fontWeight: 700, color: t.span === 'future' ? 'var(--teal)' : t.span === 'present' ? 'var(--gold-ink)' : 'var(--text)', whiteSpace: 'nowrap' }}>
+                          {t.era}
+                        </td>
+                        <td style={{ maxWidth: '300px', fontSize: '0.84rem' }}>{t.primaryModes}</td>
+                        <td style={{ maxWidth: '170px', fontSize: '0.8rem', color: 'var(--muted)' }}>{t.powerSource}</td>
+                        <td className="mono" style={{ fontSize: '0.78rem', whiteSpace: 'nowrap' }}>{t.topSpeed}</td>
+                        <td>
+                          <span className={`badge ${isObs ? 'badge-teal' : isReq ? 'badge-amber' : 'badge-muted'}`}>
+                            {t.personalVehicleNeeded}
+                          </span>
+                        </td>
+                        <td>
+                          <span style={{ color: 'var(--gold-ink)', fontWeight: 600, fontSize: '0.8rem', display: 'inline-flex', alignItems: 'center', gap: '0.25rem', whiteSpace: 'nowrap' }}>
+                            Expand / Google <ExternalLink size={11} />
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="section" style={{ marginBottom: 0 }}>
+            <div className="section-head">
+              <div>
+                <h2><Factory size={18} style={{ verticalAlign: '-3px', marginRight: '0.35rem', color: 'var(--blue)' }} />All Fields &amp; Future Industries ({ALL_INDUSTRY_FIELDS.length} Sectors)</h2>
+                <p className="section-desc">How Technology, Transport, Manufacturing, Food/Agri, Medicine, Energy, Governance &amp; Defense evolve from Past → Today → 50–100y → 500–5,000y. Click any card to read more or Google it.</p>
+              </div>
+            </div>
+            <div className="grid-2">
+              {ALL_INDUSTRY_FIELDS.map((f) => (
+                <article
+                  key={f.id}
+                  className="card"
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => openFieldDetail(f)}
+                >
+                  <div className="card-meta">
+                    <span className={`badge badge-${f.badgeTone}`}>{f.field}</span>
+                    <span style={{ color: 'var(--gold-ink)', fontWeight: 600, fontSize: '0.78rem', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                      Expand / Google <ExternalLink size={11} />
+                    </span>
+                  </div>
+                  <p style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text)' }}>{f.summary}</p>
+                  <div className="kv-list">
+                    <div className="kv-item"><strong>Past Era:</strong> {f.previousEra}</div>
+                    <div className="kv-item"><strong>Today (2026):</strong> {f.today2026}</div>
+                    <div className="kv-item"><strong>50–100y Ahead:</strong> {f.future50_100y}</div>
+                    <div className="kv-item"><strong>500–5,000y Ahead:</strong> {f.future500_5000y}</div>
+                    <div className="kv-item" style={{ color: 'var(--teal)' }}><strong>Vehicle Impact:</strong> {f.vehicleDependency}</div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
       )}
 
