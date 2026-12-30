@@ -1,21 +1,21 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-29T22:05:06.050Z",
+  "version": 3,
+  "updatedAt": "2026-12-30T01:27:07.129Z",
   "todayIst": "2026-12-30",
   "dayAfterIst": "2026-12-31",
   "scheduleUtc": "Every 4 hours (00:00, 04:00, 08:00, 12:00, 16:00, 20:00 UTC)",
   "sourcesOk": {
     "guardian_world": true,
+    "verge_ai": true,
+    "gnews_india": true,
+    "the_hindu": true,
+    "arxiv_ai": true,
+    "techcrunch_ai": true,
     "aljazeera": true,
     "bbc_world": true,
-    "gnews_india": true,
-    "arxiv_ai": true,
-    "the_hindu": true,
-    "verge_ai": true,
-    "techcrunch_ai": true,
     "gnews_geo": true,
-    "gnews_up": true,
     "gnews_ai": true,
+    "gnews_up": true,
     "gnews_lucknow": true,
     "noaa": true,
     "hn": true,
@@ -28,55 +28,33 @@
     "ok": 18,
     "total": 18
   },
+  "oracleVectors": [
+    {
+      "axis": "Geopolitics",
+      "score": 98
+    },
+    {
+      "axis": "AI & Chips",
+      "score": 98
+    },
+    {
+      "axis": "Lucknow Stress",
+      "score": 72
+    },
+    {
+      "axis": "India Policy",
+      "score": 90
+    },
+    {
+      "axis": "Earth / Quakes",
+      "score": 61
+    },
+    {
+      "axis": "Space / Sky",
+      "score": 66
+    }
+  ],
   "noaa": [
-    {
-      "timeTag": "2026-12-30T03:00:00",
-      "label": "12-30 03Z",
-      "kp": 3,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-30T06:00:00",
-      "label": "12-30 06Z",
-      "kp": 2.33,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-30T09:00:00",
-      "label": "12-30 09Z",
-      "kp": 1.33,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-30T12:00:00",
-      "label": "12-30 12Z",
-      "kp": 1.67,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-30T15:00:00",
-      "label": "12-30 15Z",
-      "kp": 1.33,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-30T18:00:00",
-      "label": "12-30 18Z",
-      "kp": 1.67,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-30T21:00:00",
-      "label": "12-30 21Z",
-      "kp": 1.33,
-      "status": "predicted"
-    },
-    {
-      "timeTag": "2026-12-31T00:00:00",
-      "label": "12-31 00Z",
-      "kp": 2.33,
-      "status": "predicted"
-    },
     {
       "timeTag": "2026-12-31T03:00:00",
       "label": "12-31 03Z",
@@ -124,42 +102,90 @@
       "label": "01-01 00Z",
       "kp": 2.33,
       "status": "predicted"
+    },
+    {
+      "timeTag": "2027-01-01T03:00:00",
+      "label": "01-01 03Z",
+      "kp": 2,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2027-01-01T06:00:00",
+      "label": "01-01 06Z",
+      "kp": 2,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2027-01-01T09:00:00",
+      "label": "01-01 09Z",
+      "kp": 2,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2027-01-01T12:00:00",
+      "label": "01-01 12Z",
+      "kp": 2,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2027-01-01T15:00:00",
+      "label": "01-01 15Z",
+      "kp": 2,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2027-01-01T18:00:00",
+      "label": "01-01 18Z",
+      "kp": 2,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2027-01-01T21:00:00",
+      "label": "01-01 21Z",
+      "kp": 2.33,
+      "status": "predicted"
+    },
+    {
+      "timeTag": "2027-01-02T00:00:00",
+      "label": "01-02 00Z",
+      "kp": 2.33,
+      "status": "predicted"
     }
   ],
   "maxKp": 3.67,
   "lucknowWeather": {
-    "tempC": 14.5,
-    "feelsLikeC": 14.4,
-    "humidityPct": 98,
-    "windKmh": 9.4,
-    "weatherCode": 0,
+    "tempC": 13.1,
+    "feelsLikeC": 12.2,
+    "humidityPct": 95,
+    "windKmh": 11.2,
+    "weatherCode": 1,
     "daily": [
       {
         "date": "2026-12-30",
-        "maxC": 20.4,
-        "minC": 10.5,
+        "maxC": 20.6,
+        "minC": 10.8,
         "rainProbPct": 0
       },
       {
         "date": "2026-12-31",
-        "maxC": 19,
-        "minC": 8.5,
+        "maxC": 19.3,
+        "minC": 8.7,
         "rainProbPct": 0
       },
       {
         "date": "2027-01-01",
         "maxC": 20.1,
-        "minC": 8.4,
+        "minC": 8.5,
         "rainProbPct": 0
       }
     ],
-    "updatedAt": "2026-12-29T22:05:06.050Z"
+    "updatedAt": "2026-12-30T01:27:07.129Z"
   },
   "lucknowAqi": {
-    "pm25": 82.7,
-    "pm10": 83.8,
-    "usAqi": 179,
-    "updatedAt": "2026-12-29T22:05:06.050Z"
+    "pm25": 79.9,
+    "pm10": 80.8,
+    "usAqi": 174,
+    "updatedAt": "2026-12-30T01:27:07.129Z"
   },
   "earthquakes": [
     {
@@ -187,11 +213,11 @@
       "tsunami": false
     },
     {
-      "id": "us7000u93a",
-      "mag": 4.7,
-      "place": "Southwest Indian Ridge",
-      "time": "2026-12-29T01:08:14.392Z",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u93a",
+      "id": "us7000u99t",
+      "mag": 4.9,
+      "place": "South Sandwich Islands region",
+      "time": "2026-12-29T23:12:44.433Z",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u99t",
       "tsunami": false
     },
     {
@@ -221,16 +247,110 @@
   ],
   "breakingAlerts": [
     {
-      "id": "global-Q291bGQgSGF2YW",
-      "title": "Could Havana invoke Cuba’s ‘War of the Whole People’ doctrine?",
-      "url": "https://www.aljazeera.com/news/2026/12/29/could-havana-invoke-cubas-war-of-the-whole-people-doctrine?traffic_source=rss",
-      "source": "Al Jazeera",
+      "id": "global-VVMgZGVmZW5kcy",
+      "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 21:44:57 +0000",
-      "summary": "After US strikes on Havana, a doctrine that treats every citizen as a defender is back at the centre of Cuban policy.",
+      "pubDate": "Wed, 30 Dec 2026 01:21:28 GMT",
+      "summary": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "Ukraine / Russia",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VS5OLiBjaGllZi",
+      "title": "U.N. chief, U.S. allies and rivals criticize Cuba strikes at emergency meeting - The Washington Post",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWWpmZXl3bDBGai1xTHktWXVjNUVMX3BOMlNPU0M4OFhQd0lwX2hZbEJQYTZObnZfYnJlc2tzSjIyeW9Eb3BZQllsLXo5R3A2MmF2OVY3cU9iOXZlSXhidmdsZTRPSzhvdHZ0Y2Z3cEtDRjJlQi0xTWRaZFBxOTVPTFBHdWpfaHNjbUkwbmpUZDRxaFNGZGF4OUladHJwcGlJN1RoVmhuNWUtVlBqaV9fQVdlNUdtLUktSlZHaVdVQ0RybWJ4XzZV?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 01:06:42 GMT",
+      "summary": "U.N. chief, U.S. allies and rivals criticize Cuba strikes at emergency meeting &nbsp;&nbsp; The Washington Post",
       "severity": "high",
       "regions": [
         "Cuba"
+      ]
+    },
+    {
+      "id": "global-Q3ViYW4gYW5kIF",
+      "title": "Cuban and US Bishops appeal for peace and dialogue following US strike - Vatican News",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSVlUSzBNWFNkOXpmUDN2V2F0NktjdnVTM1pnWHB1b253UjU5WmNYWHJsSTZvaDdOUUNmd3NxTDZ6ZkZrTDNwLUlFTHJyaTM1WkZLSXZQUlgzbDUzNE93c2pJTnVFNGYxU0x5M3VVQXIxbm9nMlFIUGhNd0piS0tUZ0Vid1RXdkhIdV81SUJtR1JWSERESkM5LUNxSEtWcWZxVWdaOC0tdHprbFc1dmhF?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 00:59:57 GMT",
+      "summary": "Cuban and US Bishops appeal for peace and dialogue following US strike &nbsp;&nbsp; Vatican News",
+      "severity": "high",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "global-SXJhbiB3YXIgbG",
+      "title": "Iran war live: Trump says Tehran ‘desperate’ for deal; Yemen fighting rages",
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 00:00:00 +0000",
+      "summary": "US president says Iran &#039;holding out&#039; over Democratic &#039;retribution&#039; threats once the party takes Congress on January 3.",
+      "severity": "high",
+      "regions": [
+        "Gulf / Iran",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-V2hhdCByb2xlcy",
+      "title": "What roles did Marco Rubio and Pete Hegseth play in US strikes on Cuba?",
+      "url": "https://www.aljazeera.com/news/2026/12/29/what-roles-did-marco-rubio-and-pete-hegseth-play-in-us-strikes-on-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Tue, 29 Dec 2026 23:44:52 +0000",
+      "summary": "Both officials play distinct but significant roles in shaping the strategy, diplomacy and consequences of an attack.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "ai-R29vZ2xlIEdlbW",
+      "title": "Google Gemini AI security breach: Hacker steals code from two models using employee credentials - BusinessLine",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaG5KU2FQWmJxTzFhbGh6MWZWaVZuTlBGV1VUVVZ4RVZWMWNGc1RDV3JQM0UxSVB6RDRxUlEyRjRyUUdoZWMwOEJ2NW5hU0xvQmVndWpsemlFNnFQQTFMY2pENnFzTFhRM3JnTUFCaUVZLVpqWDI4QXhQMDFWLXNBT0ZTNmdQemdOdnlIc3RHM2ZYcHFKMkdja2Q0TmJDNFlSU1ZYWV9RcGdOMngtS3JreWhMckNLY3NXWGd3aVpaeEtmLVI0Rk9N0gHOAUFVX3lxTE5RaGxyMjBnUDZnVmpULWN1TzBXU3BDdGdTczViS1pyMWJXa2FtWk9HcjFTWDl5X3dfblVucy01R0lRQm92RHd4RTVqLXY1M211Z2JTRVR3WFhOb3kyWE9rd29RTTN5UHNtaHN4N0lEWmxUM3VRUnFjcXZhM0ZpQk1iNFB1eDFkRFdUcjFTMjViLXVzMUwtakdTYUR2dnBkVmp0WW5DNUVPVExJaFdNSXcxTW1pZXVLZGpwS2lzbWdMQWk5QjRFdWpnbGpRSF9n?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Tue, 29 Dec 2026 23:25:30 GMT",
+      "summary": "Google Gemini AI security breach: Hacker steals code from two models using employee credentials &nbsp;&nbsp; BusinessLine",
+      "severity": "high",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "global-WmVsZW5za3l5IH",
+      "title": "Zelenskyy warns Russia planning significant New Year’s Eve missile attack",
+      "url": "https://www.aljazeera.com/news/2026/12/29/zelenskyy-warns-russia-planning-massive-new-years-eve-missile-strike?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Tue, 29 Dec 2026 23:24:49 +0000",
+      "summary": "Ukraine says Moscow has about 70 missiles ready before a New Year truce as Kyiv urges residents to stock up on water.",
+      "severity": "high",
+      "regions": [
+        "Ukraine / Russia"
+      ]
+    },
+    {
+      "id": "ai-R29vZ2xlIHNheX",
+      "title": "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Tue, 29 Dec 2026 22:13:28 GMT",
+      "summary": "Google says hacker stole code of two Gemini AI models in data breach &nbsp;&nbsp; Reuters",
+      "severity": "high",
+      "regions": [
+        "AI Industry"
       ]
     },
     {
@@ -260,44 +380,29 @@
       ]
     },
     {
-      "id": "global-VS5OLiBjaGllZi",
-      "title": "U.N. chief, U.S. allies and rivals criticize Cuba strikes at emergency meeting - The Washington Post",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWWpmZXl3bDBGai1xTHktWXVjNUVMX3BOMlNPU0M4OFhQd0lwX2hZbEJQYTZObnZfYnJlc2tzSjIyeW9Eb3BZQllsLXo5R3A2MmF2OVY3cU9iOXZlSXhidmdsZTRPSzhvdHZ0Y2Z3cEtDRjJlQi0xTWRaZFBxOTVPTFBHdWpfaHNjbUkwbmpUZDRxaFNGZGF4OUladHJwcGlJN1RoVmhuNWUtVlBqaV9fQVdlNUdtLUktSlZHaVdVQ0RybWJ4XzZV?oc=5",
+      "id": "global-V29ybGQgcG93ZX",
+      "title": "World powers urge US not to strike Cuba again - AFP.com",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1KSzlwYlNUNXZhVTNFVmR2QWZna3doNW9UUTg2YWxKeXEzQl9Ea1lodVp3bFNYMF9KRlNRMHJuYjdaNE85UC1rU3BGOWhVcmlHb2puNU05RDFQMk1fM2plVGFUT3YteXcyTmRmTi1zOU1PaTg?oc=5",
       "source": "Google News Geopolitics",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 21:19:14 GMT",
-      "summary": "U.N. chief, U.S. allies and rivals criticize Cuba strikes at emergency meeting &nbsp;&nbsp; The Washington Post",
+      "pubDate": "Tue, 29 Dec 2026 21:04:03 GMT",
+      "summary": "World powers urge US not to strike Cuba again &nbsp;&nbsp; AFP.com",
       "severity": "high",
       "regions": [
         "Cuba"
       ]
     },
     {
-      "id": "global-V2h5IGhhcyBUcn",
-      "title": "Why has Trump attacked Cuba now?",
-      "url": "https://www.aljazeera.com/video/inside-story/2026/12/29/why-has-trump-attacked-cuba-now?traffic_source=rss",
-      "source": "Al Jazeera",
+      "id": "global-RXhwZXJ0cyBhbm",
+      "title": "Experts and officials question what’s next after Trump’s strikes on Cuba - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYlVqSHF0S1RMdGtCcWhKZGhUQnB1em5SNDU5ZXUwektUUWc3TDRybm1zRndoY2dnUm5fV2d2dEUzbEd6UDk5SXFDNTEzZnNlODNNQnFZa1J5UXBXTmxrMHVuclQ1REt5SWJJX0FmVHBTSk5Zc3l1TVc3MHdxUFdvMFZoMHY?oc=5",
+      "source": "Google News Geopolitics",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 20:42:46 +0000",
-      "summary": "Western allies say the US strike violates international law.",
+      "pubDate": "Tue, 29 Dec 2026 21:02:00 GMT",
+      "summary": "Experts and officials question what’s next after Trump’s strikes on Cuba &nbsp;&nbsp; The Guardian",
       "severity": "high",
       "regions": [
         "Cuba",
-        "China / US"
-      ]
-    },
-    {
-      "id": "global-VVMgZGVmZW5kcy",
-      "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 20:40:58 GMT",
-      "summary": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
-      "severity": "high",
-      "regions": [
-        "Cuba",
-        "Ukraine / Russia",
         "China / US"
       ]
     },
@@ -316,70 +421,16 @@
       ]
     },
     {
-      "id": "india-VS5TLiBhdHRhY2",
-      "title": "U.S. attack on Cuba LIVE updates: Top U.S., Cuban diplomats spar over airstrikes at emergency UN Security Council meeting - The Hindu",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOMWpGQ0dTV3ppTFBHTElKRmtqQzJlOW5UNEpIc1dTMUVRR0QwUE41blVTcEJES2FkeTFfWlZJM2ZHelR0TnpueXBXYjBJVmNEc01TYVQtQU9ZN29la2FtSjhqLXM2Y0ZfeklKUmtIenk0MG4wc0NvTV9lM2pvTGtyZzZGakNtUVNtaXdtYmxEd2UzS2tUNFFscXFWTnJFOVJUelkwd3puZ3dlTHE2UHlGMk10Ni0yWmxQLW9HMndHOFczZXNvem9MTUVybnRsQzBsaTN5dGlpVnVqX00?oc=5",
-      "source": "Google News India",
-      "bucket": "india",
-      "pubDate": "Tue, 29 Dec 2026 20:03:43 GMT",
-      "summary": "U.S. attack on Cuba LIVE updates: Top U.S., Cuban diplomats spar over airstrikes at emergency UN Security Council meeting &nbsp;&nbsp; The Hindu US strike on Havana in maps and images &nbsp;&nbsp; BBC Fight, submit or ri",
-      "severity": "high",
-      "regions": [
-        "Cuba"
-      ]
-    },
-    {
-      "id": "global-4oCYSGFuZHMgb2",
-      "title": "‘Hands off Cuba’: Protests continue over US air strikes",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hands-off-cuba-protests-continue-over-us-air-strikes?traffic_source=rss",
-      "source": "Al Jazeera",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 20:01:36 +0000",
-      "summary": "From Japan to Canada, protesters have rallied against US air strikes on Cuba.",
-      "severity": "high",
-      "regions": [
-        "Cuba"
-      ]
-    },
-    {
-      "id": "global-T3ZlciAxMDAgVS",
-      "title": "Over 100 U.S.-Based International Law Experts: The Attack on Cuba is Manifestly Unlawful - Just Security",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBRZi1Xelp5QnBxUlhpMkFNQm9MVlU1ZVdPZU1FbERmQUNybGY1WWxnaW5oRGxRZG41TG5aazJxLVhaVkI1NHJ0MDFVVEI3LVRRMVBGWEUyLTM0QWoyYWlPdGg3SVBOV0NHN05xdFRGZzlfR1dkbUdJNk9n?oc=5",
+      "id": "global-VU4gU2VjdXJpdH",
+      "title": "UN Security Council members spar over US strike on Cuba, international law - Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeFV2ejJIMWpTbVV5ZUVzaUZ2eDhrMXlob1FYYXY1ZmFETzNkMDg1SHJtb3lkU3ZFR3VFNlZzNlZaQ3JEa1FMdm1pT256VjMxVWFTQUN5b3BZSE1KOU5CSFAtZ2V1RGtoSGRCdGNDeWNXdjl1b2lEZElCRzV1ME5ackpHcTJSRU9sZGF0REtVNU1UaEU0YXV4NUhTZEh2S0N5YXQydzZOUldmNWpqQ00xX29ibndkUdIBuwFBVV95cUxPQlNGSkRMX1pFN012eTFwN25feHAzY2FFanUzTnZIZlJmNnN6bkJ4WEI0QzBPTnh3eklEakJ1MEdpcjlyal93cERrZ1VCbmxwQW9FUjE0NzROSElCaDV3ZHBfQjVqV0FmcGJwenFpZW1iTlM3Ynh1VVlYUmtpUEJyaTFCeE4yRWYxdW9BMmFCQmpEdnpTVHBxVVNZRFlyc3g3ZVZjVEMtM1RkUDN6OURTajlneUR1MVg5NExz?oc=5",
       "source": "Google News Geopolitics",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 19:57:48 GMT",
-      "summary": "Over 100 U.S.-Based International Law Experts: The Attack on Cuba is Manifestly Unlawful &nbsp;&nbsp; Just Security",
+      "pubDate": "Tue, 29 Dec 2026 19:37:56 GMT",
+      "summary": "UN Security Council members spar over US strike on Cuba, international law &nbsp;&nbsp; Al Jazeera",
       "severity": "high",
       "regions": [
         "Cuba"
-      ]
-    },
-    {
-      "id": "india-S2FybmF0YWthOi",
-      "title": "Karnataka: No end to crushers’ strike; construction and civil works affected",
-      "url": "https://www.thehindu.com/news/national/karnataka/karnataka-no-end-to-crushers-strike-construction-and-civil-works-affected/article71869039.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 00:59:28 +0530",
-      "summary": "The strike has already affected civil works and private construction projects across the State. Many roadworks have slowed down in Bengaluru and several construction projects have come to a standstill, because of shortag",
-      "severity": "high",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "global-VU4gU2VjdXJpdH",
-      "title": "UN Security Council members spar over US strike on Cuba, international law",
-      "url": "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law?traffic_source=rss",
-      "source": "Al Jazeera",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 19:15:05 +0000",
-      "summary": "China and Russia were among members warning that the US was destabilising the international order with the Cuba attack.",
-      "severity": "high",
-      "regions": [
-        "Cuba",
-        "Ukraine / Russia",
-        "China / US"
       ]
     },
     {
@@ -390,33 +441,6 @@
       "bucket": "global",
       "pubDate": "Tue, 29 Dec 2026 18:57:39 GMT",
       "summary": "PM stops short of condemning US attack, a move one former ambassador said could trigger ‘vindictive’ response US attack on Cuba – live updates Could Trump’s attack backfire? What you need to know Burnham avoids risk of r",
-      "severity": "high",
-      "regions": [
-        "Cuba",
-        "China / US"
-      ]
-    },
-    {
-      "id": "ai-R29vZ2xlIHNheX",
-      "title": "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
-      "source": "Google News AI Industry",
-      "bucket": "ai",
-      "pubDate": "Tue, 29 Dec 2026 18:53:10 GMT",
-      "summary": "Google says hacker stole code of two Gemini AI models in data breach &nbsp;&nbsp; Reuters",
-      "severity": "high",
-      "regions": [
-        "AI Industry"
-      ]
-    },
-    {
-      "id": "global-RXhwZXJ0cyBhbm",
-      "title": "Experts and officials question what’s next after Trump’s strikes on Cuba - The Guardian",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYlVqSHF0S1RMdGtCcWhKZGhUQnB1em5SNDU5ZXUwektUUWc3TDRybm1zRndoY2dnUm5fV2d2dEUzbEd6UDk5SXFDNTEzZnNlODNNQnFZa1J5UXBXTmxrMHVuclQ1REt5SWJJX0FmVHBTSk5Zc3l1TVc3MHdxUFdvMFZoMHY?oc=5",
-      "source": "Google News Geopolitics",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 18:19:00 GMT",
-      "summary": "Experts and officials question what’s next after Trump’s strikes on Cuba &nbsp;&nbsp; The Guardian",
       "severity": "high",
       "regions": [
         "Cuba",
@@ -439,16 +463,110 @@
   ],
   "newsFeed": [
     {
-      "id": "global-Q291bGQgSGF2YW",
-      "title": "Could Havana invoke Cuba’s ‘War of the Whole People’ doctrine?",
-      "url": "https://www.aljazeera.com/news/2026/12/29/could-havana-invoke-cubas-war-of-the-whole-people-doctrine?traffic_source=rss",
-      "source": "Al Jazeera",
+      "id": "global-VVMgZGVmZW5kcy",
+      "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 21:44:57 +0000",
-      "summary": "After US strikes on Havana, a doctrine that treats every citizen as a defender is back at the centre of Cuban policy.",
+      "pubDate": "Wed, 30 Dec 2026 01:21:28 GMT",
+      "summary": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "Ukraine / Russia",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VS5OLiBjaGllZi",
+      "title": "U.N. chief, U.S. allies and rivals criticize Cuba strikes at emergency meeting - The Washington Post",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWWpmZXl3bDBGai1xTHktWXVjNUVMX3BOMlNPU0M4OFhQd0lwX2hZbEJQYTZObnZfYnJlc2tzSjIyeW9Eb3BZQllsLXo5R3A2MmF2OVY3cU9iOXZlSXhidmdsZTRPSzhvdHZ0Y2Z3cEtDRjJlQi0xTWRaZFBxOTVPTFBHdWpfaHNjbUkwbmpUZDRxaFNGZGF4OUladHJwcGlJN1RoVmhuNWUtVlBqaV9fQVdlNUdtLUktSlZHaVdVQ0RybWJ4XzZV?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 01:06:42 GMT",
+      "summary": "U.N. chief, U.S. allies and rivals criticize Cuba strikes at emergency meeting &nbsp;&nbsp; The Washington Post",
       "severity": "high",
       "regions": [
         "Cuba"
+      ]
+    },
+    {
+      "id": "global-Q3ViYW4gYW5kIF",
+      "title": "Cuban and US Bishops appeal for peace and dialogue following US strike - Vatican News",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSVlUSzBNWFNkOXpmUDN2V2F0NktjdnVTM1pnWHB1b253UjU5WmNYWHJsSTZvaDdOUUNmd3NxTDZ6ZkZrTDNwLUlFTHJyaTM1WkZLSXZQUlgzbDUzNE93c2pJTnVFNGYxU0x5M3VVQXIxbm9nMlFIUGhNd0piS0tUZ0Vid1RXdkhIdV81SUJtR1JWSERESkM5LUNxSEtWcWZxVWdaOC0tdHprbFc1dmhF?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 00:59:57 GMT",
+      "summary": "Cuban and US Bishops appeal for peace and dialogue following US strike &nbsp;&nbsp; Vatican News",
+      "severity": "high",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "global-SXJhbiB3YXIgbG",
+      "title": "Iran war live: Trump says Tehran ‘desperate’ for deal; Yemen fighting rages",
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 00:00:00 +0000",
+      "summary": "US president says Iran &#039;holding out&#039; over Democratic &#039;retribution&#039; threats once the party takes Congress on January 3.",
+      "severity": "high",
+      "regions": [
+        "Gulf / Iran",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-V2hhdCByb2xlcy",
+      "title": "What roles did Marco Rubio and Pete Hegseth play in US strikes on Cuba?",
+      "url": "https://www.aljazeera.com/news/2026/12/29/what-roles-did-marco-rubio-and-pete-hegseth-play-in-us-strikes-on-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Tue, 29 Dec 2026 23:44:52 +0000",
+      "summary": "Both officials play distinct but significant roles in shaping the strategy, diplomacy and consequences of an attack.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "ai-R29vZ2xlIEdlbW",
+      "title": "Google Gemini AI security breach: Hacker steals code from two models using employee credentials - BusinessLine",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaG5KU2FQWmJxTzFhbGh6MWZWaVZuTlBGV1VUVVZ4RVZWMWNGc1RDV3JQM0UxSVB6RDRxUlEyRjRyUUdoZWMwOEJ2NW5hU0xvQmVndWpsemlFNnFQQTFMY2pENnFzTFhRM3JnTUFCaUVZLVpqWDI4QXhQMDFWLXNBT0ZTNmdQemdOdnlIc3RHM2ZYcHFKMkdja2Q0TmJDNFlSU1ZYWV9RcGdOMngtS3JreWhMckNLY3NXWGd3aVpaeEtmLVI0Rk9N0gHOAUFVX3lxTE5RaGxyMjBnUDZnVmpULWN1TzBXU3BDdGdTczViS1pyMWJXa2FtWk9HcjFTWDl5X3dfblVucy01R0lRQm92RHd4RTVqLXY1M211Z2JTRVR3WFhOb3kyWE9rd29RTTN5UHNtaHN4N0lEWmxUM3VRUnFjcXZhM0ZpQk1iNFB1eDFkRFdUcjFTMjViLXVzMUwtakdTYUR2dnBkVmp0WW5DNUVPVExJaFdNSXcxTW1pZXVLZGpwS2lzbWdMQWk5QjRFdWpnbGpRSF9n?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Tue, 29 Dec 2026 23:25:30 GMT",
+      "summary": "Google Gemini AI security breach: Hacker steals code from two models using employee credentials &nbsp;&nbsp; BusinessLine",
+      "severity": "high",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "global-WmVsZW5za3l5IH",
+      "title": "Zelenskyy warns Russia planning significant New Year’s Eve missile attack",
+      "url": "https://www.aljazeera.com/news/2026/12/29/zelenskyy-warns-russia-planning-massive-new-years-eve-missile-strike?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Tue, 29 Dec 2026 23:24:49 +0000",
+      "summary": "Ukraine says Moscow has about 70 missiles ready before a New Year truce as Kyiv urges residents to stock up on water.",
+      "severity": "high",
+      "regions": [
+        "Ukraine / Russia"
+      ]
+    },
+    {
+      "id": "ai-R29vZ2xlIHNheX",
+      "title": "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Tue, 29 Dec 2026 22:13:28 GMT",
+      "summary": "Google says hacker stole code of two Gemini AI models in data breach &nbsp;&nbsp; Reuters",
+      "severity": "high",
+      "regions": [
+        "AI Industry"
       ]
     },
     {
@@ -478,44 +596,29 @@
       ]
     },
     {
-      "id": "global-VS5OLiBjaGllZi",
-      "title": "U.N. chief, U.S. allies and rivals criticize Cuba strikes at emergency meeting - The Washington Post",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWWpmZXl3bDBGai1xTHktWXVjNUVMX3BOMlNPU0M4OFhQd0lwX2hZbEJQYTZObnZfYnJlc2tzSjIyeW9Eb3BZQllsLXo5R3A2MmF2OVY3cU9iOXZlSXhidmdsZTRPSzhvdHZ0Y2Z3cEtDRjJlQi0xTWRaZFBxOTVPTFBHdWpfaHNjbUkwbmpUZDRxaFNGZGF4OUladHJwcGlJN1RoVmhuNWUtVlBqaV9fQVdlNUdtLUktSlZHaVdVQ0RybWJ4XzZV?oc=5",
+      "id": "global-V29ybGQgcG93ZX",
+      "title": "World powers urge US not to strike Cuba again - AFP.com",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1KSzlwYlNUNXZhVTNFVmR2QWZna3doNW9UUTg2YWxKeXEzQl9Ea1lodVp3bFNYMF9KRlNRMHJuYjdaNE85UC1rU3BGOWhVcmlHb2puNU05RDFQMk1fM2plVGFUT3YteXcyTmRmTi1zOU1PaTg?oc=5",
       "source": "Google News Geopolitics",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 21:19:14 GMT",
-      "summary": "U.N. chief, U.S. allies and rivals criticize Cuba strikes at emergency meeting &nbsp;&nbsp; The Washington Post",
+      "pubDate": "Tue, 29 Dec 2026 21:04:03 GMT",
+      "summary": "World powers urge US not to strike Cuba again &nbsp;&nbsp; AFP.com",
       "severity": "high",
       "regions": [
         "Cuba"
       ]
     },
     {
-      "id": "global-V2h5IGhhcyBUcn",
-      "title": "Why has Trump attacked Cuba now?",
-      "url": "https://www.aljazeera.com/video/inside-story/2026/12/29/why-has-trump-attacked-cuba-now?traffic_source=rss",
-      "source": "Al Jazeera",
+      "id": "global-RXhwZXJ0cyBhbm",
+      "title": "Experts and officials question what’s next after Trump’s strikes on Cuba - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYlVqSHF0S1RMdGtCcWhKZGhUQnB1em5SNDU5ZXUwektUUWc3TDRybm1zRndoY2dnUm5fV2d2dEUzbEd6UDk5SXFDNTEzZnNlODNNQnFZa1J5UXBXTmxrMHVuclQ1REt5SWJJX0FmVHBTSk5Zc3l1TVc3MHdxUFdvMFZoMHY?oc=5",
+      "source": "Google News Geopolitics",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 20:42:46 +0000",
-      "summary": "Western allies say the US strike violates international law.",
+      "pubDate": "Tue, 29 Dec 2026 21:02:00 GMT",
+      "summary": "Experts and officials question what’s next after Trump’s strikes on Cuba &nbsp;&nbsp; The Guardian",
       "severity": "high",
       "regions": [
         "Cuba",
-        "China / US"
-      ]
-    },
-    {
-      "id": "global-VVMgZGVmZW5kcy",
-      "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 20:40:58 GMT",
-      "summary": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
-      "severity": "high",
-      "regions": [
-        "Cuba",
-        "Ukraine / Russia",
         "China / US"
       ]
     },
@@ -534,70 +637,16 @@
       ]
     },
     {
-      "id": "india-VS5TLiBhdHRhY2",
-      "title": "U.S. attack on Cuba LIVE updates: Top U.S., Cuban diplomats spar over airstrikes at emergency UN Security Council meeting - The Hindu",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOMWpGQ0dTV3ppTFBHTElKRmtqQzJlOW5UNEpIc1dTMUVRR0QwUE41blVTcEJES2FkeTFfWlZJM2ZHelR0TnpueXBXYjBJVmNEc01TYVQtQU9ZN29la2FtSjhqLXM2Y0ZfeklKUmtIenk0MG4wc0NvTV9lM2pvTGtyZzZGakNtUVNtaXdtYmxEd2UzS2tUNFFscXFWTnJFOVJUelkwd3puZ3dlTHE2UHlGMk10Ni0yWmxQLW9HMndHOFczZXNvem9MTUVybnRsQzBsaTN5dGlpVnVqX00?oc=5",
-      "source": "Google News India",
-      "bucket": "india",
-      "pubDate": "Tue, 29 Dec 2026 20:03:43 GMT",
-      "summary": "U.S. attack on Cuba LIVE updates: Top U.S., Cuban diplomats spar over airstrikes at emergency UN Security Council meeting &nbsp;&nbsp; The Hindu US strike on Havana in maps and images &nbsp;&nbsp; BBC Fight, submit or ri",
-      "severity": "high",
-      "regions": [
-        "Cuba"
-      ]
-    },
-    {
-      "id": "global-4oCYSGFuZHMgb2",
-      "title": "‘Hands off Cuba’: Protests continue over US air strikes",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hands-off-cuba-protests-continue-over-us-air-strikes?traffic_source=rss",
-      "source": "Al Jazeera",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 20:01:36 +0000",
-      "summary": "From Japan to Canada, protesters have rallied against US air strikes on Cuba.",
-      "severity": "high",
-      "regions": [
-        "Cuba"
-      ]
-    },
-    {
-      "id": "global-T3ZlciAxMDAgVS",
-      "title": "Over 100 U.S.-Based International Law Experts: The Attack on Cuba is Manifestly Unlawful - Just Security",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBRZi1Xelp5QnBxUlhpMkFNQm9MVlU1ZVdPZU1FbERmQUNybGY1WWxnaW5oRGxRZG41TG5aazJxLVhaVkI1NHJ0MDFVVEI3LVRRMVBGWEUyLTM0QWoyYWlPdGg3SVBOV0NHN05xdFRGZzlfR1dkbUdJNk9n?oc=5",
+      "id": "global-VU4gU2VjdXJpdH",
+      "title": "UN Security Council members spar over US strike on Cuba, international law - Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeFV2ejJIMWpTbVV5ZUVzaUZ2eDhrMXlob1FYYXY1ZmFETzNkMDg1SHJtb3lkU3ZFR3VFNlZzNlZaQ3JEa1FMdm1pT256VjMxVWFTQUN5b3BZSE1KOU5CSFAtZ2V1RGtoSGRCdGNDeWNXdjl1b2lEZElCRzV1ME5ackpHcTJSRU9sZGF0REtVNU1UaEU0YXV4NUhTZEh2S0N5YXQydzZOUldmNWpqQ00xX29ibndkUdIBuwFBVV95cUxPQlNGSkRMX1pFN012eTFwN25feHAzY2FFanUzTnZIZlJmNnN6bkJ4WEI0QzBPTnh3eklEakJ1MEdpcjlyal93cERrZ1VCbmxwQW9FUjE0NzROSElCaDV3ZHBfQjVqV0FmcGJwenFpZW1iTlM3Ynh1VVlYUmtpUEJyaTFCeE4yRWYxdW9BMmFCQmpEdnpTVHBxVVNZRFlyc3g3ZVZjVEMtM1RkUDN6OURTajlneUR1MVg5NExz?oc=5",
       "source": "Google News Geopolitics",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 19:57:48 GMT",
-      "summary": "Over 100 U.S.-Based International Law Experts: The Attack on Cuba is Manifestly Unlawful &nbsp;&nbsp; Just Security",
+      "pubDate": "Tue, 29 Dec 2026 19:37:56 GMT",
+      "summary": "UN Security Council members spar over US strike on Cuba, international law &nbsp;&nbsp; Al Jazeera",
       "severity": "high",
       "regions": [
         "Cuba"
-      ]
-    },
-    {
-      "id": "india-S2FybmF0YWthOi",
-      "title": "Karnataka: No end to crushers’ strike; construction and civil works affected",
-      "url": "https://www.thehindu.com/news/national/karnataka/karnataka-no-end-to-crushers-strike-construction-and-civil-works-affected/article71869039.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 00:59:28 +0530",
-      "summary": "The strike has already affected civil works and private construction projects across the State. Many roadworks have slowed down in Bengaluru and several construction projects have come to a standstill, because of shortag",
-      "severity": "high",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "global-VU4gU2VjdXJpdH",
-      "title": "UN Security Council members spar over US strike on Cuba, international law",
-      "url": "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law?traffic_source=rss",
-      "source": "Al Jazeera",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 19:15:05 +0000",
-      "summary": "China and Russia were among members warning that the US was destabilising the international order with the Cuba attack.",
-      "severity": "high",
-      "regions": [
-        "Cuba",
-        "Ukraine / Russia",
-        "China / US"
       ]
     },
     {
@@ -608,33 +657,6 @@
       "bucket": "global",
       "pubDate": "Tue, 29 Dec 2026 18:57:39 GMT",
       "summary": "PM stops short of condemning US attack, a move one former ambassador said could trigger ‘vindictive’ response US attack on Cuba – live updates Could Trump’s attack backfire? What you need to know Burnham avoids risk of r",
-      "severity": "high",
-      "regions": [
-        "Cuba",
-        "China / US"
-      ]
-    },
-    {
-      "id": "ai-R29vZ2xlIHNheX",
-      "title": "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
-      "source": "Google News AI Industry",
-      "bucket": "ai",
-      "pubDate": "Tue, 29 Dec 2026 18:53:10 GMT",
-      "summary": "Google says hacker stole code of two Gemini AI models in data breach &nbsp;&nbsp; Reuters",
-      "severity": "high",
-      "regions": [
-        "AI Industry"
-      ]
-    },
-    {
-      "id": "global-RXhwZXJ0cyBhbm",
-      "title": "Experts and officials question what’s next after Trump’s strikes on Cuba - The Guardian",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYlVqSHF0S1RMdGtCcWhKZGhUQnB1em5SNDU5ZXUwektUUWc3TDRybm1zRndoY2dnUm5fV2d2dEUzbEd6UDk5SXFDNTEzZnNlODNNQnFZa1J5UXBXTmxrMHVuclQ1REt5SWJJX0FmVHBTSk5Zc3l1TVc3MHdxUFdvMFZoMHY?oc=5",
-      "source": "Google News Geopolitics",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 18:19:00 GMT",
-      "summary": "Experts and officials question what’s next after Trump’s strikes on Cuba &nbsp;&nbsp; The Guardian",
       "severity": "high",
       "regions": [
         "Cuba",
@@ -681,44 +703,18 @@
       ]
     },
     {
-      "id": "global-VS5TLiBkZWZlbm",
-      "title": "U.S. defends Cuba strikes during U.N. Security Council emergency meeting - NPR",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR1lVQW94M1BKaF94Uk9qdjg2el9PSW0zcWNGdW02bmR0NEJuM3QzbUFDZElicE9QUmNXc05nU0lxZXZXLXp3RnFJc09CZmNoRnRGaGctcVNpN3d6cmlGUHI2RHpFWXc1bmpuZVRldWJyN3dybXh5enVLOHJRODE3V2F4QmFIdmJVTHBzUjVQemtWdEdMdWI5YlpXTmkwWWcwSkE?oc=5",
-      "source": "Google News Geopolitics",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 11:20:54 GMT",
-      "summary": "U.S. defends Cuba strikes during U.N. Security Council emergency meeting &nbsp;&nbsp; NPR",
-      "severity": "high",
-      "regions": [
-        "Cuba"
-      ]
-    },
-    {
-      "id": "india-UGxlYSBJbiBTdX",
-      "title": "Plea In Supreme Court Seeks Probe Into West Bengal Encounter Killings - Live Law",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONDY4YUhUTHAxS2J2cGE4c3ItdXVTalJkR2Y4aEVtbVpJSjVHejM4S0FocDdhcjRGSFJTbkllYldrOFFqVTg0WVNyRWZPaE1qMGliYmtTWlV6bE5aaXAxcDNsS3kwbG1XOW56dEpIUXBlUVQ0YXNQMl9fUHUyNG5lQzAzTVNyM2JqWUs4U1Fwc2dleU9zRXVtYkRzTHlBY0xydXZzNTZucTFKbnBXdUM3b9IBtgFBVV95cUxNb3FGUWdXR2pLcDViQlhKQ25SaHJhT0NzMHdpdFJEY3dOeEc2ZS1kTUxady1qUjItb2dhaVpOTUJqNkhrdjhaQ0dHX0dtaV9oYWVsdktaRl9nOGhveTdSaU5YLTdzNXd2al9oX2VjTVhOUEJ1RTg0dHdXVFNsVGNaMjUxYjIyTE1leW1OMlVaYXZvcjFtWnBRMU9lX2JzNUtGSEkyaFlqZlpfODlINVBTcDFoaXlsZw?oc=5",
+      "id": "india-VS5TLiBzdHJpa2",
+      "title": "U.S. strikes Cuba: From India to France, how the world has reacted to American attack - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQTlN3NTB6WFZCcmRGMGhUWjdrSnhaRFcxM1p0SUVlRElNQTBwdDhYTENiMjhHM19CVFZ3eWZkWjdmVzJBWFRoX1ltZ2YteGtiRWdMbVFBNkgzM0JKVXdIWHRIemJHdXdYcFBYZGNXVVpFcVJLZzZtcUt6X3Vta0FrME10VGlUSmpaeWhoUFg3WURkR2xITGJhZHZrN0VSREVTZldCQ2FtcU0yUkp4emhHNFZoWXVCY3VISHZydDB2Q1pMQ3pmaFVCemRMWndnTUNfNGRITnRNZHJhTnVIb0E?oc=5",
       "source": "Google News India",
       "bucket": "india",
-      "pubDate": "Tue, 29 Dec 2026 09:17:14 GMT",
-      "summary": "Plea In Supreme Court Seeks Probe Into West Bengal Encounter Killings &nbsp;&nbsp; Live Law Clashes erupt at CITU transport strike called to protest encounter of truck driver &nbsp;&nbsp; The Hindu Personnel acted in acc",
-      "severity": "high",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "india-J0dvb2QgdGhpbm",
-      "title": "'Good thing': Shashi Tharoor breaks ranks with Congress, backs Centre's stand on Cuba strikes - The Times of India",
-      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOajJiaW5qLWJnRV9KSXA2cTVBNDdLaEZSaWFGMk0xbzNJRUFRSDVGaEFVV21CVWdqb3hSblNFdDhaaFpfWldvWHpVWDNSSFpYUnVDVjlxSkY3U2huTDlvUDJ5UEt3TUlEVkRJb0JSVGxCM01BZllQN3pLcTRNY2gwYjFlekNpbmVTVFgtQTRVdUpTNE0wdk5Kc3JnSldfOU0tb2tQa0VOM3dfOV9vTXpiUV91b3Z1bDkxMHhjQS1Hd3JRdGh2MkdzcktXQ0UzUXF2Z2NkUGh1SV9rSUMyNjA1dVdQTldQUmJGRTQwdA?oc=5",
-      "source": "Google News India",
-      "bucket": "india",
-      "pubDate": "Tue, 29 Dec 2026 08:45:00 GMT",
-      "summary": "'Good thing': Shashi Tharoor breaks ranks with Congress, backs Centre's stand on Cuba strikes &nbsp;&nbsp; The Times of India India advises citizens in Cuba to exercise caution following US strikes &nbsp;&nbsp; ET Govern",
+      "pubDate": "Tue, 29 Dec 2026 10:13:30 GMT",
+      "summary": "U.S. strikes Cuba: From India to France, how the world has reacted to American attack &nbsp;&nbsp; The Hindu Iran war updates: Araghchi says US a ‘significant’ threat to global peace &nbsp;&nbsp; Al Jazeera US isolated a",
       "severity": "high",
       "regions": [
         "Cuba",
-        "India",
-        "China / US"
+        "Gulf / Iran",
+        "India"
       ]
     },
     {
@@ -728,7 +724,7 @@
       "source": "Google News India",
       "bucket": "india",
       "pubDate": "Tue, 29 Dec 2026 07:47:32 GMT",
-      "summary": "Lok Sabha Speaker Birla rejects Rahul Gandhi’s allegations of mic shutdown, curbs on speaking rights &nbsp;&nbsp; The New Indian Express Om Birla urges MPs to avoid allegations, counter-allegations during Question Hour &",
+      "summary": "Lok Sabha Speaker Birla rejects Rahul Gandhi’s allegations of mic shutdown, curbs on speaking rights &nbsp;&nbsp; The New Indian Express The Hindu Morning Digest: December 30, 2026 &nbsp;&nbsp; The Hindu Speaker nod must",
       "severity": "high",
       "regions": [
         "India"
@@ -749,19 +745,6 @@
       ]
     },
     {
-      "id": "ai-VHJ1bXAgd2Fybn",
-      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
-      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-      "source": "TechCrunch AI",
-      "bucket": "ai",
-      "pubDate": "Sun, 27 Dec 2026 22:15:00 +0000",
-      "summary": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
-      "severity": "high",
-      "regions": [
-        "China / US"
-      ]
-    },
-    {
       "id": "global-Qm9rbyBIYXJhbS",
       "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
       "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
@@ -775,30 +758,97 @@
       ]
     },
     {
-      "id": "india-VHJ1bXAgb24gY2",
-      "title": "Trump on chip-export controls; PCE data ahead - what’s moving markets - Investing.com",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSzhDczBRZTJiWmw5dkp3cHVGQWtYTEQ5SVVOcDZPVWY5Y3QwX3ZyRkNkNXBacG4xRzQ0LXdxdmRZYzNrdW9QMXBteXVjQmhhMExVZ2FQR01fSkdYS3czemxibk51bnNyZEgycmpMLXBOeWVaMDgySFU5bWl4eXUxc011RUVRV3dJbGtoV0xURkZwb05scmJoRTRPaTQxZTZWYVBaTXpjRlcyclc4T21vcVZQbFFGTkVi?oc=5",
-      "source": "Google News India",
-      "bucket": "india",
-      "pubDate": "Wed, 23 Dec 2026 15:27:17 GMT",
-      "summary": "Trump on chip-export controls; PCE data ahead - what’s moving markets &nbsp;&nbsp; Investing.com Analysis: Do Trump’s Cuba strikes send a message to China on Taiwan? &nbsp;&nbsp; CNN Trump snubs AI chip curbs, calls Taiw",
-      "severity": "high",
+      "id": "global-VHJ1bXAgc2F5cy",
+      "title": "Trump says he wants ‘a free Cuba’; not clear if the country has a leader who agrees with him - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQd1Rtc0NicmJhT05uVGRHZURFWWZONnFjQWtEcHpKa05UVGlDMTZ0SC1DN3NFMlFUUjVvNllqSWtDX2hMQUZJWW9jcGt0UWx5UFFpdEhKX0JjTzRFT3VKaG5vbjk2ZldpbnRUeWNJaXlwdkpZU2lObnN0a1B4UXFSbUtiQVh2aUF5djQ5bkJxT3RKQTdkaGNmRXZpd2o0Z3VyS0NWLUpiZ002VGliai1qVC1nTHJHWGo0V2I0WDZUYk8tQlpSZU1QeEZFTENDVXNLSDBuTUoweHBmVktBMHdxUENXMjcxa25Z0gHvAUFVX3lxTE9RMUZHTUhvem5BdzloUy1mRzZvZjF5cDc2TE5mdDZKY0o4NjZhTVI1NE5Bbkl0bGJaSlNrVzBINXc4RkVNLUJDbGRWS09kaWN5V2NhampEUV83SEwtNGxEaERyaUlJLUxyMnVhT1hKN0w0VDVHWExJQmZoZ2FMV0N5RDlBREhtb1Ntc3NoZkhOU3dDdVlPc0oxR2N2NGlIM0xNUG1wdkFzcTlRUmRRem9LR2NZb3lMSV9uVTBaT25DcHREdVlKenpwdjJTTTlNS25YSzViRGR5WmoxT2tJUEQ2aExhN2pfaUxmODVZcTY0?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 00:22:39 GMT",
+      "summary": "Trump says he wants ‘a free Cuba’; not clear if the country has a leader who agrees with him &nbsp;&nbsp; The Hindu",
+      "severity": "medium",
       "regions": [
         "Cuba",
         "China / US"
       ]
     },
     {
-      "id": "india-TERGIGFsbGVnZX",
-      "title": "LDF alleges disruption in Kochi Corporation’s bulk waste collection",
-      "url": "https://www.thehindu.com/news/national/kerala/ldf-alleges-disruption-in-kochi-corporations-bulk-waste-collection/article71868728.ece",
+      "id": "india-TG9rIFNhYmhhIH",
+      "title": "Lok Sabha passes Bill to upgrade railways amid Opposition’s concerns",
+      "url": "https://www.thehindu.com/news/national/railways-amendment-bill-parliament-debate-december-29-2026/article71869988.ece",
       "source": "The Hindu National",
       "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 00:57:04 +0530",
-      "summary": "Opposition alleges that commercial establishments are being forced to make alternative arrangements for waste disposal; says the disruption is denying the Corporation revenue from user fees; Mayor V.K. Minimol and health",
+      "pubDate": "Wed, 30 Dec 2026 05:28:08 +0530",
+      "summary": "Railway Minister Ashwini Vaishnaw stated that the legislation is a necessary overhaul to strengthen passenger safety, curb sabotage, and establish a legal framework for high-speed rail and emerging transport technologies",
       "severity": "medium",
       "regions": [
         "India"
+      ]
+    },
+    {
+      "id": "global-Rm91ciBkZWFkIG",
+      "title": "Four dead after storms in US northeast as West Coast braces for more severe weather",
+      "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Tue, 29 Dec 2026 23:46:29 GMT",
+      "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
+      "severity": "medium",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "global-SXJhbiB3YXJucy",
+      "title": "Iran warns Seoul over expanding naval operations near Strait of Hormuz",
+      "url": "https://www.aljazeera.com/news/2026/12/29/iran-warns-seoul-over-expanding-naval-operations-near-strait-of-hormuz?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Tue, 29 Dec 2026 23:42:03 +0000",
+      "summary": "South Korea&#039;s parliament voted to extend its naval unit&#039;s mandate to waters south of Oman to aid ship transits.",
+      "severity": "medium",
+      "regions": [
+        "Gulf / Iran",
+        "India"
+      ]
+    },
+    {
+      "id": "global-VHJ1bXAgd2FzIG",
+      "title": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat: Reuters - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPeGJmYk0yMlo0dENWVEhUcGcwcHF4ZlNlZ3AwTmZZT3FXblNhUFZrMXluMklocmdxYkM2bG1DMjdiY18xcnZkMUNaRS11clZJbUdrOVFuMEdtY3pBcU1CSUhVTmtJNUNBNExxVnVDemh5S1F6eWt1UFhjX1ZSUGdCbVdlTVZPNl96N0dMQlJ6QVVOcFHSAZgBQVVfeXFMUDdaeExzbnRPeUlMUEFGSmlzeE9ySEZkeHJlOUkweTNabU5EZXd0S0QwaEQyTFloa1p0VXU0WWpvSXFqMWp6M29fbnd5S1RfRFl2TFJ3dXo1c2hPaXZldVBpQlpHX00zNmFnVWEydFZxRjhKTjA2T1U0V2pjUERIb0V2Tk1MSTdoTFdTTUZYX01JUUxXazRjQkM?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Tue, 29 Dec 2026 22:58:16 GMT",
+      "summary": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat: Reuters &nbsp;&nbsp; CNBC",
+      "severity": "medium",
+      "regions": [
+        "Cuba",
+        "China / US"
+      ]
+    },
+    {
+      "id": "lucknow-VVAgZ292dCBwbG",
+      "title": "UP govt plans to build biotechnology museum In Lucknow - pharma.economictimes.indiatimes.com",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNd2hrZkdVMWdXWGtoTE16MEpNbnZVYkxyY0ZPNlJBa1U1N2txdTZSY1g4ZWc0Qmd6a3JDQUZ5bTFIdVpHa2ZGTWhiZ2NtMEJ4LWN5U1puQlVNUU9Jak5iTC1jOHplMWg4SEtMeGIta1NMWFNEdGdXX016aUxBZ3RSMDdYdDgwdGxTYkNXUzd2V1dDQlU2b2NBX2JlVlRjalY5WDNWUF9ob3BpcHMyR21DUkpnOGdnbV9rQXcwODdRQXBhSFJ4OXRNeEwyMkxtSlJjUnfSAdcBQVVfeXFMTmlDUE1jM05tWWZBNGQ2ajh5Y3BMRWptRjgxYkZKS1hpdlJKb3BrU1dQdGQ1LU5pbklMZl9tdlphNDJ6MnpaVU5CWEFyRHVNblRMZzRPMEhzcEdKc1VGX3B6dG9jR1V4ZThBdm5pN29DZlVOQm9TLV9ia2ZMeVQtdkhqczRJMXpsaERJdnlRb3hTbDlNMVNqd0lpNk5NTFREajBxcjBsbzlNTTZ1Wm1aREpYUzhuOXVKN21qQmpFTTloZlRBaXlMdXdJNjdiR21UaFEyXy1KcDQ?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Tue, 29 Dec 2026 22:49:50 GMT",
+      "summary": "UP govt plans to build biotechnology museum In Lucknow &nbsp;&nbsp; pharma.economictimes.indiatimes.com",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "india-T2lsIHByaWNlcy",
+      "title": "Oil prices dip despite Gulf tanker attacks - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Tue, 29 Dec 2026 22:33:19 GMT",
+      "summary": "Oil prices dip despite Gulf tanker attacks &nbsp;&nbsp; Reuters Hormuz Tensions Keep Brent Above $90 Into Year-End &nbsp;&nbsp; Crude Oil Prices Today | OilPrice.com Seafarers Suffer Deadliest Month Since March as Iran S",
+      "severity": "medium",
+      "regions": [
+        "Gulf / Iran"
       ]
     },
     {
@@ -815,29 +865,16 @@
       ]
     },
     {
-      "id": "global-VGhyZWUgZGVhZC",
-      "title": "Three dead after storms in US northeast as West Coast braces for more severe weather",
-      "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 18:33:55 GMT",
-      "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
+      "id": "lucknow-TmV3Ym9ybiBGb3",
+      "title": "Newborn Found Abandoned Near University In Lucknow: Cops - NDTV",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNEdGczR1THNOY1dFQTlCbmdqVHFKNTZHUmNtN0xOdS11dDlhYjBGWTZ6dFROWVY3MlBMR191NXlIemktd3hEOFZGS0dlQjhQd2hqaVp0SUVla005UFhYZjdZWkdJbzg2cTdzeVNvQUVlbWhyZkpMQzBMOWRUOG1NMUZnYy1DbXA2RFFrc01NcXU1ZWhtYkw3MGphUEfSAaQBQVVfeXFMTWdpMjgzMkxkNV9CdUJoNkkzR3diMUVQTkMyZjd0RWt3WkgzcTlRZnZvUWJyT1A5NjlOTXI5RGpYY3A2bTdqUWx6ak04UkRuMHJ5MkU0Y2RCRF9vS0lSNnNHLVlyREJRZjdfSFNaWWlZRE9WNWFlOFhERUJxbWJVLTdCZjhnc3h3aDN4MjlKRjJ3OTM3MEY1UGczMU1SdlZ2V0xLRGY?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Tue, 29 Dec 2026 19:16:17 GMT",
+      "summary": "Newborn Found Abandoned Near University In Lucknow: Cops &nbsp;&nbsp; NDTV",
       "severity": "medium",
       "regions": [
-        "Global"
-      ]
-    },
-    {
-      "id": "global-SG93IEFtZXJpY2",
-      "title": "How Americans Feel About the U.S. Striking Cuba, According to Early Polls - Time Magazine",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5sT0docGl0TW5DdE1PcUEtT3pnYXl3U1ZKcXRnX3BFOFd2Q01raFgwbGlIWFRrOURSbjFFVlVtbFYyU0NXSTB3RWU5aWVWN3RrWXJGTEJpdUtHUTNzTEtFWnZEdmU2N195TUNlSmZ6czJ3dzJyeHFNQkJ1RDg0aFk?oc=5",
-      "source": "Google News Geopolitics",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 18:16:21 GMT",
-      "summary": "How Americans Feel About the U.S. Striking Cuba, According to Early Polls &nbsp;&nbsp; Time Magazine",
-      "severity": "medium",
-      "regions": [
-        "Cuba"
+        "Lucknow / UP"
       ]
     },
     {
@@ -867,13 +904,13 @@
       ]
     },
     {
-      "id": "global-WWVhcnMgb2YgVS",
-      "title": "Years of U.S. Sanctions Didn’t Stop This Man From Helping Iran - WSJ",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOamdfNlAwZXFhXzEyRHdHMm5iakg4TEMxWTB3M2JEbHFXN0xLczV6bnQ4dzhTeEpHX21hR3NOeVhoSU82RzNyODhOYlR6ZURlN0lRXy0xVldyZW41Q3JsOVI3eHF5UnZKS0h2c3R6SW9sdDRjakxYNDdzV3NSS251dDczVVI?oc=5",
-      "source": "Google News Geopolitics",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 17:31:00 GMT",
-      "summary": "Years of U.S. Sanctions Didn’t Stop This Man From Helping Iran &nbsp;&nbsp; WSJ",
+      "id": "india-VHJ1bXAgU3RpbG",
+      "title": "Trump Still Weighing Combat Ops In Iran In Next Few Weeks: Axios - Forex Factory",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbzFCUHZ4VFhlSnpHbU5zSk9uZGNEWHgwR1ZGcU53UTZWRXRhcEIzeEdpOGpUNFE0S0NqX1p2RGs2SUZpTEhtWGdZMkItaVM1UjVnSm5LRm13dUFGTC1DMlVucjNpeGZJWGtYRG84NlJicnhlNEE5U0puYU9meThacTZCRTdDWnVqeUowadIBkgFBVV95cUxOazQ1RXhyVjRBYkQ4dnZ2VnRqbXNRZDZVLTNJNE1jODJfWTEyN1BodkJtaHZYQUEyREh0UndqVW85bUp1NVZjTllIaTJJdTJONy15SlpIUlFsaUsxdUZPZzRDcUpXN1dReUZZbW1sYWxuYlVxODN4aGt3b2VZb3RaWnRMWG5kWlRCQTJ4WTUydHVmZw?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Tue, 29 Dec 2026 15:57:47 GMT",
+      "summary": "Trump Still Weighing Combat Ops In Iran In Next Few Weeks: Axios &nbsp;&nbsp; Forex Factory Scoop: Vance meets Israeli security chief as Trump weighs next move in Iran &nbsp;&nbsp; Axios Donald Trump Considering Fresh Mi",
       "severity": "medium",
       "regions": [
         "Gulf / Iran",
@@ -881,42 +918,16 @@
       ]
     },
     {
-      "id": "global-V29ybGQgcG93ZX",
-      "title": "World powers urge no fresh US attacks on Cuba - AFP.com",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9UVVZ6ajAwQU5lMkFUdXJIcXJrSXlndjdKOWpiNXFGR1hxRmhBUWRpY0JZN3lXNkdHMGpsOU9MbkJuVXRTdGgydjhSTXRkTEpkMnhqZlg4dnh5eEFiQUVsUlpUb0RBcFYzMDNKSzV0MnVjSEE?oc=5",
-      "source": "Google News Geopolitics",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 17:02:25 GMT",
-      "summary": "World powers urge no fresh US attacks on Cuba &nbsp;&nbsp; AFP.com",
+      "id": "india-UGxlYSBJbiBTdX",
+      "title": "Plea In Supreme Court Seeks Probe Into West Bengal Encounter Killings - Live Law",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONDY4YUhUTHAxS2J2cGE4c3ItdXVTalJkR2Y4aEVtbVpJSjVHejM4S0FocDdhcjRGSFJTbkllYldrOFFqVTg0WVNyRWZPaE1qMGliYmtTWlV6bE5aaXAxcDNsS3kwbG1XOW56dEpIUXBlUVQ0YXNQMl9fUHUyNG5lQzAzTVNyM2JqWUs4U1Fwc2dleU9zRXVtYkRzTHlBY0xydXZzNTZucTFKbnBXdUM3b9IBtgFBVV95cUxNb3FGUWdXR2pLcDViQlhKQ25SaHJhT0NzMHdpdFJEY3dOeEc2ZS1kTUxady1qUjItb2dhaVpOTUJqNkhrdjhaQ0dHX0dtaV9oYWVsdktaRl9nOGhveTdSaU5YLTdzNXd2al9oX2VjTVhOUEJ1RTg0dHdXVFNsVGNaMjUxYjIyTE1leW1OMlVaYXZvcjFtWnBRMU9lX2JzNUtGSEkyaFlqZlpfODlINVBTcDFoaXlsZw?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Tue, 29 Dec 2026 09:17:14 GMT",
+      "summary": "Plea In Supreme Court Seeks Probe Into West Bengal Encounter Killings &nbsp;&nbsp; Live Law Why the custodial killing of a truck driver has sparked solidarity protests in Bengal &nbsp;&nbsp; Scroll.in Clashes erupt at CI",
       "severity": "medium",
       "regions": [
-        "Cuba"
-      ]
-    },
-    {
-      "id": "lucknow-VVAgZ292dCBwbG",
-      "title": "UP govt plans to build biotechnology museum In Lucknow - pharma.economictimes.indiatimes.com",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNd2hrZkdVMWdXWGtoTE16MEpNbnZVYkxyY0ZPNlJBa1U1N2txdTZSY1g4ZWc0Qmd6a3JDQUZ5bTFIdVpHa2ZGTWhiZ2NtMEJ4LWN5U1puQlVNUU9Jak5iTC1jOHplMWg4SEtMeGIta1NMWFNEdGdXX016aUxBZ3RSMDdYdDgwdGxTYkNXUzd2V1dDQlU2b2NBX2JlVlRjalY5WDNWUF9ob3BpcHMyR21DUkpnOGdnbV9rQXcwODdRQXBhSFJ4OXRNeEwyMkxtSlJjUnfSAdcBQVVfeXFMTmlDUE1jM05tWWZBNGQ2ajh5Y3BMRWptRjgxYkZKS1hpdlJKb3BrU1dQdGQ1LU5pbklMZl9tdlphNDJ6MnpaVU5CWEFyRHVNblRMZzRPMEhzcEdKc1VGX3B6dG9jR1V4ZThBdm5pN29DZlVOQm9TLV9ia2ZMeVQtdkhqczRJMXpsaERJdnlRb3hTbDlNMVNqd0lpNk5NTFREajBxcjBsbzlNTTZ1Wm1aREpYUzhuOXVKN21qQmpFTTloZlRBaXlMdXdJNjdiR21UaFEyXy1KcDQ?oc=5",
-      "source": "Uttar Pradesh News",
-      "bucket": "lucknow",
-      "pubDate": "Tue, 29 Dec 2026 09:58:33 GMT",
-      "summary": "UP govt plans to build biotechnology museum In Lucknow &nbsp;&nbsp; pharma.economictimes.indiatimes.com",
-      "severity": "medium",
-      "regions": [
-        "Lucknow / UP"
-      ]
-    },
-    {
-      "id": "lucknow-VVAgQ00gS2FtYW",
-      "title": "UP CM Kamal Yojana 2026: Prayagraj Tops the List, While Lucknow Ranks 17th, Check List of Top 20 Districts - Jagran Josh",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOZFEwZmFNbFFDUDFNbTJVOC1CZTh6SnF3Vl9IRHNZTkdZWFdUcE9taVNjVG1FSTFJM1dNTDQtNzlwMklqdElYb0Z6M3F1M2ZHT3M5RDFON3dxbHV4ZWRpc1kweF9UUTlVSEgwUHF5X3NnUGxoQ2tDU3lOY0VSTFBRR1hsd0tURXFtblZVbDF1U01maDdsY3Y2UVByMl8xc0E0cXhLUjFrX1pFbmdnNDUtblBzVmcwYzMzY1M4dkYzRUsxSThLel80YWpZWDJwVjNaeHVTdVBEckt6Wm1tYldJN25odFY3eWJLSDJSSjBidEdqbWvSAfoBQVVfeXFMTk5WOC1QSXlWdXlweDI5RUFaYUVEU190Z2VsVVBINHJWTHlmUjFGa0xFYWFvUENueHdJWWQwY09UUEt5elVySFFHZnJrSld1NlhOTWlENEF2bHRPc3c0ZHpjeGNMNHFtcUdsd1Q1TGh6S1J4ZnhNMFA4YmNyZEp6cWw0VVdPV0hUMGVYMGFabmd5Q0VaT3pWbldhcjJISVk5bU50cDg3YUpBT2hSX29IMU9NYmNCdXhrT3RMRlA3dlN3a2JyR0RieV9ZVjU0aXJwSngxNWY1dlI2Y1BxOHVaMnlLRkVUX1F4akVkcVFkcjFUbmhVa2cyT2gwdw?oc=5",
-      "source": "Lucknow News",
-      "bucket": "lucknow",
-      "pubDate": "Tue, 29 Dec 2026 07:47:00 GMT",
-      "summary": "UP CM Kamal Yojana 2026: Prayagraj Tops the List, While Lucknow Ranks 17th, Check List of Top 20 Districts &nbsp;&nbsp; Jagran Josh",
-      "severity": "medium",
-      "regions": [
-        "Lucknow / UP"
+        "India"
       ]
     },
     {
@@ -962,6 +973,19 @@
       ]
     },
     {
+      "id": "lucknow-Q2F0aG9saWMgU2",
+      "title": "Catholic School Vandalized in Lucknow - Catholic Connect",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBkcXJ4bWk5NU55bEdISkJxUzdhRFVRX01YemktZ1kycWVzcFpPNTVOSW9qNmlDcnpTUTJ2UnFmVzU4aDFabWowb0xScXJvWWhhYW1JX2pkQnNJaDlVV1BMRDEyRk9XUkhPUDg2YnlZdnNDTTZqWTcwMg?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Tue, 29 Dec 2026 05:06:20 GMT",
+      "summary": "Catholic School Vandalized in Lucknow &nbsp;&nbsp; Catholic Connect",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
       "id": "lucknow-NCBmbGlnaHRzIG",
       "title": "4 flights cancelled at Lucknow airport due to fog, low visibility - ThePrint",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRWpqVXRlQkt2SEN4R1RFN09xaVo2dzU0R3J1RDFyM3lmT2Y3bzg1SUxYeExSR0w5OGFNUUx4SjVlczdield5T2l1U0JBenh1ZzFKUjQtMFVNNmt3VTd4V3RPVjNTbmdYNFdHR0ZUbDhYbW5CcHo0V2FlbmZJQzl1OGtKb0Utb2syOTVtZVI0d1ZTRVgtTndIdG12enBEdkxU0gGmAUFVX3lxTFA1MnljdWUxdTR2ZVBWWE1jNDJ2VnVOR3BUSjByWHVfWUZIUzdzYTcwbVo1TDU2ZEs2SE5LQmNpenc0VFVJTm14Mkd6djFMN3VQQVF6cGRSRmxtQUJETHdNbk03RV9BRFd6QksxdnJqWGJ3MzlScl9ZczBpVzJUQnR1VHhtUFJXd0paaEtfLTAwVXVobkdQa18wWDFyVjFRT1JlNmlSRmc?oc=5",
@@ -975,13 +999,13 @@
       ]
     },
     {
-      "id": "lucknow-UHJlcGFyaW5nIG",
-      "title": "Preparing for MBA interviews? IIM Lucknow alumna says don't ignore these 8 things - India Today",
-      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNUzlmeW9fdzk1X2pMY05JLTFXTXNyNk1jVWl6X3RlTDFQY1ZBdWxUdC1VX0YyRVR4NkRDU3FrM285emhWZzNRZnJoVWxjYUdEZmlabDBYQk5LUVQxMEtyZVJ5amN1S21qQVhSb1gzUk0zOFFvYXJRcFdDNmtOLXo0YnlnZjRJVVlGeXhydUpQak85ajR6VXkxdzM5Z1E2Qk92d0tqTTkzSjNiWlJLd3RpRmlFYjUtRTk1NzY0bTZxTHZJb2I2VUFzUUhzczNSRW9UY3pzYlJwbXVIVzJRbmJMNjVlMnd4QUtJUUd1YVBWVUU5dHE00gH6AUFVX3lxTE1oZlFHVGtaekJyT0Uxc0hpQXpLRXVabGtWVjF1cGJnQl9OQUxoUGtHVnM4bjZxdVNmQ05PU1A5NG9YZjFENXJWYU5BT05XbURiczdyYV91anZHbWVPTEdkaHlyVTEtclpRd0o4ZFI4dEhyemVsS0pjWTBuWDVuOXlkRFhGR0E4QVQ2RXBEUmEwenpBTHlhWndka054NXVHSkNIRUxqT0pQcmgtSmt6SVNIdFRyZm5uX3g1eUR2YXVxX25icVRsLUExcEotb180SEl4OVM4bi12OEtFX0lqOW1JbXhodDN1LThfdVRjTGJyTFlPR3VUT0M5OFE?oc=5",
+      "id": "lucknow-NyBNdXN0LVRyeS",
+      "title": "7 Must-Try Foods When Visiting Lucknow - The Hans India",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUkJ1ZXg3dXlVNWsxV0JnLVFkQlVyWllXcE1SdkxIaFBvSGwyM204dEViMXJNTHh3cTk2LXZsOFNrNUhfYW0wOFdWeTNsSjRRMzhhS0tZS3J6bGNnYXN6eDk2N19pNklxMTQtNWgwMHNnT3EyVGZYVGpxRjBfeUVrRWtoTFpSRmFpSTJNQXUwalZvZDhLaWfSAZYBQVVfeXFMTlJCdWV4N3V5VTVrMVdCZy1RZEJVclpZV3BNUnZMSGhQb0hsMjNtOHRFYjFyTUx4d3E5Ni12bDhTazVIX2FtMDhXVnkzbEo0UTM4YUtLWUtyemxjZ2Fzeng5NjdfaTZJcTE0LTVoMDBzZ09xMlRmWFRqcUYwX3lFa0VraExaUkZhaUkyTUF1MGpWb2Q4S2ln?oc=5",
       "source": "Lucknow News",
       "bucket": "lucknow",
-      "pubDate": "Tue, 29 Dec 2026 04:42:38 GMT",
-      "summary": "Preparing for MBA interviews? IIM Lucknow alumna says don't ignore these 8 things &nbsp;&nbsp; India Today",
+      "pubDate": "Mon, 28 Dec 2026 19:02:11 GMT",
+      "summary": "7 Must-Try Foods When Visiting Lucknow &nbsp;&nbsp; The Hans India",
       "severity": "medium",
       "regions": [
         "Lucknow / UP",
@@ -1002,19 +1026,6 @@
       ]
     },
     {
-      "id": "lucknow-R0QgR29lbmthIE",
-      "title": "GD Goenka Lucknow’s ‘Poornata’ Celebrates Excellence Beyond Academics - The Tribune",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaVVIc00wdUdKQkVxSnNtc1BlRHd3WE0zTjN3NF9WZlNnUWJ6bFBDX3RCeDhzVUpXczdVekZ0WjVEb2FFXzczZ1ZnLXByMFpIblBTeF9nTmppN0FsQ1hTOWNja1ItSkctVzgtUFByUVNqckhmckwxZk1PNTl5Q2ZPZUg4bjNSamtqSEMtYktwdHRkVlNuSTFfNl9MZ3hwcmJRM0d4cFZfMnRpak42dHln0gGzAUFVX3lxTE1WSE5HZnRQRDFKVGo0X1lFTkFvcEhfd2xJemJvdG4zeTlUZXB1R2UzREZYVXBrUWNQTl9yb29ZUHNrcFdHY2hMeGZnNFhHbmpUTlVPXzhWWTBldjd6OG9UM1lGV1ZXUmpEZ1IwcWllOEs2VTZhcmhuOTRmalo3Nl9tdmIwRFFxVzdscFBOSHNaR3JxbVhyTmNNLTdCNlAzcE5SZmVidEpkMXc3dFhzd3lNQUpF?oc=5",
-      "source": "Lucknow News",
-      "bucket": "lucknow",
-      "pubDate": "Mon, 28 Dec 2026 11:03:12 GMT",
-      "summary": "GD Goenka Lucknow’s ‘Poornata’ Celebrates Excellence Beyond Academics &nbsp;&nbsp; The Tribune",
-      "severity": "medium",
-      "regions": [
-        "Lucknow / UP"
-      ]
-    },
-    {
       "id": "lucknow-THVja25vdyByZW",
       "title": "Lucknow records a third day of moderate air quality - NYOOOZ",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2JqUzF2NC16bk5RSXRTR1JJVFRJdnFzUDNQMHBJYUxqcGo4dXplck4yZ0tkQ25TdWxsSWl1azloUlVUSmk2dmpBYmNQUVRkbVllS3M1ZlhqZVl5bWwtUEVMWTgyTlFZdmJuX29TNG4xZ3UyNGh1ZGp5d1V1QXFXSklza1pJLUUwRnQzb1RLMm91SjZyZ240YVNaMHdMREYyRXc?oc=5",
@@ -1028,13 +1039,13 @@
       ]
     },
     {
-      "id": "lucknow-Iktub3cgWW91ci",
-      "title": "\"Know Your Hometown\": IIM Lucknow Student Shares MBA Interview Tips - NDTV",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUHFlcWg4WnlFbzdVMUFnUlkzckJibXUycXpKUDFJNWdQQktqTHNDV1lWX0JMQjBEalI1WXE0OGxNYXFGY2hneHhhb1NTSXp4cmV5MmJuRjZSWnZyT2lONElGSU1NUFNEdzh4clllRUM2ZWMwQmFvMWNSUGNKcmhqSWF6N3QtUk1MRVJaVlRJRGROT2JWcHZ6V0dsaU9WU3ZGQ25RblNhVdIBrwFBVV95cUxOR1hDdDNBOEdDWE9ESXpaQkFuN09HVjg0R01qTnZZcWNOMFJqN3d4MG9OLTRXeUJNZkY0ZlpUSXdJeXJLWk9MREFWQUdwSWdicDZhMWdOT05kdjhlaFU4SWhKZHBaT1VZWTN2d2ozM0llLXR2VjFiWGltbklnU2NIWVkyaE1HaEM2ZVdLSWRoX2Vzb3M2VU5JcUFKZ1RNQTdULThDQUUwSDc5VW5PRmZn?oc=5",
+      "id": "lucknow-TmlnYW0gYW5ub3",
+      "title": "Nigam announces 2027 as 50th stage year at Lucknow show - NewsBytes",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQamV0WWM3dVYtZHpRVVBpTDVEcHl1a2JtVjRmTFMtVjE2MDB1M2hOc3NiT3JEclBHaGRlQU5obTBzaEF6Q2tRZk1uUUdsa3dObUVSWmYtUEVYdnJrOUVELVFrMmc4LWlpdGplTGgzOHVXZk94bzc3QXpqQmpDRUdfU2lWNEhhR2UtUFExdUR3NHY4ZWdkcTdsX2p1WW1sTV9LNzZZVFhpUGJPUFJL?oc=5",
       "source": "Lucknow News",
       "bucket": "lucknow",
-      "pubDate": "Mon, 28 Dec 2026 10:35:55 GMT",
-      "summary": "\"Know Your Hometown\": IIM Lucknow Student Shares MBA Interview Tips &nbsp;&nbsp; NDTV",
+      "pubDate": "Mon, 28 Dec 2026 06:43:52 GMT",
+      "summary": "Nigam announces 2027 as 50th stage year at Lucknow show &nbsp;&nbsp; NewsBytes",
       "severity": "medium",
       "regions": [
         "Lucknow / UP"
@@ -1067,6 +1078,20 @@
       ]
     },
     {
+      "id": "lucknow-QXNwaXJpbmcgbW",
+      "title": "Aspiring model ‘pushed to death’ from eighth floor after party in Lucknow - The Indian Express",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSkJIUElvbWM3a3pld1psOWZ1djFTSVpsVjVaQ2NEUDJwLWZGUWhBSnZHbDBSNW94Q2FkanlwYm9fNHlTZ2x0ekdsbV8tZ041S1pka3JaZGY3VE5Xb3duVkgyRjRxTW1sSUxVQ0lVRUpoTmNfakdXQWU3aWpZc3h1VGotZnliVnlaS1l5UXZraEJEdFVKQkYyc2U4Y0poNG1WbEl3UEJkR293OGRXWnItVHgwRmk3NTVaYWN0a0FwWdIBxgFBVV95cUxNUXFXc0MtblU0ZmZrcm1ZTXJSQlpta3VxM09MWnJFWDFmdWxrb1pMRGJpdWxnT2ZIVVhTYjJSdUNKS0Y4UFFVdUhGU1R5NGpCX2lJeHhBaXdINmpYRVVPMG5WWkJqSnRWWkFLaHFmVXJFZkJRSklpTnhvTmhQUTltUzJGckpWYVNTVjkwZE94SkNEdFZfZTlGWkpwdW9ibmw2SkpuV0l5cHVwVGQ5bHRYSklIemx4SVhUVllKNzRJVHVmVG50T2c?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 22:58:00 GMT",
+      "summary": "Aspiring model ‘pushed to death’ from eighth floor after party in Lucknow &nbsp;&nbsp; The Indian Express",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
       "id": "lucknow-VXR0YXIgUHJhZG",
       "title": "Uttar Pradesh’s CM KAMAL applications exceed target by 21% in two weeks, rural women account for 82% - The Times of India",
       "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNUzJDRWFmX2VBT1FzNlNLYW1IckhqVXVaODlXcEF2Y2dOUkx6MF9waW14SWxYM1FNQUd2S3ExNUhYSUx2WnJJTFplMmg1MDJndTQzYlVPM0Q0UjVBX2JfQ01mX1NGNjd1cEZLdXFmN2NTdm5pUHdNOVdHRkQtSkhpQ3RlV3A3R21rMjNUdVRGYkpfU1M4Z1dmVmFFclNGSDBJSDNqZnVKMjM5aEFTUVRKQ183eGV2Mk1xTDJ5V3VoRXFNNjk5eERqbzUwX3dzSVFOaU04VThkNXJSYnF2cHg5d0x5bklJYmNUZk5yNjdGc3hwU0h5azA3a3RZeE1Edmdk0gGGAkFVX3lxTE8wVHA5dTl4M2d5Z3ZNX0lQeHpfUWsxM09aNS0ySGRqaWxLOE9RcmVuRVZGaWY2YWJYUkdhbHpDc0lPU1o5RTNTRzh1UGh2bWdONm1DUVBWNDJCeDR3MjVTbTE4UXZrcWYyeDJxdy1kS1l3LVZBQUJmbjBFZkU3cUNNTW5VOHotenhmTHgyV19pRHVtbzJHWGxfRHp2TElHUFpLVTZNSmJIbC1rRm43Mk14d3BVamtPY3FvUUZuRUZvSGFlNXJoVzVZZkxleUw3T3l0NXg0Z185QWNxR1BuRXJXZWVBUGd3NXE5Y0E4dmt4S0daNWx2VW1iRlhYeVpqUGkzN256Umc?oc=5",
@@ -1078,6 +1103,19 @@
       "regions": [
         "Lucknow / UP",
         "India"
+      ]
+    },
+    {
+      "id": "lucknow-TW9kZWwgQXJuYX",
+      "title": "Model Arnav’s death probe in Lucknow: No signs of accidental fall, postmortem reveals 11 antemortem injuries | Hindustan Times - Hindustan Times",
+      "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQOWY5NEdEWGE0bklHX0piNnd3QWJiN1FfWkd1eHhtR1NxM0l6Wm55MWRuVVByaThLcGVLOFRmdi04ZE82XzJVM3Y0aDBJdTdBVlZSUzItUU80WWl3TWNHeE50RTNRR3RaNjk3Und2QzBQVk0yZlg1NTRmaEpwRTJPTkVPdWpXWU0tZnRpdWd6RUkteENaXzQzMmVMYTV0MUJwT2pCR2VSUlpRenVMeE5rR0Mwd1ptUkt6azExQzVWbnB5b3hHbFN6NXIwUk0wV2JlWmh5eGhDOURZZ3BlVV9GVWt0SHNNNjBfbmZrUUQwTVdDWWk3RGZiZXh4STU0Qm5nV0l0VWhaTUlMZ9IBjwJBVV95cUxPT3pSMnJaNEQ0dVBoMTF5R21kSmtJemhiNlM2dl8yQ2xGSExGdGdyN005R1dfbkZqMFI5d1NHd2xHSGhMcDBwTVQwX2JzN3NfTXMtNm01WWVKdVZ1bXlhcm41ckNOYnVaVE1JZDFoX2ZxTDZKelhYMVo1XzIza0p3UFlwaVJoSjhmQmJTQ0p5cnpiX0lmbzBtRGNQVVZIX3JTM2E1Yll1Q3pLckxXU1VLVVhvOHJoUkhCTzVNWGtIQXZYS1B4N1poRHhWTmxfS3pHRG9xSm05V1A2c004SW8zVmxJMC1KU25QbzlQOFNSazJSOHVOZFpCWE9oRHlseHFTX2ZaRzh6eVVPSmxmcVA0?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 14:26:13 GMT",
+      "summary": "Model Arnav’s death probe in Lucknow: No signs of accidental fall, postmortem reveals 11 antemortem injuries | Hindustan Times &nbsp;&nbsp; Hindustan Times",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
       ]
     },
     {
@@ -1102,19 +1140,6 @@
       "bucket": "lucknow",
       "pubDate": "Wed, 23 Dec 2026 09:32:50 GMT",
       "summary": "Uttar Pradesh to Become Global GCC Hub: Yogi Government Plans New Policy, Noida and Lucknow in Focus &nbsp;&nbsp; Dynamite News",
-      "severity": "medium",
-      "regions": [
-        "Lucknow / UP"
-      ]
-    },
-    {
-      "id": "lucknow-THVja25vdyBwcm",
-      "title": "Lucknow protest news: Sanjay Nishad reaffirms support for NDA amid UP reservation row, praises CM Yogi | Hindustan Times - Hindustan Times",
-      "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQS095V2dnRjJKYWJwY09JSjNsSHBfWWdkcEt0SVhSZm5TelJsN2pkc3d0djh4aW12ZDNmczlwZHNwZVRYV0YzRnR3aFkwRlUtR2VnRUJoclUzNFVUTFo5MEtRdlQ2YVVUd21RMXhERWVPd3VmZ2hIenEzSXZQcFo2R3llZUhORTJIcHNQdnZMdHo0NlVUdWxFX3JxeXZpZlF0WlBIQXdURXpEOS12T291c3VwdE5PNm9kVjY2T3BkbXMwU1MyZjdITHJ3bFN1cHBUVE1nbENfbmtMYU9IWm40TDM2TzlSMjBxNGJicXBJNEdnUV96R0FISnY1UlFLOGVNdUVHODc1RWRFQVXSAZACQVVfeXFMTnN2WFpOZUQyTGdzYUN5NTRlcVNnUTdPNWUzUy1NV1NYdWZ6d2NERnJsWnI0UDREb2pjemhXT2ZKQk5yUXM3NzFHRHg5bU9FcksyTlJKMFJvZWx4MXZCWVI5SXZtM192Tkxmak1scGh6ekw0cEJtbGFBMTVBakpXRlI1a2FmbHVSaTE1cGdtVHp1Y21LTGlLMVk1UFhFRkZuQ21VaFUxbEZhbThPc2hOVTJ5RVliYzJDRzdmUkt2bkV3LVR0bko2UEJhR3E5TUdha3BES1pUbnoxUm5zb0lBOXZ6TFlac1RlQmM1SkczSGhXYXJGbUFCR2RUSEx5MFp3UFp2SVZ1aU9qalpwNDQ2VEQ?oc=5",
-      "source": "Lucknow News",
-      "bucket": "lucknow",
-      "pubDate": "Thu, 17 Dec 2026 08:00:00 GMT",
-      "summary": "Lucknow protest news: Sanjay Nishad reaffirms support for NDA amid UP reservation row, praises CM Yogi | Hindustan Times &nbsp;&nbsp; Hindustan Times",
       "severity": "medium",
       "regions": [
         "Lucknow / UP"
@@ -1161,16 +1186,276 @@
       ]
     },
     {
-      "id": "global-SGV6Ym9sbGFoIH",
-      "title": "Hezbollah supporters block Beirut roads over push to disarm group",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss",
-      "source": "Al Jazeera",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 21:39:58 +0000",
-      "summary": "Hezbollah supporters blocked Beirut roads with burning tyres as soldiers carrying riot shields deployed nearby.",
+      "id": "india-QXNzZW1ibHkgZW",
+      "title": "Assembly elections in 2026 witnessed some real action",
+      "url": "https://www.thehindu.com/news/national/assembly-elections-in-2026-witnessed-some-real-action/article71866681.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Wed, 30 Dec 2026 06:47:30 +0530",
+      "summary": "The 2026 Assembly elections showcased a tough fight between political alliances and the culmination of anti-incumbency",
       "severity": "info",
       "regions": [
-        "Gulf / Iran"
+        "India"
+      ]
+    },
+    {
+      "id": "global-VVMgYXJyZXN0cy",
+      "title": "US arrests businessman with alleged ties to Venezuela’s Nicolas Maduro",
+      "url": "https://www.aljazeera.com/news/2026/12/30/us-arrests-businessman-with-alleged-ties-to-venezuelas-nicolas-maduro?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 01:13:25 +0000",
+      "summary": "The US Department of Justice has accused Walid Badih El Hage of bribery to acquire contracts during Maduro&#039;s tenure.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "global-VGhlIGVuZCBvZi",
+      "title": "The end of the world? Why some experts are worried - and others aren't",
+      "url": "https://www.bbc.co.uk/news/articles/cw300l7240gdo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 01:03:49 GMT",
+      "summary": "2026 saw apocalyptic predictions about the end of the world. What are the real threats?",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "global-TXVzbGltcyBpbi",
+      "title": "Muslims in German town to lose prayer space after AfD resolution",
+      "url": "https://www.aljazeera.com/news/2026/12/30/muslims-in-german-town-to-lose-prayer-space-after-afd-resolution?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 00:56:56 +0000",
+      "summary": "Velten&#039;s Muslim and Christian leaders criticise the town council&#039;s decision to drop the group&#039;s prayer lease.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "global-QWRvcHRpb24gcm",
+      "title": "Adoption rights campaigner Philomena Lee dies aged 93",
+      "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 00:47:02 GMT",
+      "summary": "Her search for the son she was forced to give up for adoption inspired the Oscar-nominated film Philomena.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "global-4oCYS2VlcHMgaG",
+      "title": "‘Keeps hope alive’: A year of seeking accountability for US foreign policy",
+      "url": "https://www.aljazeera.com/news/2026/12/30/keeps-hope-alive-a-year-of-seeking-accountability-for-us-foreign-policy?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 00:45:12 +0000",
+      "summary": "As 2026 saw escalations of US military actions abroad, some groups have pursued domestic justice.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "ai-TWV0YSBoYXMgYm",
+      "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+      "source": "TechCrunch AI",
+      "bucket": "ai",
+      "pubDate": "Wed, 30 Dec 2026 00:02:26 +0000",
+      "summary": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "global-TWFoYW1pZCBBcm",
+      "title": "Mahamid Arabs fleeing Niger raise tensions along Nigeria border",
+      "url": "https://www.aljazeera.com/news/2026/12/30/mahamid-arabs-fleeing-niger-raise-tensions-along-nigeria-border?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 00:01:08 +0000",
+      "summary": "Border residents weigh security concerns against family ties and livelihoods.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "global-QXN0cm9uYXV0cy",
+      "title": "Astronauts complete spacewalk to repair ISS cooling system",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/astronauts-complete-spacewalk-to-repair-iss-cooling-system?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Tue, 29 Dec 2026 23:58:34 +0000",
+      "summary": "NASA and CSA astronauts Anil Menon and Joshua Kutryk completed a six-hour spacewalk to repair a faulty cooling pump.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "india-V2F0Y2g6IFR3by",
+      "title": "Watch: Two US F-16 Fighter Jets Collide, Catch Fire On Airport Runway - NDTV",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQaGxnR2kxZWc0WWlsNzNBb2N0MXBYMmMzMUU5cDFHNEx2R1NLdC11THZZR3Nmcm5PVUhvWW93Smdrd2hnam5zbHN1Vkg4MERTNzhMVmRIOGFuVTN0ckFBV3J5VmZILV9TamZmT2hldWw3a0xXRXZUR2l0OHZFUU13ZEhTZzdkdFl2Zm9LbmFKVnYzSzAxdTdaNEhYa29XY2pmOE55LS1jOGxhRl9WaDVUS3NTTTZ4QQ?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Tue, 29 Dec 2026 23:52:10 GMT",
+      "summary": "Watch: Two US F-16 Fighter Jets Collide, Catch Fire On Airport Runway &nbsp;&nbsp; NDTV Video: Two F-16 fighter jets collide, catch fire on runway at US airport &nbsp;&nbsp; The Times of India Two military jets catch fir",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "global-TWFuY2hlc3Rlci",
+      "title": "Manchester City draw at Everton to stumble in Premier League title race",
+      "url": "https://www.aljazeera.com/sports/2026/12/29/man-city-stumble-in-everton-stalemate-brighton-held-by-spurs?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Tue, 29 Dec 2026 23:52:07 +0000",
+      "summary": "Gianluigi Donnarumma benched, but City fail to find a way past struggling Everton; Arsenal have chance to go six clear.",
+      "severity": "info",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "india-SVJHQyBtZW1iZX",
+      "title": "IRGC members 'stranded' at Phuket airport after US intervention; video captures chaos - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOektvZmJkVVlUTHNHVHVtdWRIUjduWHdhTHl0VjdFQk5sUVZacnJUYVgxbUVfSlEtdnJPbE5ITWVtbDVUc29TTm5sNHRwb01qdXZkbEs1UWJyWnR0UFJUbFpHbVN2aG1JWG9LSlpwSFpxZHVST0FzNlVSckJ4SmRDUWt3VlhBYUhKY2RtWTNDVVRSZm1Mam8zbDBKOFRTa3pJWmV4aUdWZUt3cXdkLTN2SFlZenp3X0dCc2xIU1k2dGxhNHB6MFJQVFNSMHB2RDVXZEFjOW1XbW1PQmh2c0QyeW9WVzhSdS1KU2lVRVMtQ19YQlpG?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Tue, 29 Dec 2026 23:26:00 GMT",
+      "summary": "IRGC members 'stranded' at Phuket airport after US intervention; video captures chaos &nbsp;&nbsp; The Times of India Hundreds of Iranians, including top military personnel, stranded in Thailand after US blocks flights &",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "ai-V2UgZHVnLCB3ZS",
+      "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+      "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+      "source": "TechCrunch AI",
+      "bucket": "ai",
+      "pubDate": "Tue, 29 Dec 2026 23:23:56 +0000",
+      "summary": "Below is a list of some of our favorites that covered cybersecurity and defense, AI, EVs and autonomous vehicles, venture capital, and climate tech.",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "ai-R29vZ2xlIFN5c3",
+      "title": "Google System Breached by Hacker Who Stole Gemini AI Model Code - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZE5maU0ySG1yaDJUTlM5YWpINlM2Nk5JYzlxaEQwWnQ0bUY0RGcyeEJxbGZGZkNhdXQtTEROei1XUVpnaWxxYXRHdmVRU3RoaXBVQy1DT21zVjVmMElrc3NhTWVPYlBRQVlEazVzN3huQUFyOGotTDFuVXIzMnlwOVpxcWtUbGEzQmFUQW9JU183SU5iQ1lKRXdYcGI0ODlyYURjcS1RQ3FMVGw1M0ZRWWhEeHE?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Tue, 29 Dec 2026 22:53:09 GMT",
+      "summary": "Google System Breached by Hacker Who Stole Gemini AI Model Code &nbsp;&nbsp; Bloomberg",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "ai-TWV0YeKAmXMgQU",
+      "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "source": "The Verge AI",
+      "bucket": "ai",
+      "pubDate": "2026-12-29T17:44:41-05:00",
+      "summary": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point, report",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "india-U2l4IGluZHVzdH",
+      "title": "Six industrial parks in A.P. under BHAVYA scheme, says Union Minister Jitin Prasada",
+      "url": "https://www.thehindu.com/news/national/andhra-pradesh/six-industrial-parks-in-ap-under-bhavya-scheme-says-union-minister-jitin-prasada/article71869394.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Wed, 30 Dec 2026 04:10:55 +0530",
+      "summary": "The sector-specific industrial parks have a combined area of 3,485 acres, the Union Minister tells Lok Sabha",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-Um9hZG1hcCB0by",
+      "title": "Roadmap to provide uninterrupted power during summer in Andhra Pradesh",
+      "url": "https://www.thehindu.com/news/national/andhra-pradesh/roadmap-to-provide-uninterrupted-power-during-summer-in-andhra-pradesh/article71869451.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Wed, 30 Dec 2026 04:09:41 +0530",
+      "summary": "Government’s priority is to ensure 24x7 quality supply to domestic consumers, farmers, and industries at no extra cost, says Additional Chief Secretary (Energy) Vijayanand",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-VGVsYW5nYW5hIE",
+      "title": "Telangana Mahila Samakhya State conference adopts 19 resolutions, seeks drought relief for women farm workers",
+      "url": "https://www.thehindu.com/news/national/telangana/telangana-mahila-samakhya-state-conference-adopts-19-resolutions-seeks-drought-relief-for-women-farm-workers/article71869679.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Wed, 30 Dec 2026 04:05:59 +0530",
+      "summary": "The resolutions called for implementing women’s reservation irrespective of delimitation, equal pay for equal work, and improved healthcare facilities and availability of medicines in government hospitals",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-MjAyNy0yOCBUZW",
+      "title": "2027-28 Telangana Budget preparation exercise kicks off",
+      "url": "https://www.thehindu.com/news/national/telangana/2027-28-telangana-budget-preparation-exercise-kicks-off/article71868999.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Wed, 30 Dec 2026 04:05:03 +0530",
+      "summary": "Mr. Vikramarka reviewed the implementation and expenditures so far from the current year’s Budget for Agriculture and Textile departments, and the proposals put forward by the two departments for the next year’s Budget",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "ai-R29vZ2xlIEdlbW",
+      "title": "Google Gemini cyberattack: What hackers stole from two AI models and what remained safe - Business Today",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPQmxPaEFxWG9fQ2x4V1pKQVJKNjlPNWtkVG4zcEUwUGNIcVVNRXVoU2F4dmdRQzJfNmFhVDIwa016UWpzT1NQZklLOVR5Q2QzQ2ljME1pVUN6VnozZTFSX3BybkRzTXU3MmVfM3BWRDM4YmdfNVMtVy1GVEJOYXhPQWNkUkFkUXBjMHdfM29fV2lpODI2RU0xa0diUEt6YjM1TGJmemxLSzFQS1V1cmVWVTB6anE4ejNfNVVKTzljZXA4WGMxR3l0c29IdVBub2tPWWp2ZGNfdEFnbFdVaDdYalpVc3hsV24zQktr0gHwAUFVX3lxTE9GTWtBdTdETkhkdWRqQjJyR1ViQ2d1Z251MUcyaG44RmlyXzBWaTlINGZ1SWI0LVhhSDBySDB3ZlFka2NvbjFiZVl1VlFibnhtb1pXQjJsYlVKX3pkUHIwcWd6WE1qVXdPRHhNNEY4VWJhU3JUbDZETUpUTzAzVndidVR0aUI2MHAwMlJ3VXZ5TjVDX296bHJTak1HUGNVdmpwY2FJdDhKVlU4MUEwOFpZc1BVQjYySzMyS1JpQXlpYU9QVlpubFBkRUlOT3lCeWhvTnY1akdhd2VMVVRVWk14bnphTGVyd21jYXRWc3g0Tg?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Tue, 29 Dec 2026 22:30:13 GMT",
+      "summary": "Google Gemini cyberattack: What hackers stole from two AI models and what remained safe &nbsp;&nbsp; Business Today",
+      "severity": "info",
+      "regions": [
+        "AI Industry"
+      ]
+    },
+    {
+      "id": "india-NTEwIFNpbmd1ci",
+      "title": "510 Singur landowners consent to give 150 acres for JSW project, says CM Suvendu",
+      "url": "https://www.thehindu.com/news/national/singur-farmers-given-consent-forms-for-land-purchase-signing-doesnt-bind-them-to-sell-official/article71867791.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Wed, 30 Dec 2026 03:06:41 +0530",
+      "summary": "Earlier this month JSW Group chairman Sajjan Jindal had communicated the proposal to Chief Minister Suvendu Adhikari to invest Rs 45,000 crore for an integrated EV plant in the State and related projects. The initial inv",
+      "severity": "info",
+      "regions": [
+        "India"
       ]
     },
     {
@@ -1184,32 +1469,6 @@
       "severity": "info",
       "regions": [
         "India"
-      ]
-    },
-    {
-      "id": "global-RHJpdmVyIHJlc2",
-      "title": "Driver rescued alive after four days buried under snow in Kashmir",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/driver-rescued-alive-after-four-days-buried-under-snow-in-kashmir?traffic_source=rss",
-      "source": "Al Jazeera",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 21:17:55 +0000",
-      "summary": "A driver in Indian-administered Drass has been rescued alive after spending four days trapped beneath avalanche debris.",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "global-T3ZlciA1LDcwMC",
-      "title": "Over 5,700 people died trying to reach Spain this year, aid group says",
-      "url": "https://www.aljazeera.com/news/2026/12/29/over-5700-people-died-trying-to-reach-spain-this-year-aid-group-says?traffic_source=rss",
-      "source": "Al Jazeera",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 21:06:31 +0000",
-      "summary": "The Atlantic crossing has long stood as one of the world’s most lethal migration corridors.",
-      "severity": "info",
-      "regions": [
-        "Global"
       ]
     },
     {
@@ -1252,120 +1511,16 @@
       ]
     },
     {
-      "id": "global-V2h5IGEgd2hpdG",
-      "title": "Why a white man is fighting to keep a Caribbean island Black",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/why-a-white-man-is-fighting-to-keep-a-caribbean-island-black?traffic_source=rss",
-      "source": "Al Jazeera",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 20:45:22 +0000",
-      "summary": "A Bitcoin billionaire wants to build a private city covering almost 12% of the Caribbean island of Nevis.",
-      "severity": "info",
-      "regions": [
-        "Cuba"
-      ]
-    },
-    {
-      "id": "india-Q0JJIGZpbGVzIG",
-      "title": "CBI files chargesheets against 23 accused in Gain Bitcoin cases involving over 1.59 lakh Bitcoins",
-      "url": "https://www.thehindu.com/news/national/cbi-files-chargesheets-against-23-accused-in-gain-bitcoin-cases-involving-over-159-lakh-bitcoins/article71869184.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 02:14:50 +0530",
-      "summary": "The agency has found that investors had paid about 1,59,660 Bitcoins into the wallets examined, while only about 36,334 Bitcoins were mined",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "india-Rm9ybWVyIEtvbG",
-      "title": "Former Kolkata Mayor and Bengal Minister Firhad Hakim appears before CBI",
-      "url": "https://www.thehindu.com/news/national/west-bengal/former-kolkata-mayor-and-bengal-minister-firhad-hakim-appears-before-cbi/article71869097.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 02:11:15 +0530",
-      "summary": "He was summoned in relation to the municipal corporation recruitment scam",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
       "id": "ai-WFBlbmcgQ0VPIH",
       "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
       "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
       "source": "TechCrunch AI",
       "bucket": "ai",
       "pubDate": "Tue, 29 Dec 2026 20:15:00 +0000",
-      "summary": "XPeng founder and CEO Xiaopeng He told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
+      "summary": "XPeng founder and CEO He Xiaopeng told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
       "severity": "info",
       "regions": [
         "AI Industry"
-      ]
-    },
-    {
-      "id": "global-QXJnZW50aW5hIH",
-      "title": "Argentina raises price of ‘golden passport’ offering investors citizenship",
-      "url": "https://www.aljazeera.com/news/2026/12/29/argentina-raises-price-of-golden-passport-offering-investors-citizenship?traffic_source=rss",
-      "source": "Al Jazeera",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 20:10:37 +0000",
-      "summary": "Programme increases price from $350,000 to $500,000 and adds new requirements around residency in the country.",
-      "severity": "info",
-      "regions": [
-        "Global"
-      ]
-    },
-    {
-      "id": "global-TVNGIHN1c3Blbm",
-      "title": "MSF suspends South Sudan clinics after staff attacks",
-      "url": "https://www.aljazeera.com/news/2026/12/29/msf-suspends-south-sudan-clinics-after-staff-attacks?traffic_source=rss",
-      "source": "Al Jazeera",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 20:01:23 +0000",
-      "summary": "MSF suspends operations at two clinics in South Sudan after staff faced armed threats and harassment.",
-      "severity": "info",
-      "regions": [
-        "Global"
-      ]
-    },
-    {
-      "id": "ai-R29vZ2xlJ3MgR2",
-      "title": "Google's Gemini AI models hit by cyberattack, versions of code stolen - Rediff.com",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNjNqRnJnak5hMThJWTJZbmhVUWdacWl4bW5wSFZYdXRiVGxGRS04UTlZY2EwaHlFVG96Mm9HZmVjRHpOcG5hWEo0d2ZxQ1AzYXB5OUt4SkctTGNRMVBkdUhLYmdNMVNFYWpyTmk3dVF0dWRKNWs3N3pCMDQ2ejhwaHktcFZkdDFPcmZlQmpWT3RFdERFQzRWcWpIOGxVbzhEcGpaYTJFdGpROXBWV2RFMGRRN3M5UdIBuAFBVV95cUxQVGhaTzIxeG54UGRZcWdVY3ZveEYzOW5wS1B6cnVYRXdlNlplVDFxWVNwMVVCTTVuZnVWYjh0MlNISGFTSFk2eXB2UnBlSTVCMmJTS0NCQ25KSDczUzZST3dwdGx4M0RreTJQV1BMbzg5bmZjLTExNEs1TUNDMmFtU25aZmVMdE9SVERGb0t1dmRrQkJFekp0b0V2UTllX1ZZX0tSQTYyZUw5bTN0ZF9UdVpsMEVJejEy?oc=5",
-      "source": "Google News AI Industry",
-      "bucket": "ai",
-      "pubDate": "Tue, 29 Dec 2026 19:59:47 GMT",
-      "summary": "Google's Gemini AI models hit by cyberattack, versions of code stolen &nbsp;&nbsp; Rediff.com",
-      "severity": "info",
-      "regions": [
-        "AI Industry"
-      ]
-    },
-    {
-      "id": "ai-R29vZ2xlIFN5c3",
-      "title": "Google System Breached by Hacker Who Stole Gemini AI Code - Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZE5maU0ySG1yaDJUTlM5YWpINlM2Nk5JYzlxaEQwWnQ0bUY0RGcyeEJxbGZGZkNhdXQtTEROei1XUVpnaWxxYXRHdmVRU3RoaXBVQy1DT21zVjVmMElrc3NhTWVPYlBRQVlEazVzN3huQUFyOGotTDFuVXIzMnlwOVpxcWtUbGEzQmFUQW9JU183SU5iQ1lKRXdYcGI0ODlyYURjcS1RQ3FMVGw1M0ZRWWhEeHE?oc=5",
-      "source": "Google News AI Industry",
-      "bucket": "ai",
-      "pubDate": "Tue, 29 Dec 2026 19:37:53 GMT",
-      "summary": "Google System Breached by Hacker Who Stole Gemini AI Code &nbsp;&nbsp; Bloomberg.com",
-      "severity": "info",
-      "regions": [
-        "AI Industry"
-      ]
-    },
-    {
-      "id": "india-S2VyYWxhIEhpZ2",
-      "title": "Kerala High Court concludes 90-year-old woman’s legal battle to reclaim encroached land in Kannur",
-      "url": "https://www.thehindu.com/news/national/kerala/kerala-high-court-concludes-90-year-old-womans-legal-battle-to-reclaim-encroached-land-in-kannur/article71869506.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 00:50:32 +0530",
-      "summary": "",
-      "severity": "info",
-      "regions": [
-        "India"
       ]
     },
     {
@@ -1382,29 +1537,16 @@
       ]
     },
     {
-      "id": "india-V29yayBvbiBiaX",
-      "title": "Work on bitumen road atop Alleri hillock commences in Vellore",
-      "url": "https://www.thehindu.com/news/national/tamil-nadu/work-on-bitumen-road-atop-alleri-hillock-commences-in-vellore/article71869040.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 00:25:31 +0530",
-      "summary": "It will link Varadalampattu and Nelli Marakollai villages",
+      "id": "ai-R29vZ2xlIFNheX",
+      "title": "Google Says Hackers Stole Code From Two Gemini Models - WSJ",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRk5QNEtrNDJ1cEdWUmhIcnpLTHpQMjR5N0F0bjhZcjl2ampwZnFkZkpmSC1Gc3BxNkM0dEdyazhuY1BOczVUY3ZwUzVQbHlzUUloWk01R0c4cXlFQXhEeHRzcXZGakFnU3RISG1EMF81Q3BuemFfSVl6aFo0VWJGOGowSEpsODk5eU9KRjVEZXQ1cXg3?oc=5",
+      "source": "Google News AI Industry",
+      "bucket": "ai",
+      "pubDate": "Tue, 29 Dec 2026 18:11:00 GMT",
+      "summary": "Google Says Hackers Stole Code From Two Gemini Models &nbsp;&nbsp; WSJ",
       "severity": "info",
       "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "india-R292dCBhcHBvaW",
-      "title": "Govt appoints Sunil Kumar Singh as CBDT chief",
-      "url": "https://www.thehindu.com/news/national/govt-appoints-sunil-kumar-singh-as-cbdt-chief/article71870123.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 00:22:42 +0530",
-      "summary": "Mr. Singh, currently a member of the CBDT, will replace Ravi Agrawal, who retires on December 31",
-      "severity": "info",
-      "regions": [
-        "India"
+        "AI Industry"
       ]
     },
     {
@@ -1434,19 +1576,6 @@
       ]
     },
     {
-      "id": "india-RnJvbSBhaXJsaW",
-      "title": "From airlifting stranded civilians to dropping supplies: IAF bolsters rescue efforts as avalanches cut off parts of Kashmir, Ladakh | India News - Hindustan Times",
-      "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQWHExVlFjbXh6bXpwZDdUR1o0ZzF2OGk0LU94Tlo0M1dLQ1RHdllObUN1WklHa1lPUk1FdmZYUllmbHp1Q3JXUENnODF1eGFyNjRJazFlN0ZwUm1vUWt5YUo1NWNWZXVWNm1DSFFKQ1FNdzF0d2lteFpCN1ZjaGRaZ2FBZ3JqeVZvRnNFMDRRa2ZqTHJjbjg2dUhneGVzNklQUGdpWk1tNnRSRExObTUyZHUtYjY1SmJPTUFlSjNoUG8tYVItS0tqMlRlc0RSYVQ0Sk1hb0p0eDdjSEtFZklXTjNYemxHT2thZ2JrR040TjFiT1E2S0U5aHphenlra1RLS292cF9oaTF5akhlSkVQNEdoOFJ0ZXFDTnhfNQ?oc=5",
-      "source": "Google News India",
-      "bucket": "india",
-      "pubDate": "Tue, 29 Dec 2026 16:50:30 GMT",
-      "summary": "From airlifting stranded civilians to dropping supplies: IAF bolsters rescue efforts as avalanches cut off parts of Kashmir, Ladakh | India News &nbsp;&nbsp; Hindustan Times Four soldiers feared dead in Kashmir avalanche",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
       "id": "ai-R29vZ2xlIFNheX",
       "title": "Google Says Attacker Stole Code From Two Gemini AI Models In Christmas Cyberattack - Investor's Business Daily",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNSVhOcVVxSlBndTFCSjBCSE01bjNMTzJ4MDNMdDdxcUpRR0pxcFpiWl9KRGdlcDlzaDREYzNrZFJHaENLQTdIa2I5MlpMeE90RmN1NW1ZUms4U2dnVWV3WGdoT2N6OF90N3NGUS1JZDktdVJXUWNaVnI4RXR6WVhuU1BFaEZoMmIxbjFYMDgyQQ?oc=5",
@@ -1466,36 +1595,10 @@
       "source": "Google News India",
       "bucket": "india",
       "pubDate": "Tue, 29 Dec 2026 16:34:00 GMT",
-      "summary": "Packing a punch: DRDO’s long-range Pinaka hits target at 120km range at Chandipur test range &nbsp;&nbsp; The Times of India DRDO successfully tests advanced Pinaka long-range guided rocket at maximum range &nbsp;&nbsp; ",
+      "summary": "Packing a punch: DRDO’s long-range Pinaka hits target at 120km range at Chandipur test range &nbsp;&nbsp; The Times of India DRDO successfully flight-tests advanced version of Pinaka Long Range Guided Rocket &nbsp;&nbsp;",
       "severity": "info",
       "regions": [
         "India"
-      ]
-    },
-    {
-      "id": "ai-Rml2ZSBBSSBOZX",
-      "title": "Five AI New Year’s Resolutions ChatGPT, Claude And Gemini Should Make - Forbes",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxORC1PNlBzeHdfVWxXWEJxd1N4ckRfcDBZTmVnLTRCVmI1Nnh0NTUtUjhPYjY1SUZhTGp1VVJmSjEyMEJlLS1xdndIY2ZxWFhkNmRoQ3Q2M0tyNzlnZ05yZ2dqSmtkQ0c3YnlJdldrcFdVdGtwSHVWOVhGRGJKUmk1Tm9IUUwyWXNkSW9PSk1odDlaX0RtWER0UGFpb3RQcXA5WGVjSUlGR3JxYlhPYUZkYm1qTWRpWGFsalQxVmpWVGk?oc=5",
-      "source": "Google News AI Industry",
-      "bucket": "ai",
-      "pubDate": "Tue, 29 Dec 2026 16:15:35 GMT",
-      "summary": "Five AI New Year’s Resolutions ChatGPT, Claude And Gemini Should Make &nbsp;&nbsp; Forbes",
-      "severity": "info",
-      "regions": [
-        "AI Industry"
-      ]
-    },
-    {
-      "id": "ai-R29vZ2xlIENvbm",
-      "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack - The Hacker News",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcGVkNzJXWUUxTHVwSzZRRlVRWW9ZWG01Ry1CX3A3dnNYaWVaUHI5aUlocUMzNE9TZVFqMExFSExPa2lPb0JzMXNDdVRGZVpqc0U2SXNsTHN6X3RDSmVYSUVQZ2RuM0RYcGI1QkhRWUdtWjc2ZGZYTV9ma3VKWExfemhnRQ?oc=5",
-      "source": "Google News AI Industry",
-      "bucket": "ai",
-      "pubDate": "Tue, 29 Dec 2026 16:11:00 GMT",
-      "summary": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack &nbsp;&nbsp; The Hacker News",
-      "severity": "info",
-      "regions": [
-        "AI Industry"
       ]
     },
     {
@@ -1604,6 +1707,19 @@
       ]
     },
     {
+      "id": "india-QXZhbGFuY2hlIG",
+      "title": "Avalanche kills four soldiers in Indian-administered Kashmir - Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPeXotZllMX0gwcmNrdENSVDZzdFRNa2k0LXJvdndnd3BPb015MzlCQWdibmdNdDdYRWdYdnZOZlFKVHpYS2Z6ZmRoczRTLVNld0lPTXBQdDU1c0llQVl1TWtFWnp1M21fclJCTEc3ODdHbjRGSk1fS21BczVUb2w2VnRQNkZLUElPdzJNT1lXZmgwMDlKV0UtMU4wLVpQNTVMdFF5MdIBqgFBVV95cUxQTVhNVlJEOXRuU1o5c0dWcWJjRldvRTdpNU5VWW12NHpwMmFVb2pHUzBlamYySmVlaHhEbnY4NnVRdks2OTVMbkFZdXZwZzBleGYxOXlrRHlzcFFja1BUcHZESmg1eHFBOVhhMjJOSVE3Y253eWpTY1F5R2NZazUydEFwQ1FxUDBUdU5HaGoxZ1ExcHh3VnJ6NzVyRnU3Z0NsSEhSOHJ4Q2d3dw?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Tue, 29 Dec 2026 13:03:38 GMT",
+      "summary": "Avalanche kills four soldiers in Indian-administered Kashmir &nbsp;&nbsp; Al Jazeera Four soldiers feared dead in Kashmir avalanches &nbsp;&nbsp; The Hindu 23 people killed across J-K as snow and rain wreak havoc; offici",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
       "id": "ai-Q2xhdWRl4oCZcy",
       "title": "Claude’s office suite is a logical step toward workplace slopification",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
@@ -1627,32 +1743,6 @@
       "severity": "info",
       "regions": [
         "China / US"
-      ]
-    },
-    {
-      "id": "lucknow-S0dNVSBvcmRlcn",
-      "title": "KGMU orders probe as MBBS interns allegedly assault 2 guards - The Times of India",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQRW03S3RHSlBxMEN2cEZQRVNJQUlfYWlyR08tQWIwLTZBT2EwM1BxYzVDQ0lMMVF3dVFZZnFHZld0N01Od0FjUmNOZHVzWkw2ZFhsbk1GdUl0Vlh3X0VZTms2eWtSQjdmYVVsd25ZR0NOdkNYMkpfbWM0RGpwRFBteEl5LVZLOU4yR3RvWmNicnA0SEZtZWZDQUd4c2ZHTWFJckxGN3hwVlNrdU1jQXhhTWl6TmpoQ1NtYkRMYlVqdGhHZnk4eWU5U2pIOXBFdllI0gHWAUFVX3lxTE5VSkl0X3o0ZjZQa21JLTlxSTFIaFpHdWgtUldFM0JXWnZfNkhQODZKS3VfZnljbTZsanFoYUs3aWp0c2NDVVFnSGNZMDBRR0I5allpbXBSa2Q2elBla1lhSFpQYWlraVljQVdpaDBFcTVyQ1E1MlNPdmhFV1h6WXVQZEh4ODh2V25fY1RJVWI2Ynl6b0hfbGlZVnA2bnhNYzAxT2dYVWtFdjBaSWc3LTREal9oeWVPN2FKUjZ4c2gxc3FsU3MyMmZ4MWhybVEwb0V3TWlkVWc?oc=5",
-      "source": "Lucknow News",
-      "bucket": "lucknow",
-      "pubDate": "Tue, 29 Dec 2026 12:20:00 GMT",
-      "summary": "KGMU orders probe as MBBS interns allegedly assault 2 guards &nbsp;&nbsp; The Times of India",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "global-VU4gd2FybnMgb2",
-      "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
-      "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 11:22:35 GMT",
-      "summary": "UN humanitarian chief raises alarm over casualties and thousands of people fleeing fighting near Ethiopia border.",
-      "severity": "info",
-      "regions": [
-        "Global"
       ]
     },
     {
@@ -1682,96 +1772,99 @@
       ]
     },
     {
-      "id": "india-QSByb2FkIGNyYX",
-      "title": "A road crash in northern Nigeria leaves at least 41 people dead and 71 injured - The New Indian Express",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNV3VlRHhvaDNocTRYOG5YYzZXY0lSS0dfZkFiUlh3dTY4U3YxUG1GMjlhNWlweHpuT2t3SVBOSUdPV3pVS3NQN1Q4SG9oYXZ4Y0dMQ19XZG9XaXUydHhfaWRKWWl2Q1VPelBHeHBtRTNQaUtFaWw5NU9ja2dMcUd6ZDBGaDl5b3RzZ3VJUEYwLVlWNGdNYTIzajVVZGRwc2lRYldIa0l1b2ZLU2Z4SjFkV3dTamdZSzBBWXprdDFnUjlib2xCd3lMR0RJd9IB2AFBVV95cUxOTGtLMzJfRjhPR0thZ1FXWHlZazZkajhwSnlBQUxPRXR5MVNXUnJfek9sLUYyMEZYZXVyWUtUbEV2UDh5MzZDUmZ4UnVZZ0hIajZqXy1NQUdTaGxDd3pRVDlnc0tQTGsxQ0ZTT0xJaUx4VUkyZ3V2VU16elZlYjdUREJfU01QOVBxbGd5alNZQUNDejVCZDI1ZXgyLV9PSmxTYU5NYXNMNWRDYlpOSVBYZm9qeDBPWnBVRXhhRldiRUptZzNyd1BLb2Q4WXA1c05CbS1ob0FPdHU?oc=5",
-      "source": "Google News India",
-      "bucket": "india",
-      "pubDate": "Tue, 29 Dec 2026 10:24:19 GMT",
-      "summary": "A road crash in northern Nigeria leaves at least 41 people dead and 71 injured &nbsp;&nbsp; The New Indian Express See more headlines and perspectives on Google News",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "india-U2V2ZW4ga2lsbG",
-      "title": "Seven killed as ethnic violence flares in India’s Manipur - Al Jazeera",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTWdyZWlOaDRURGNhNzI3VTJyR1dhLVllVkxQNTRWOGJXLUI4YWNoWjFUUEkxaEFnSFdSZDFfcFJFeXBBcTExYzF2QzJqTElKbklzRkxTZDNRTWlxTC13X0dOQzFZRG1ibE9vLWRmaXplYVo5RktZM09PMmU5OWxaUnpJRVlINEdnTnVvWUhVbEhWNjBSSnRjNkVjN0pMaUXSAaQBQVVfeXFMTmdNNWlwZ1QxSDdYYVVFRURiQlo1dVlJZlJDS2s1TmJEZVE4RGJkazRqcE53V2NpVS1ISDdCa0UtVGxOVGZaeHBKZktYb3RCTVkyc0hVRldpeFRnVzFjZExCRmNvbG9tQ0hxemxGYTdvQXkxc3QyUjdOUll6dk9sU0gzNVBDaGR3eVRuWG5zOWtHbHlCYW9WSHJBclhyemQyS2tReWQ?oc=5",
-      "source": "Google News India",
-      "bucket": "india",
-      "pubDate": "Tue, 29 Dec 2026 09:19:07 GMT",
-      "summary": "Seven killed as ethnic violence flares in India’s Manipur &nbsp;&nbsp; Al Jazeera India news: Seven Naga men shot dead in Manipur &nbsp;&nbsp; DW.com Amit Shah chairs security review meeting on Manipur &nbsp;&nbsp; The H",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
       "id": "india-QmFuZ2xhZGVzaC",
       "title": "Bangladesh ‘summons’ Indian High Commissioner over Hasina’s failed homecoming bid, MEA pushes back - The Hindu",
       "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNOEMtWmhkMjRSNUQxc2RrX1d1THJBVC1ZMkpQSWlTUGZrYlZuZDNyMTB0TWlfQ3lGanJ0MlUwWWZFZEpJZ2o1MkFyTk9GMndCblZOZThpWjZQMDVKYjJQRk5GdDRJLTYxYktxUURpVUlOMEcyS2xySGdfSHRKTk1CcWNMdVk4Nkg2Tkx3T2g0X3Fhand5Q0ljWTBMZElqOEZwR0xQbW1CaUxRNjN1YS0wZXJLZ3hSYl9JX2pUamF4TXFxbVlVQWhjTnQzVHk1WlFYdm4xazVR?oc=5",
       "source": "Google News India",
       "bucket": "india",
       "pubDate": "Tue, 29 Dec 2026 05:33:47 GMT",
-      "summary": "Bangladesh ‘summons’ Indian High Commissioner over Hasina’s failed homecoming bid, MEA pushes back &nbsp;&nbsp; The Hindu The Petrapole moment and what it means for India-Bangladesh ties &nbsp;&nbsp; The Hindu Hasina wan",
+      "summary": "Bangladesh ‘summons’ Indian High Commissioner over Hasina’s failed homecoming bid, MEA pushes back &nbsp;&nbsp; The Hindu Back from the border: on Sheikh Hasina’s bid to return to Bangladesh &nbsp;&nbsp; The Hindu How ex",
       "severity": "info",
       "regions": [
         "India"
-      ]
-    },
-    {
-      "id": "india-IldlJ2xsIFBheS",
-      "title": "\"We'll Pay Anything, Just Clear The Road\": Hungry Tourists Stranded In Kashmir Snow For 4 Days - NDTV",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNQ0p3aDg4RC1KTUdkRVhXdVAwYkRScWp5OXByTFNJbDlJUTZPRGRTZWJFdWZGOUw2cjhJVDhtY3Z1M2ZWOXc5dzNUSU1JVjFCV1VSUFZ2WWxpSDIwQWdLV2lEZGZHbktFWmNNMlZkUDhCTlk5R2Q1SkNDQm1BZmRzSGtZNERmXzcxYks1bWQwR203UVhWbnJWLWZHam1Sa3gxY2dMQnBGSkoxUHNTWlM0bHVQX3l3UG1zTllpSWxLd3FJaXk4ZEoweURn0gHSAUFVX3lxTE9VOXJOdXg5SHpDbXdyNDI0SWQ4cS1ENC1XQ2JmWnp1cjg0VFFXSkxfdFBSTFZsQXZRb3U3STBaRlZWLWxiMjNGUVFSNnBMcFA2ckNsc1RGR2xOT2RPeW9BdHdncTRWellxR0ExYm9KSFdOdlRoYnQxTlhJMlNpZ1dqc2Q0Y01tLXJrellORVVZRTlENlRCcTItQ0Q1ZGk3enF0NUtrNjJSWkFOYXlRWW1hZWtzVEhDZjNkMm90dkY0Rks4M1JrbUN4SkRlOFJoV090Zw?oc=5",
-      "source": "Google News India",
-      "bucket": "india",
-      "pubDate": "Tue, 29 Dec 2026 05:16:05 GMT",
-      "summary": "\"We'll Pay Anything, Just Clear The Road\": Hungry Tourists Stranded In Kashmir Snow For 4 Days &nbsp;&nbsp; NDTV Open maqtabs, madrasas of mosques for stranded tourists: Kashmir clergy amid winter fury &nbsp;&nbsp; The H",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "ai-QUkncyBnaWZ0IH",
-      "title": "AI's gift to workers in 2027 could be more security holes to patch",
-      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
-      "source": "TechCrunch AI",
-      "bucket": "ai",
-      "pubDate": "Mon, 28 Dec 2026 22:30:28 +0000",
-      "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
-      "severity": "info",
-      "regions": [
-        "AI Industry"
-      ]
-    },
-    {
-      "id": "ai-Q2FuIGEgd29yZC",
-      "title": "Can a word-guessing game keep AI under control?",
-      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "source": "TechCrunch AI",
-      "bucket": "ai",
-      "pubDate": "Mon, 28 Dec 2026 21:27:00 +0000",
-      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-      "severity": "info",
-      "regions": [
-        "AI Industry"
       ]
     }
   ],
   "globalHeadlines": [
     {
-      "id": "global-Q291bGQgSGF2YW",
-      "title": "Could Havana invoke Cuba’s ‘War of the Whole People’ doctrine?",
-      "url": "https://www.aljazeera.com/news/2026/12/29/could-havana-invoke-cubas-war-of-the-whole-people-doctrine?traffic_source=rss",
-      "source": "Al Jazeera",
+      "id": "global-VVMgZGVmZW5kcy",
+      "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 21:44:57 +0000",
-      "summary": "After US strikes on Havana, a doctrine that treats every citizen as a defender is back at the centre of Cuban policy.",
+      "pubDate": "Wed, 30 Dec 2026 01:21:28 GMT",
+      "summary": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
+      "severity": "high",
+      "regions": [
+        "Cuba",
+        "Ukraine / Russia",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-VS5OLiBjaGllZi",
+      "title": "U.N. chief, U.S. allies and rivals criticize Cuba strikes at emergency meeting - The Washington Post",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWWpmZXl3bDBGai1xTHktWXVjNUVMX3BOMlNPU0M4OFhQd0lwX2hZbEJQYTZObnZfYnJlc2tzSjIyeW9Eb3BZQllsLXo5R3A2MmF2OVY3cU9iOXZlSXhidmdsZTRPSzhvdHZ0Y2Z3cEtDRjJlQi0xTWRaZFBxOTVPTFBHdWpfaHNjbUkwbmpUZDRxaFNGZGF4OUladHJwcGlJN1RoVmhuNWUtVlBqaV9fQVdlNUdtLUktSlZHaVdVQ0RybWJ4XzZV?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 01:06:42 GMT",
+      "summary": "U.N. chief, U.S. allies and rivals criticize Cuba strikes at emergency meeting &nbsp;&nbsp; The Washington Post",
       "severity": "high",
       "regions": [
         "Cuba"
+      ]
+    },
+    {
+      "id": "global-Q3ViYW4gYW5kIF",
+      "title": "Cuban and US Bishops appeal for peace and dialogue following US strike - Vatican News",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSVlUSzBNWFNkOXpmUDN2V2F0NktjdnVTM1pnWHB1b253UjU5WmNYWHJsSTZvaDdOUUNmd3NxTDZ6ZkZrTDNwLUlFTHJyaTM1WkZLSXZQUlgzbDUzNE93c2pJTnVFNGYxU0x5M3VVQXIxbm9nMlFIUGhNd0piS0tUZ0Vid1RXdkhIdV81SUJtR1JWSERESkM5LUNxSEtWcWZxVWdaOC0tdHprbFc1dmhF?oc=5",
+      "source": "Google News Geopolitics",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 00:59:57 GMT",
+      "summary": "Cuban and US Bishops appeal for peace and dialogue following US strike &nbsp;&nbsp; Vatican News",
+      "severity": "high",
+      "regions": [
+        "Global"
+      ]
+    },
+    {
+      "id": "global-SXJhbiB3YXIgbG",
+      "title": "Iran war live: Trump says Tehran ‘desperate’ for deal; Yemen fighting rages",
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Wed, 30 Dec 2026 00:00:00 +0000",
+      "summary": "US president says Iran &#039;holding out&#039; over Democratic &#039;retribution&#039; threats once the party takes Congress on January 3.",
+      "severity": "high",
+      "regions": [
+        "Gulf / Iran",
+        "China / US"
+      ]
+    },
+    {
+      "id": "global-V2hhdCByb2xlcy",
+      "title": "What roles did Marco Rubio and Pete Hegseth play in US strikes on Cuba?",
+      "url": "https://www.aljazeera.com/news/2026/12/29/what-roles-did-marco-rubio-and-pete-hegseth-play-in-us-strikes-on-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Tue, 29 Dec 2026 23:44:52 +0000",
+      "summary": "Both officials play distinct but significant roles in shaping the strategy, diplomacy and consequences of an attack.",
+      "severity": "high",
+      "regions": [
+        "Cuba"
+      ]
+    },
+    {
+      "id": "global-WmVsZW5za3l5IH",
+      "title": "Zelenskyy warns Russia planning significant New Year’s Eve missile attack",
+      "url": "https://www.aljazeera.com/news/2026/12/29/zelenskyy-warns-russia-planning-massive-new-years-eve-missile-strike?traffic_source=rss",
+      "source": "Al Jazeera",
+      "bucket": "global",
+      "pubDate": "Tue, 29 Dec 2026 23:24:49 +0000",
+      "summary": "Ukraine says Moscow has about 70 missiles ready before a New Year truce as Kyiv urges residents to stock up on water.",
+      "severity": "high",
+      "regions": [
+        "Ukraine / Russia"
       ]
     },
     {
@@ -1801,44 +1894,29 @@
       ]
     },
     {
-      "id": "global-VS5OLiBjaGllZi",
-      "title": "U.N. chief, U.S. allies and rivals criticize Cuba strikes at emergency meeting - The Washington Post",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWWpmZXl3bDBGai1xTHktWXVjNUVMX3BOMlNPU0M4OFhQd0lwX2hZbEJQYTZObnZfYnJlc2tzSjIyeW9Eb3BZQllsLXo5R3A2MmF2OVY3cU9iOXZlSXhidmdsZTRPSzhvdHZ0Y2Z3cEtDRjJlQi0xTWRaZFBxOTVPTFBHdWpfaHNjbUkwbmpUZDRxaFNGZGF4OUladHJwcGlJN1RoVmhuNWUtVlBqaV9fQVdlNUdtLUktSlZHaVdVQ0RybWJ4XzZV?oc=5",
+      "id": "global-V29ybGQgcG93ZX",
+      "title": "World powers urge US not to strike Cuba again - AFP.com",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1KSzlwYlNUNXZhVTNFVmR2QWZna3doNW9UUTg2YWxKeXEzQl9Ea1lodVp3bFNYMF9KRlNRMHJuYjdaNE85UC1rU3BGOWhVcmlHb2puNU05RDFQMk1fM2plVGFUT3YteXcyTmRmTi1zOU1PaTg?oc=5",
       "source": "Google News Geopolitics",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 21:19:14 GMT",
-      "summary": "U.N. chief, U.S. allies and rivals criticize Cuba strikes at emergency meeting &nbsp;&nbsp; The Washington Post",
+      "pubDate": "Tue, 29 Dec 2026 21:04:03 GMT",
+      "summary": "World powers urge US not to strike Cuba again &nbsp;&nbsp; AFP.com",
       "severity": "high",
       "regions": [
         "Cuba"
       ]
     },
     {
-      "id": "global-V2h5IGhhcyBUcn",
-      "title": "Why has Trump attacked Cuba now?",
-      "url": "https://www.aljazeera.com/video/inside-story/2026/12/29/why-has-trump-attacked-cuba-now?traffic_source=rss",
-      "source": "Al Jazeera",
+      "id": "global-RXhwZXJ0cyBhbm",
+      "title": "Experts and officials question what’s next after Trump’s strikes on Cuba - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYlVqSHF0S1RMdGtCcWhKZGhUQnB1em5SNDU5ZXUwektUUWc3TDRybm1zRndoY2dnUm5fV2d2dEUzbEd6UDk5SXFDNTEzZnNlODNNQnFZa1J5UXBXTmxrMHVuclQ1REt5SWJJX0FmVHBTSk5Zc3l1TVc3MHdxUFdvMFZoMHY?oc=5",
+      "source": "Google News Geopolitics",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 20:42:46 +0000",
-      "summary": "Western allies say the US strike violates international law.",
+      "pubDate": "Tue, 29 Dec 2026 21:02:00 GMT",
+      "summary": "Experts and officials question what’s next after Trump’s strikes on Cuba &nbsp;&nbsp; The Guardian",
       "severity": "high",
       "regions": [
         "Cuba",
-        "China / US"
-      ]
-    },
-    {
-      "id": "global-VVMgZGVmZW5kcy",
-      "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 20:40:58 GMT",
-      "summary": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
-      "severity": "high",
-      "regions": [
-        "Cuba",
-        "Ukraine / Russia",
         "China / US"
       ]
     },
@@ -1857,44 +1935,16 @@
       ]
     },
     {
-      "id": "global-4oCYSGFuZHMgb2",
-      "title": "‘Hands off Cuba’: Protests continue over US air strikes",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hands-off-cuba-protests-continue-over-us-air-strikes?traffic_source=rss",
-      "source": "Al Jazeera",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 20:01:36 +0000",
-      "summary": "From Japan to Canada, protesters have rallied against US air strikes on Cuba.",
-      "severity": "high",
-      "regions": [
-        "Cuba"
-      ]
-    },
-    {
-      "id": "global-T3ZlciAxMDAgVS",
-      "title": "Over 100 U.S.-Based International Law Experts: The Attack on Cuba is Manifestly Unlawful - Just Security",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBRZi1Xelp5QnBxUlhpMkFNQm9MVlU1ZVdPZU1FbERmQUNybGY1WWxnaW5oRGxRZG41TG5aazJxLVhaVkI1NHJ0MDFVVEI3LVRRMVBGWEUyLTM0QWoyYWlPdGg3SVBOV0NHN05xdFRGZzlfR1dkbUdJNk9n?oc=5",
+      "id": "global-VU4gU2VjdXJpdH",
+      "title": "UN Security Council members spar over US strike on Cuba, international law - Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeFV2ejJIMWpTbVV5ZUVzaUZ2eDhrMXlob1FYYXY1ZmFETzNkMDg1SHJtb3lkU3ZFR3VFNlZzNlZaQ3JEa1FMdm1pT256VjMxVWFTQUN5b3BZSE1KOU5CSFAtZ2V1RGtoSGRCdGNDeWNXdjl1b2lEZElCRzV1ME5ackpHcTJSRU9sZGF0REtVNU1UaEU0YXV4NUhTZEh2S0N5YXQydzZOUldmNWpqQ00xX29ibndkUdIBuwFBVV95cUxPQlNGSkRMX1pFN012eTFwN25feHAzY2FFanUzTnZIZlJmNnN6bkJ4WEI0QzBPTnh3eklEakJ1MEdpcjlyal93cERrZ1VCbmxwQW9FUjE0NzROSElCaDV3ZHBfQjVqV0FmcGJwenFpZW1iTlM3Ynh1VVlYUmtpUEJyaTFCeE4yRWYxdW9BMmFCQmpEdnpTVHBxVVNZRFlyc3g3ZVZjVEMtM1RkUDN6OURTajlneUR1MVg5NExz?oc=5",
       "source": "Google News Geopolitics",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 19:57:48 GMT",
-      "summary": "Over 100 U.S.-Based International Law Experts: The Attack on Cuba is Manifestly Unlawful &nbsp;&nbsp; Just Security",
+      "pubDate": "Tue, 29 Dec 2026 19:37:56 GMT",
+      "summary": "UN Security Council members spar over US strike on Cuba, international law &nbsp;&nbsp; Al Jazeera",
       "severity": "high",
       "regions": [
         "Cuba"
-      ]
-    },
-    {
-      "id": "global-VU4gU2VjdXJpdH",
-      "title": "UN Security Council members spar over US strike on Cuba, international law",
-      "url": "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law?traffic_source=rss",
-      "source": "Al Jazeera",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 19:15:05 +0000",
-      "summary": "China and Russia were among members warning that the US was destabilising the international order with the Cuba attack.",
-      "severity": "high",
-      "regions": [
-        "Cuba",
-        "Ukraine / Russia",
-        "China / US"
       ]
     },
     {
@@ -1905,20 +1955,6 @@
       "bucket": "global",
       "pubDate": "Tue, 29 Dec 2026 18:57:39 GMT",
       "summary": "PM stops short of condemning US attack, a move one former ambassador said could trigger ‘vindictive’ response US attack on Cuba – live updates Could Trump’s attack backfire? What you need to know Burnham avoids risk of r",
-      "severity": "high",
-      "regions": [
-        "Cuba",
-        "China / US"
-      ]
-    },
-    {
-      "id": "global-RXhwZXJ0cyBhbm",
-      "title": "Experts and officials question what’s next after Trump’s strikes on Cuba - The Guardian",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYlVqSHF0S1RMdGtCcWhKZGhUQnB1em5SNDU5ZXUwektUUWc3TDRybm1zRndoY2dnUm5fV2d2dEUzbEd6UDk5SXFDNTEzZnNlODNNQnFZa1J5UXBXTmxrMHVuclQ1REt5SWJJX0FmVHBTSk5Zc3l1TVc3MHdxUFdvMFZoMHY?oc=5",
-      "source": "Google News Geopolitics",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 18:19:00 GMT",
-      "summary": "Experts and officials question what’s next after Trump’s strikes on Cuba &nbsp;&nbsp; The Guardian",
       "severity": "high",
       "regions": [
         "Cuba",
@@ -1952,19 +1988,6 @@
       ]
     },
     {
-      "id": "global-VS5TLiBkZWZlbm",
-      "title": "U.S. defends Cuba strikes during U.N. Security Council emergency meeting - NPR",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR1lVQW94M1BKaF94Uk9qdjg2el9PSW0zcWNGdW02bmR0NEJuM3QzbUFDZElicE9QUmNXc05nU0lxZXZXLXp3RnFJc09CZmNoRnRGaGctcVNpN3d6cmlGUHI2RHpFWXc1bmpuZVRldWJyN3dybXh5enVLOHJRODE3V2F4QmFIdmJVTHBzUjVQemtWdEdMdWI5YlpXTmkwWWcwSkE?oc=5",
-      "source": "Google News Geopolitics",
-      "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 11:20:54 GMT",
-      "summary": "U.S. defends Cuba strikes during U.N. Security Council emergency meeting &nbsp;&nbsp; NPR",
-      "severity": "high",
-      "regions": [
-        "Cuba"
-      ]
-    },
-    {
       "id": "global-RGVtb2NyYXRzIH",
       "title": "Democrats push war powers measure after Trump's strikes on Cuba",
       "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
@@ -1992,25 +2015,26 @@
       ]
     },
     {
-      "id": "global-V2h5IGhhcyB0aG",
-      "title": "Why has the US struck Cuba and what do we know so far? - BBC",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1vOFhlaUQyNHBWS01lSmk5OUNNdjNza1dMc1BfLVJwOU02Yk1fWmhDZkQ0UzlSXzNOZERaOXB6TXlacHVyNU81Qm50WXFSQVpQRlFxVFVlNDQzOU0?oc=5",
+      "id": "global-VHJ1bXAgc2F5cy",
+      "title": "Trump says he wants ‘a free Cuba’; not clear if the country has a leader who agrees with him - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQd1Rtc0NicmJhT05uVGRHZURFWWZONnFjQWtEcHpKa05UVGlDMTZ0SC1DN3NFMlFUUjVvNllqSWtDX2hMQUZJWW9jcGt0UWx5UFFpdEhKX0JjTzRFT3VKaG5vbjk2ZldpbnRUeWNJaXlwdkpZU2lObnN0a1B4UXFSbUtiQVh2aUF5djQ5bkJxT3RKQTdkaGNmRXZpd2o0Z3VyS0NWLUpiZ002VGliai1qVC1nTHJHWGo0V2I0WDZUYk8tQlpSZU1QeEZFTENDVXNLSDBuTUoweHBmVktBMHdxUENXMjcxa25Z0gHvAUFVX3lxTE9RMUZHTUhvem5BdzloUy1mRzZvZjF5cDc2TE5mdDZKY0o4NjZhTVI1NE5Bbkl0bGJaSlNrVzBINXc4RkVNLUJDbGRWS09kaWN5V2NhampEUV83SEwtNGxEaERyaUlJLUxyMnVhT1hKN0w0VDVHWExJQmZoZ2FMV0N5RDlBREhtb1Ntc3NoZkhOU3dDdVlPc0oxR2N2NGlIM0xNUG1wdkFzcTlRUmRRem9LR2NZb3lMSV9uVTBaT25DcHREdVlKenpwdjJTTTlNS25YSzViRGR5WmoxT2tJUEQ2aExhN2pfaUxmODVZcTY0?oc=5",
       "source": "Google News Geopolitics",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 19:26:38 GMT",
-      "summary": "Why has the US struck Cuba and what do we know so far? &nbsp;&nbsp; BBC",
+      "pubDate": "Wed, 30 Dec 2026 00:22:39 GMT",
+      "summary": "Trump says he wants ‘a free Cuba’; not clear if the country has a leader who agrees with him &nbsp;&nbsp; The Hindu",
       "severity": "medium",
       "regions": [
-        "Cuba"
+        "Cuba",
+        "China / US"
       ]
     },
     {
-      "id": "global-VGhyZWUgZGVhZC",
-      "title": "Three dead after storms in US northeast as West Coast braces for more severe weather",
+      "id": "global-Rm91ciBkZWFkIG",
+      "title": "Four dead after storms in US northeast as West Coast braces for more severe weather",
       "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 18:33:55 GMT",
+      "pubDate": "Tue, 29 Dec 2026 23:46:29 GMT",
       "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
       "severity": "medium",
       "regions": [
@@ -2018,72 +2042,34 @@
       ]
     },
     {
-      "id": "global-SG93IEFtZXJpY2",
-      "title": "How Americans Feel About the U.S. Striking Cuba, According to Early Polls - Time Magazine",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5sT0docGl0TW5DdE1PcUEtT3pnYXl3U1ZKcXRnX3BFOFd2Q01raFgwbGlIWFRrOURSbjFFVlVtbFYyU0NXSTB3RWU5aWVWN3RrWXJGTEJpdUtHUTNzTEtFWnZEdmU2N195TUNlSmZ6czJ3dzJyeHFNQkJ1RDg0aFk?oc=5",
-      "source": "Google News Geopolitics",
+      "id": "global-SXJhbiB3YXJucy",
+      "title": "Iran warns Seoul over expanding naval operations near Strait of Hormuz",
+      "url": "https://www.aljazeera.com/news/2026/12/29/iran-warns-seoul-over-expanding-naval-operations-near-strait-of-hormuz?traffic_source=rss",
+      "source": "Al Jazeera",
       "bucket": "global",
-      "pubDate": "Tue, 29 Dec 2026 18:16:21 GMT",
-      "summary": "How Americans Feel About the U.S. Striking Cuba, According to Early Polls &nbsp;&nbsp; Time Magazine",
+      "pubDate": "Tue, 29 Dec 2026 23:42:03 +0000",
+      "summary": "South Korea&#039;s parliament voted to extend its naval unit&#039;s mandate to waters south of Oman to aid ship transits.",
       "severity": "medium",
       "regions": [
-        "Cuba"
+        "Gulf / Iran",
+        "India"
       ]
     }
   ],
   "indiaHeadlines": [
     {
-      "id": "india-VS5TLiBhdHRhY2",
-      "title": "U.S. attack on Cuba LIVE updates: Top U.S., Cuban diplomats spar over airstrikes at emergency UN Security Council meeting - The Hindu",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOMWpGQ0dTV3ppTFBHTElKRmtqQzJlOW5UNEpIc1dTMUVRR0QwUE41blVTcEJES2FkeTFfWlZJM2ZHelR0TnpueXBXYjBJVmNEc01TYVQtQU9ZN29la2FtSjhqLXM2Y0ZfeklKUmtIenk0MG4wc0NvTV9lM2pvTGtyZzZGakNtUVNtaXdtYmxEd2UzS2tUNFFscXFWTnJFOVJUelkwd3puZ3dlTHE2UHlGMk10Ni0yWmxQLW9HMndHOFczZXNvem9MTUVybnRsQzBsaTN5dGlpVnVqX00?oc=5",
+      "id": "india-VS5TLiBzdHJpa2",
+      "title": "U.S. strikes Cuba: From India to France, how the world has reacted to American attack - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQTlN3NTB6WFZCcmRGMGhUWjdrSnhaRFcxM1p0SUVlRElNQTBwdDhYTENiMjhHM19CVFZ3eWZkWjdmVzJBWFRoX1ltZ2YteGtiRWdMbVFBNkgzM0JKVXdIWHRIemJHdXdYcFBYZGNXVVpFcVJLZzZtcUt6X3Vta0FrME10VGlUSmpaeWhoUFg3WURkR2xITGJhZHZrN0VSREVTZldCQ2FtcU0yUkp4emhHNFZoWXVCY3VISHZydDB2Q1pMQ3pmaFVCemRMWndnTUNfNGRITnRNZHJhTnVIb0E?oc=5",
       "source": "Google News India",
       "bucket": "india",
-      "pubDate": "Tue, 29 Dec 2026 20:03:43 GMT",
-      "summary": "U.S. attack on Cuba LIVE updates: Top U.S., Cuban diplomats spar over airstrikes at emergency UN Security Council meeting &nbsp;&nbsp; The Hindu US strike on Havana in maps and images &nbsp;&nbsp; BBC Fight, submit or ri",
-      "severity": "high",
-      "regions": [
-        "Cuba"
-      ]
-    },
-    {
-      "id": "india-S2FybmF0YWthOi",
-      "title": "Karnataka: No end to crushers’ strike; construction and civil works affected",
-      "url": "https://www.thehindu.com/news/national/karnataka/karnataka-no-end-to-crushers-strike-construction-and-civil-works-affected/article71869039.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 00:59:28 +0530",
-      "summary": "The strike has already affected civil works and private construction projects across the State. Many roadworks have slowed down in Bengaluru and several construction projects have come to a standstill, because of shortag",
-      "severity": "high",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "india-UGxlYSBJbiBTdX",
-      "title": "Plea In Supreme Court Seeks Probe Into West Bengal Encounter Killings - Live Law",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONDY4YUhUTHAxS2J2cGE4c3ItdXVTalJkR2Y4aEVtbVpJSjVHejM4S0FocDdhcjRGSFJTbkllYldrOFFqVTg0WVNyRWZPaE1qMGliYmtTWlV6bE5aaXAxcDNsS3kwbG1XOW56dEpIUXBlUVQ0YXNQMl9fUHUyNG5lQzAzTVNyM2JqWUs4U1Fwc2dleU9zRXVtYkRzTHlBY0xydXZzNTZucTFKbnBXdUM3b9IBtgFBVV95cUxNb3FGUWdXR2pLcDViQlhKQ25SaHJhT0NzMHdpdFJEY3dOeEc2ZS1kTUxady1qUjItb2dhaVpOTUJqNkhrdjhaQ0dHX0dtaV9oYWVsdktaRl9nOGhveTdSaU5YLTdzNXd2al9oX2VjTVhOUEJ1RTg0dHdXVFNsVGNaMjUxYjIyTE1leW1OMlVaYXZvcjFtWnBRMU9lX2JzNUtGSEkyaFlqZlpfODlINVBTcDFoaXlsZw?oc=5",
-      "source": "Google News India",
-      "bucket": "india",
-      "pubDate": "Tue, 29 Dec 2026 09:17:14 GMT",
-      "summary": "Plea In Supreme Court Seeks Probe Into West Bengal Encounter Killings &nbsp;&nbsp; Live Law Clashes erupt at CITU transport strike called to protest encounter of truck driver &nbsp;&nbsp; The Hindu Personnel acted in acc",
-      "severity": "high",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "india-J0dvb2QgdGhpbm",
-      "title": "'Good thing': Shashi Tharoor breaks ranks with Congress, backs Centre's stand on Cuba strikes - The Times of India",
-      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOajJiaW5qLWJnRV9KSXA2cTVBNDdLaEZSaWFGMk0xbzNJRUFRSDVGaEFVV21CVWdqb3hSblNFdDhaaFpfWldvWHpVWDNSSFpYUnVDVjlxSkY3U2huTDlvUDJ5UEt3TUlEVkRJb0JSVGxCM01BZllQN3pLcTRNY2gwYjFlekNpbmVTVFgtQTRVdUpTNE0wdk5Kc3JnSldfOU0tb2tQa0VOM3dfOV9vTXpiUV91b3Z1bDkxMHhjQS1Hd3JRdGh2MkdzcktXQ0UzUXF2Z2NkUGh1SV9rSUMyNjA1dVdQTldQUmJGRTQwdA?oc=5",
-      "source": "Google News India",
-      "bucket": "india",
-      "pubDate": "Tue, 29 Dec 2026 08:45:00 GMT",
-      "summary": "'Good thing': Shashi Tharoor breaks ranks with Congress, backs Centre's stand on Cuba strikes &nbsp;&nbsp; The Times of India India advises citizens in Cuba to exercise caution following US strikes &nbsp;&nbsp; ET Govern",
+      "pubDate": "Tue, 29 Dec 2026 10:13:30 GMT",
+      "summary": "U.S. strikes Cuba: From India to France, how the world has reacted to American attack &nbsp;&nbsp; The Hindu Iran war updates: Araghchi says US a ‘significant’ threat to global peace &nbsp;&nbsp; Al Jazeera US isolated a",
       "severity": "high",
       "regions": [
         "Cuba",
-        "India",
-        "China / US"
+        "Gulf / Iran",
+        "India"
       ]
     },
     {
@@ -2093,37 +2079,36 @@
       "source": "Google News India",
       "bucket": "india",
       "pubDate": "Tue, 29 Dec 2026 07:47:32 GMT",
-      "summary": "Lok Sabha Speaker Birla rejects Rahul Gandhi’s allegations of mic shutdown, curbs on speaking rights &nbsp;&nbsp; The New Indian Express Om Birla urges MPs to avoid allegations, counter-allegations during Question Hour &",
+      "summary": "Lok Sabha Speaker Birla rejects Rahul Gandhi’s allegations of mic shutdown, curbs on speaking rights &nbsp;&nbsp; The New Indian Express The Hindu Morning Digest: December 30, 2026 &nbsp;&nbsp; The Hindu Speaker nod must",
       "severity": "high",
       "regions": [
         "India"
       ]
     },
     {
-      "id": "india-VHJ1bXAgb24gY2",
-      "title": "Trump on chip-export controls; PCE data ahead - what’s moving markets - Investing.com",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSzhDczBRZTJiWmw5dkp3cHVGQWtYTEQ5SVVOcDZPVWY5Y3QwX3ZyRkNkNXBacG4xRzQ0LXdxdmRZYzNrdW9QMXBteXVjQmhhMExVZ2FQR01fSkdYS3czemxibk51bnNyZEgycmpMLXBOeWVaMDgySFU5bWl4eXUxc011RUVRV3dJbGtoV0xURkZwb05scmJoRTRPaTQxZTZWYVBaTXpjRlcyclc4T21vcVZQbFFGTkVi?oc=5",
-      "source": "Google News India",
-      "bucket": "india",
-      "pubDate": "Wed, 23 Dec 2026 15:27:17 GMT",
-      "summary": "Trump on chip-export controls; PCE data ahead - what’s moving markets &nbsp;&nbsp; Investing.com Analysis: Do Trump’s Cuba strikes send a message to China on Taiwan? &nbsp;&nbsp; CNN Trump snubs AI chip curbs, calls Taiw",
-      "severity": "high",
-      "regions": [
-        "Cuba",
-        "China / US"
-      ]
-    },
-    {
-      "id": "india-TERGIGFsbGVnZX",
-      "title": "LDF alleges disruption in Kochi Corporation’s bulk waste collection",
-      "url": "https://www.thehindu.com/news/national/kerala/ldf-alleges-disruption-in-kochi-corporations-bulk-waste-collection/article71868728.ece",
+      "id": "india-TG9rIFNhYmhhIH",
+      "title": "Lok Sabha passes Bill to upgrade railways amid Opposition’s concerns",
+      "url": "https://www.thehindu.com/news/national/railways-amendment-bill-parliament-debate-december-29-2026/article71869988.ece",
       "source": "The Hindu National",
       "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 00:57:04 +0530",
-      "summary": "Opposition alleges that commercial establishments are being forced to make alternative arrangements for waste disposal; says the disruption is denying the Corporation revenue from user fees; Mayor V.K. Minimol and health",
+      "pubDate": "Wed, 30 Dec 2026 05:28:08 +0530",
+      "summary": "Railway Minister Ashwini Vaishnaw stated that the legislation is a necessary overhaul to strengthen passenger safety, curb sabotage, and establish a legal framework for high-speed rail and emerging transport technologies",
       "severity": "medium",
       "regions": [
         "India"
+      ]
+    },
+    {
+      "id": "india-T2lsIHByaWNlcy",
+      "title": "Oil prices dip despite Gulf tanker attacks - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Tue, 29 Dec 2026 22:33:19 GMT",
+      "summary": "Oil prices dip despite Gulf tanker attacks &nbsp;&nbsp; Reuters Hormuz Tensions Keep Brent Above $90 Into Year-End &nbsp;&nbsp; Crude Oil Prices Today | OilPrice.com Seafarers Suffer Deadliest Month Since March as Iran S",
+      "severity": "medium",
+      "regions": [
+        "Gulf / Iran"
       ]
     },
     {
@@ -2140,6 +2125,137 @@
       ]
     },
     {
+      "id": "india-VHJ1bXAgU3RpbG",
+      "title": "Trump Still Weighing Combat Ops In Iran In Next Few Weeks: Axios - Forex Factory",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbzFCUHZ4VFhlSnpHbU5zSk9uZGNEWHgwR1ZGcU53UTZWRXRhcEIzeEdpOGpUNFE0S0NqX1p2RGs2SUZpTEhtWGdZMkItaVM1UjVnSm5LRm13dUFGTC1DMlVucjNpeGZJWGtYRG84NlJicnhlNEE5U0puYU9meThacTZCRTdDWnVqeUowadIBkgFBVV95cUxOazQ1RXhyVjRBYkQ4dnZ2VnRqbXNRZDZVLTNJNE1jODJfWTEyN1BodkJtaHZYQUEyREh0UndqVW85bUp1NVZjTllIaTJJdTJONy15SlpIUlFsaUsxdUZPZzRDcUpXN1dReUZZbW1sYWxuYlVxODN4aGt3b2VZb3RaWnRMWG5kWlRCQTJ4WTUydHVmZw?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Tue, 29 Dec 2026 15:57:47 GMT",
+      "summary": "Trump Still Weighing Combat Ops In Iran In Next Few Weeks: Axios &nbsp;&nbsp; Forex Factory Scoop: Vance meets Israeli security chief as Trump weighs next move in Iran &nbsp;&nbsp; Axios Donald Trump Considering Fresh Mi",
+      "severity": "medium",
+      "regions": [
+        "Gulf / Iran",
+        "China / US"
+      ]
+    },
+    {
+      "id": "india-UGxlYSBJbiBTdX",
+      "title": "Plea In Supreme Court Seeks Probe Into West Bengal Encounter Killings - Live Law",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONDY4YUhUTHAxS2J2cGE4c3ItdXVTalJkR2Y4aEVtbVpJSjVHejM4S0FocDdhcjRGSFJTbkllYldrOFFqVTg0WVNyRWZPaE1qMGliYmtTWlV6bE5aaXAxcDNsS3kwbG1XOW56dEpIUXBlUVQ0YXNQMl9fUHUyNG5lQzAzTVNyM2JqWUs4U1Fwc2dleU9zRXVtYkRzTHlBY0xydXZzNTZucTFKbnBXdUM3b9IBtgFBVV95cUxNb3FGUWdXR2pLcDViQlhKQ25SaHJhT0NzMHdpdFJEY3dOeEc2ZS1kTUxady1qUjItb2dhaVpOTUJqNkhrdjhaQ0dHX0dtaV9oYWVsdktaRl9nOGhveTdSaU5YLTdzNXd2al9oX2VjTVhOUEJ1RTg0dHdXVFNsVGNaMjUxYjIyTE1leW1OMlVaYXZvcjFtWnBRMU9lX2JzNUtGSEkyaFlqZlpfODlINVBTcDFoaXlsZw?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Tue, 29 Dec 2026 09:17:14 GMT",
+      "summary": "Plea In Supreme Court Seeks Probe Into West Bengal Encounter Killings &nbsp;&nbsp; Live Law Why the custodial killing of a truck driver has sparked solidarity protests in Bengal &nbsp;&nbsp; Scroll.in Clashes erupt at CI",
+      "severity": "medium",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-QXNzZW1ibHkgZW",
+      "title": "Assembly elections in 2026 witnessed some real action",
+      "url": "https://www.thehindu.com/news/national/assembly-elections-in-2026-witnessed-some-real-action/article71866681.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Wed, 30 Dec 2026 06:47:30 +0530",
+      "summary": "The 2026 Assembly elections showcased a tough fight between political alliances and the culmination of anti-incumbency",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-V2F0Y2g6IFR3by",
+      "title": "Watch: Two US F-16 Fighter Jets Collide, Catch Fire On Airport Runway - NDTV",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQaGxnR2kxZWc0WWlsNzNBb2N0MXBYMmMzMUU5cDFHNEx2R1NLdC11THZZR3Nmcm5PVUhvWW93Smdrd2hnam5zbHN1Vkg4MERTNzhMVmRIOGFuVTN0ckFBV3J5VmZILV9TamZmT2hldWw3a0xXRXZUR2l0OHZFUU13ZEhTZzdkdFl2Zm9LbmFKVnYzSzAxdTdaNEhYa29XY2pmOE55LS1jOGxhRl9WaDVUS3NTTTZ4QQ?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Tue, 29 Dec 2026 23:52:10 GMT",
+      "summary": "Watch: Two US F-16 Fighter Jets Collide, Catch Fire On Airport Runway &nbsp;&nbsp; NDTV Video: Two F-16 fighter jets collide, catch fire on runway at US airport &nbsp;&nbsp; The Times of India Two military jets catch fir",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-SVJHQyBtZW1iZX",
+      "title": "IRGC members 'stranded' at Phuket airport after US intervention; video captures chaos - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOektvZmJkVVlUTHNHVHVtdWRIUjduWHdhTHl0VjdFQk5sUVZacnJUYVgxbUVfSlEtdnJPbE5ITWVtbDVUc29TTm5sNHRwb01qdXZkbEs1UWJyWnR0UFJUbFpHbVN2aG1JWG9LSlpwSFpxZHVST0FzNlVSckJ4SmRDUWt3VlhBYUhKY2RtWTNDVVRSZm1Mam8zbDBKOFRTa3pJWmV4aUdWZUt3cXdkLTN2SFlZenp3X0dCc2xIU1k2dGxhNHB6MFJQVFNSMHB2RDVXZEFjOW1XbW1PQmh2c0QyeW9WVzhSdS1KU2lVRVMtQ19YQlpG?oc=5",
+      "source": "Google News India",
+      "bucket": "india",
+      "pubDate": "Tue, 29 Dec 2026 23:26:00 GMT",
+      "summary": "IRGC members 'stranded' at Phuket airport after US intervention; video captures chaos &nbsp;&nbsp; The Times of India Hundreds of Iranians, including top military personnel, stranded in Thailand after US blocks flights &",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-U2l4IGluZHVzdH",
+      "title": "Six industrial parks in A.P. under BHAVYA scheme, says Union Minister Jitin Prasada",
+      "url": "https://www.thehindu.com/news/national/andhra-pradesh/six-industrial-parks-in-ap-under-bhavya-scheme-says-union-minister-jitin-prasada/article71869394.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Wed, 30 Dec 2026 04:10:55 +0530",
+      "summary": "The sector-specific industrial parks have a combined area of 3,485 acres, the Union Minister tells Lok Sabha",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-Um9hZG1hcCB0by",
+      "title": "Roadmap to provide uninterrupted power during summer in Andhra Pradesh",
+      "url": "https://www.thehindu.com/news/national/andhra-pradesh/roadmap-to-provide-uninterrupted-power-during-summer-in-andhra-pradesh/article71869451.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Wed, 30 Dec 2026 04:09:41 +0530",
+      "summary": "Government’s priority is to ensure 24x7 quality supply to domestic consumers, farmers, and industries at no extra cost, says Additional Chief Secretary (Energy) Vijayanand",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-VGVsYW5nYW5hIE",
+      "title": "Telangana Mahila Samakhya State conference adopts 19 resolutions, seeks drought relief for women farm workers",
+      "url": "https://www.thehindu.com/news/national/telangana/telangana-mahila-samakhya-state-conference-adopts-19-resolutions-seeks-drought-relief-for-women-farm-workers/article71869679.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Wed, 30 Dec 2026 04:05:59 +0530",
+      "summary": "The resolutions called for implementing women’s reservation irrespective of delimitation, equal pay for equal work, and improved healthcare facilities and availability of medicines in government hospitals",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-MjAyNy0yOCBUZW",
+      "title": "2027-28 Telangana Budget preparation exercise kicks off",
+      "url": "https://www.thehindu.com/news/national/telangana/2027-28-telangana-budget-preparation-exercise-kicks-off/article71868999.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Wed, 30 Dec 2026 04:05:03 +0530",
+      "summary": "Mr. Vikramarka reviewed the implementation and expenditures so far from the current year’s Budget for Agriculture and Textile departments, and the proposals put forward by the two departments for the next year’s Budget",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
+      "id": "india-NTEwIFNpbmd1ci",
+      "title": "510 Singur landowners consent to give 150 acres for JSW project, says CM Suvendu",
+      "url": "https://www.thehindu.com/news/national/singur-farmers-given-consent-forms-for-land-purchase-signing-doesnt-bind-them-to-sell-official/article71867791.ece",
+      "source": "The Hindu National",
+      "bucket": "india",
+      "pubDate": "Wed, 30 Dec 2026 03:06:41 +0530",
+      "summary": "Earlier this month JSW Group chairman Sajjan Jindal had communicated the proposal to Chief Minister Suvendu Adhikari to invest Rs 45,000 crore for an integrated EV plant in the State and related projects. The initial inv",
+      "severity": "info",
+      "regions": [
+        "India"
+      ]
+    },
+    {
       "id": "india-T3BlbiBtYXF0YW",
       "title": "Open maqtabs, madrasas of mosques for stranded tourists: Kashmir clergy amid winter fury",
       "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/open-maqtabs-madrasas-of-mosques-for-stranded-tourists-kashmir-clergy-amid-winter-fury/article71869915.ece",
@@ -2151,100 +2267,35 @@
       "regions": [
         "India"
       ]
-    },
-    {
-      "id": "india-V2lsbCBpbXBsZW",
-      "title": "Will implement UCC, Vande Mataram mandatory in all schools says W.B. CM",
-      "url": "https://www.thehindu.com/news/national/west-bengal/will-implement-ucc-vande-mataram-mandatory-in-all-schools-says-wb-cm/article71869753.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 02:34:58 +0530",
-      "summary": "An event ‘10 lakh konthe Gitapath o Gita Utsav (Gita recitation in 10 lakh voices)’ was organised by Sanatan Sanskriti Parishad at the Brigade Parade Grounds in Kolkata which saw participation of RSS Chief Mohan Bhagwat ",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "india-QmhvcGFsIE1ldH",
-      "title": "Bhopal Metro pillars being demolished, rebuilt over alignment error; Congress slams Govt",
-      "url": "https://www.thehindu.com/news/national/madhya-pradesh/10-bhopal-metro-pillars-to-be-rebuilt-over-alignment-errors-congress-demands-probe/article71867790.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 02:18:57 +0530",
-      "summary": "The pillars, found to be two to three inches off the designated alignment, were being demolished and rebuilt behind barricades erected around the construction sites, a metro official said",
-      "severity": "info",
-      "regions": [
-        "China / US"
-      ]
-    },
-    {
-      "id": "india-Q0JJIGZpbGVzIG",
-      "title": "CBI files chargesheets against 23 accused in Gain Bitcoin cases involving over 1.59 lakh Bitcoins",
-      "url": "https://www.thehindu.com/news/national/cbi-files-chargesheets-against-23-accused-in-gain-bitcoin-cases-involving-over-159-lakh-bitcoins/article71869184.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 02:14:50 +0530",
-      "summary": "The agency has found that investors had paid about 1,59,660 Bitcoins into the wallets examined, while only about 36,334 Bitcoins were mined",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "india-Rm9ybWVyIEtvbG",
-      "title": "Former Kolkata Mayor and Bengal Minister Firhad Hakim appears before CBI",
-      "url": "https://www.thehindu.com/news/national/west-bengal/former-kolkata-mayor-and-bengal-minister-firhad-hakim-appears-before-cbi/article71869097.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 02:11:15 +0530",
-      "summary": "He was summoned in relation to the municipal corporation recruitment scam",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "india-S2VyYWxhIEhpZ2",
-      "title": "Kerala High Court concludes 90-year-old woman’s legal battle to reclaim encroached land in Kannur",
-      "url": "https://www.thehindu.com/news/national/kerala/kerala-high-court-concludes-90-year-old-womans-legal-battle-to-reclaim-encroached-land-in-kannur/article71869506.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 00:50:32 +0530",
-      "summary": "",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "india-V29yayBvbiBiaX",
-      "title": "Work on bitumen road atop Alleri hillock commences in Vellore",
-      "url": "https://www.thehindu.com/news/national/tamil-nadu/work-on-bitumen-road-atop-alleri-hillock-commences-in-vellore/article71869040.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 00:25:31 +0530",
-      "summary": "It will link Varadalampattu and Nelli Marakollai villages",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
-    },
-    {
-      "id": "india-R292dCBhcHBvaW",
-      "title": "Govt appoints Sunil Kumar Singh as CBDT chief",
-      "url": "https://www.thehindu.com/news/national/govt-appoints-sunil-kumar-singh-as-cbdt-chief/article71870123.ece",
-      "source": "The Hindu National",
-      "bucket": "india",
-      "pubDate": "Wed, 30 Dec 2026 00:22:42 +0530",
-      "summary": "Mr. Singh, currently a member of the CBDT, will replace Ravi Agrawal, who retires on December 31",
-      "severity": "info",
-      "regions": [
-        "India"
-      ]
     }
   ],
   "lucknowHeadlines": [
+    {
+      "id": "lucknow-VVAgZ292dCBwbG",
+      "title": "UP govt plans to build biotechnology museum In Lucknow - pharma.economictimes.indiatimes.com",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNd2hrZkdVMWdXWGtoTE16MEpNbnZVYkxyY0ZPNlJBa1U1N2txdTZSY1g4ZWc0Qmd6a3JDQUZ5bTFIdVpHa2ZGTWhiZ2NtMEJ4LWN5U1puQlVNUU9Jak5iTC1jOHplMWg4SEtMeGIta1NMWFNEdGdXX016aUxBZ3RSMDdYdDgwdGxTYkNXUzd2V1dDQlU2b2NBX2JlVlRjalY5WDNWUF9ob3BpcHMyR21DUkpnOGdnbV9rQXcwODdRQXBhSFJ4OXRNeEwyMkxtSlJjUnfSAdcBQVVfeXFMTmlDUE1jM05tWWZBNGQ2ajh5Y3BMRWptRjgxYkZKS1hpdlJKb3BrU1dQdGQ1LU5pbklMZl9tdlphNDJ6MnpaVU5CWEFyRHVNblRMZzRPMEhzcEdKc1VGX3B6dG9jR1V4ZThBdm5pN29DZlVOQm9TLV9ia2ZMeVQtdkhqczRJMXpsaERJdnlRb3hTbDlNMVNqd0lpNk5NTFREajBxcjBsbzlNTTZ1Wm1aREpYUzhuOXVKN21qQmpFTTloZlRBaXlMdXdJNjdiR21UaFEyXy1KcDQ?oc=5",
+      "source": "Uttar Pradesh News",
+      "bucket": "lucknow",
+      "pubDate": "Tue, 29 Dec 2026 22:49:50 GMT",
+      "summary": "UP govt plans to build biotechnology museum In Lucknow &nbsp;&nbsp; pharma.economictimes.indiatimes.com",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
+      "id": "lucknow-TmV3Ym9ybiBGb3",
+      "title": "Newborn Found Abandoned Near University In Lucknow: Cops - NDTV",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNEdGczR1THNOY1dFQTlCbmdqVHFKNTZHUmNtN0xOdS11dDlhYjBGWTZ6dFROWVY3MlBMR191NXlIemktd3hEOFZGS0dlQjhQd2hqaVp0SUVla005UFhYZjdZWkdJbzg2cTdzeVNvQUVlbWhyZkpMQzBMOWRUOG1NMUZnYy1DbXA2RFFrc01NcXU1ZWhtYkw3MGphUEfSAaQBQVVfeXFMTWdpMjgzMkxkNV9CdUJoNkkzR3diMUVQTkMyZjd0RWt3WkgzcTlRZnZvUWJyT1A5NjlOTXI5RGpYY3A2bTdqUWx6ak04UkRuMHJ5MkU0Y2RCRF9vS0lSNnNHLVlyREJRZjdfSFNaWWlZRE9WNWFlOFhERUJxbWJVLTdCZjhnc3h3aDN4MjlKRjJ3OTM3MEY1UGczMU1SdlZ2V0xLRGY?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Tue, 29 Dec 2026 19:16:17 GMT",
+      "summary": "Newborn Found Abandoned Near University In Lucknow: Cops &nbsp;&nbsp; NDTV",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
     {
       "id": "lucknow-THVja25vdyBHcm",
       "title": "Lucknow Grindr Blackmail Case: Four Arrested for Allegedly Trapping 22-Year-Old Man, Demanding 50,000 - Asianet Newsable",
@@ -2253,32 +2304,6 @@
       "bucket": "lucknow",
       "pubDate": "Tue, 29 Dec 2026 17:41:33 GMT",
       "summary": "Lucknow Grindr Blackmail Case: Four Arrested for Allegedly Trapping 22-Year-Old Man, Demanding 50,000 &nbsp;&nbsp; Asianet Newsable",
-      "severity": "medium",
-      "regions": [
-        "Lucknow / UP"
-      ]
-    },
-    {
-      "id": "lucknow-VVAgZ292dCBwbG",
-      "title": "UP govt plans to build biotechnology museum In Lucknow - pharma.economictimes.indiatimes.com",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNd2hrZkdVMWdXWGtoTE16MEpNbnZVYkxyY0ZPNlJBa1U1N2txdTZSY1g4ZWc0Qmd6a3JDQUZ5bTFIdVpHa2ZGTWhiZ2NtMEJ4LWN5U1puQlVNUU9Jak5iTC1jOHplMWg4SEtMeGIta1NMWFNEdGdXX016aUxBZ3RSMDdYdDgwdGxTYkNXUzd2V1dDQlU2b2NBX2JlVlRjalY5WDNWUF9ob3BpcHMyR21DUkpnOGdnbV9rQXcwODdRQXBhSFJ4OXRNeEwyMkxtSlJjUnfSAdcBQVVfeXFMTmlDUE1jM05tWWZBNGQ2ajh5Y3BMRWptRjgxYkZKS1hpdlJKb3BrU1dQdGQ1LU5pbklMZl9tdlphNDJ6MnpaVU5CWEFyRHVNblRMZzRPMEhzcEdKc1VGX3B6dG9jR1V4ZThBdm5pN29DZlVOQm9TLV9ia2ZMeVQtdkhqczRJMXpsaERJdnlRb3hTbDlNMVNqd0lpNk5NTFREajBxcjBsbzlNTTZ1Wm1aREpYUzhuOXVKN21qQmpFTTloZlRBaXlMdXdJNjdiR21UaFEyXy1KcDQ?oc=5",
-      "source": "Uttar Pradesh News",
-      "bucket": "lucknow",
-      "pubDate": "Tue, 29 Dec 2026 09:58:33 GMT",
-      "summary": "UP govt plans to build biotechnology museum In Lucknow &nbsp;&nbsp; pharma.economictimes.indiatimes.com",
-      "severity": "medium",
-      "regions": [
-        "Lucknow / UP"
-      ]
-    },
-    {
-      "id": "lucknow-VVAgQ00gS2FtYW",
-      "title": "UP CM Kamal Yojana 2026: Prayagraj Tops the List, While Lucknow Ranks 17th, Check List of Top 20 Districts - Jagran Josh",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOZFEwZmFNbFFDUDFNbTJVOC1CZTh6SnF3Vl9IRHNZTkdZWFdUcE9taVNjVG1FSTFJM1dNTDQtNzlwMklqdElYb0Z6M3F1M2ZHT3M5RDFON3dxbHV4ZWRpc1kweF9UUTlVSEgwUHF5X3NnUGxoQ2tDU3lOY0VSTFBRR1hsd0tURXFtblZVbDF1U01maDdsY3Y2UVByMl8xc0E0cXhLUjFrX1pFbmdnNDUtblBzVmcwYzMzY1M4dkYzRUsxSThLel80YWpZWDJwVjNaeHVTdVBEckt6Wm1tYldJN25odFY3eWJLSDJSSjBidEdqbWvSAfoBQVVfeXFMTk5WOC1QSXlWdXlweDI5RUFaYUVEU190Z2VsVVBINHJWTHlmUjFGa0xFYWFvUENueHdJWWQwY09UUEt5elVySFFHZnJrSld1NlhOTWlENEF2bHRPc3c0ZHpjeGNMNHFtcUdsd1Q1TGh6S1J4ZnhNMFA4YmNyZEp6cWw0VVdPV0hUMGVYMGFabmd5Q0VaT3pWbldhcjJISVk5bU50cDg3YUpBT2hSX29IMU9NYmNCdXhrT3RMRlA3dlN3a2JyR0RieV9ZVjU0aXJwSngxNWY1dlI2Y1BxOHVaMnlLRkVUX1F4akVkcVFkcjFUbmhVa2cyT2gwdw?oc=5",
-      "source": "Lucknow News",
-      "bucket": "lucknow",
-      "pubDate": "Tue, 29 Dec 2026 07:47:00 GMT",
-      "summary": "UP CM Kamal Yojana 2026: Prayagraj Tops the List, While Lucknow Ranks 17th, Check List of Top 20 Districts &nbsp;&nbsp; Jagran Josh",
       "severity": "medium",
       "regions": [
         "Lucknow / UP"
@@ -2327,6 +2352,19 @@
       ]
     },
     {
+      "id": "lucknow-Q2F0aG9saWMgU2",
+      "title": "Catholic School Vandalized in Lucknow - Catholic Connect",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBkcXJ4bWk5NU55bEdISkJxUzdhRFVRX01YemktZ1kycWVzcFpPNTVOSW9qNmlDcnpTUTJ2UnFmVzU4aDFabWowb0xScXJvWWhhYW1JX2pkQnNJaDlVV1BMRDEyRk9XUkhPUDg2YnlZdnNDTTZqWTcwMg?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Tue, 29 Dec 2026 05:06:20 GMT",
+      "summary": "Catholic School Vandalized in Lucknow &nbsp;&nbsp; Catholic Connect",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP"
+      ]
+    },
+    {
       "id": "lucknow-NCBmbGlnaHRzIG",
       "title": "4 flights cancelled at Lucknow airport due to fog, low visibility - ThePrint",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRWpqVXRlQkt2SEN4R1RFN09xaVo2dzU0R3J1RDFyM3lmT2Y3bzg1SUxYeExSR0w5OGFNUUx4SjVlczdield5T2l1U0JBenh1ZzFKUjQtMFVNNmt3VTd4V3RPVjNTbmdYNFdHR0ZUbDhYbW5CcHo0V2FlbmZJQzl1OGtKb0Utb2syOTVtZVI0d1ZTRVgtTndIdG12enBEdkxU0gGmAUFVX3lxTFA1MnljdWUxdTR2ZVBWWE1jNDJ2VnVOR3BUSjByWHVfWUZIUzdzYTcwbVo1TDU2ZEs2SE5LQmNpenc0VFVJTm14Mkd6djFMN3VQQVF6cGRSRmxtQUJETHdNbk03RV9BRFd6QksxdnJqWGJ3MzlScl9ZczBpVzJUQnR1VHhtUFJXd0paaEtfLTAwVXVobkdQa18wWDFyVjFRT1JlNmlSRmc?oc=5",
@@ -2340,30 +2378,17 @@
       ]
     },
     {
-      "id": "lucknow-UHJlcGFyaW5nIG",
-      "title": "Preparing for MBA interviews? IIM Lucknow alumna says don't ignore these 8 things - India Today",
-      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNUzlmeW9fdzk1X2pMY05JLTFXTXNyNk1jVWl6X3RlTDFQY1ZBdWxUdC1VX0YyRVR4NkRDU3FrM285emhWZzNRZnJoVWxjYUdEZmlabDBYQk5LUVQxMEtyZVJ5amN1S21qQVhSb1gzUk0zOFFvYXJRcFdDNmtOLXo0YnlnZjRJVVlGeXhydUpQak85ajR6VXkxdzM5Z1E2Qk92d0tqTTkzSjNiWlJLd3RpRmlFYjUtRTk1NzY0bTZxTHZJb2I2VUFzUUhzczNSRW9UY3pzYlJwbXVIVzJRbmJMNjVlMnd4QUtJUUd1YVBWVUU5dHE00gH6AUFVX3lxTE1oZlFHVGtaekJyT0Uxc0hpQXpLRXVabGtWVjF1cGJnQl9OQUxoUGtHVnM4bjZxdVNmQ05PU1A5NG9YZjFENXJWYU5BT05XbURiczdyYV91anZHbWVPTEdkaHlyVTEtclpRd0o4ZFI4dEhyemVsS0pjWTBuWDVuOXlkRFhGR0E4QVQ2RXBEUmEwenpBTHlhWndka054NXVHSkNIRUxqT0pQcmgtSmt6SVNIdFRyZm5uX3g1eUR2YXVxX25icVRsLUExcEotb180SEl4OVM4bi12OEtFX0lqOW1JbXhodDN1LThfdVRjTGJyTFlPR3VUT0M5OFE?oc=5",
+      "id": "lucknow-NyBNdXN0LVRyeS",
+      "title": "7 Must-Try Foods When Visiting Lucknow - The Hans India",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUkJ1ZXg3dXlVNWsxV0JnLVFkQlVyWllXcE1SdkxIaFBvSGwyM204dEViMXJNTHh3cTk2LXZsOFNrNUhfYW0wOFdWeTNsSjRRMzhhS0tZS3J6bGNnYXN6eDk2N19pNklxMTQtNWgwMHNnT3EyVGZYVGpxRjBfeUVrRWtoTFpSRmFpSTJNQXUwalZvZDhLaWfSAZYBQVVfeXFMTlJCdWV4N3V5VTVrMVdCZy1RZEJVclpZV3BNUnZMSGhQb0hsMjNtOHRFYjFyTUx4d3E5Ni12bDhTazVIX2FtMDhXVnkzbEo0UTM4YUtLWUtyemxjZ2Fzeng5NjdfaTZJcTE0LTVoMDBzZ09xMlRmWFRqcUYwX3lFa0VraExaUkZhaUkyTUF1MGpWb2Q4S2ln?oc=5",
       "source": "Lucknow News",
       "bucket": "lucknow",
-      "pubDate": "Tue, 29 Dec 2026 04:42:38 GMT",
-      "summary": "Preparing for MBA interviews? IIM Lucknow alumna says don't ignore these 8 things &nbsp;&nbsp; India Today",
+      "pubDate": "Mon, 28 Dec 2026 19:02:11 GMT",
+      "summary": "7 Must-Try Foods When Visiting Lucknow &nbsp;&nbsp; The Hans India",
       "severity": "medium",
       "regions": [
         "Lucknow / UP",
         "India"
-      ]
-    },
-    {
-      "id": "lucknow-R0QgR29lbmthIE",
-      "title": "GD Goenka Lucknow’s ‘Poornata’ Celebrates Excellence Beyond Academics - The Tribune",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaVVIc00wdUdKQkVxSnNtc1BlRHd3WE0zTjN3NF9WZlNnUWJ6bFBDX3RCeDhzVUpXczdVekZ0WjVEb2FFXzczZ1ZnLXByMFpIblBTeF9nTmppN0FsQ1hTOWNja1ItSkctVzgtUFByUVNqckhmckwxZk1PNTl5Q2ZPZUg4bjNSamtqSEMtYktwdHRkVlNuSTFfNl9MZ3hwcmJRM0d4cFZfMnRpak42dHln0gGzAUFVX3lxTE1WSE5HZnRQRDFKVGo0X1lFTkFvcEhfd2xJemJvdG4zeTlUZXB1R2UzREZYVXBrUWNQTl9yb29ZUHNrcFdHY2hMeGZnNFhHbmpUTlVPXzhWWTBldjd6OG9UM1lGV1ZXUmpEZ1IwcWllOEs2VTZhcmhuOTRmalo3Nl9tdmIwRFFxVzdscFBOSHNaR3JxbVhyTmNNLTdCNlAzcE5SZmVidEpkMXc3dFhzd3lNQUpF?oc=5",
-      "source": "Lucknow News",
-      "bucket": "lucknow",
-      "pubDate": "Mon, 28 Dec 2026 11:03:12 GMT",
-      "summary": "GD Goenka Lucknow’s ‘Poornata’ Celebrates Excellence Beyond Academics &nbsp;&nbsp; The Tribune",
-      "severity": "medium",
-      "regions": [
-        "Lucknow / UP"
       ]
     },
     {
@@ -2380,13 +2405,13 @@
       ]
     },
     {
-      "id": "lucknow-Iktub3cgWW91ci",
-      "title": "\"Know Your Hometown\": IIM Lucknow Student Shares MBA Interview Tips - NDTV",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUHFlcWg4WnlFbzdVMUFnUlkzckJibXUycXpKUDFJNWdQQktqTHNDV1lWX0JMQjBEalI1WXE0OGxNYXFGY2hneHhhb1NTSXp4cmV5MmJuRjZSWnZyT2lONElGSU1NUFNEdzh4clllRUM2ZWMwQmFvMWNSUGNKcmhqSWF6N3QtUk1MRVJaVlRJRGROT2JWcHZ6V0dsaU9WU3ZGQ25RblNhVdIBrwFBVV95cUxOR1hDdDNBOEdDWE9ESXpaQkFuN09HVjg0R01qTnZZcWNOMFJqN3d4MG9OLTRXeUJNZkY0ZlpUSXdJeXJLWk9MREFWQUdwSWdicDZhMWdOT05kdjhlaFU4SWhKZHBaT1VZWTN2d2ozM0llLXR2VjFiWGltbklnU2NIWVkyaE1HaEM2ZVdLSWRoX2Vzb3M2VU5JcUFKZ1RNQTdULThDQUUwSDc5VW5PRmZn?oc=5",
+      "id": "lucknow-TmlnYW0gYW5ub3",
+      "title": "Nigam announces 2027 as 50th stage year at Lucknow show - NewsBytes",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQamV0WWM3dVYtZHpRVVBpTDVEcHl1a2JtVjRmTFMtVjE2MDB1M2hOc3NiT3JEclBHaGRlQU5obTBzaEF6Q2tRZk1uUUdsa3dObUVSWmYtUEVYdnJrOUVELVFrMmc4LWlpdGplTGgzOHVXZk94bzc3QXpqQmpDRUdfU2lWNEhhR2UtUFExdUR3NHY4ZWdkcTdsX2p1WW1sTV9LNzZZVFhpUGJPUFJL?oc=5",
       "source": "Lucknow News",
       "bucket": "lucknow",
-      "pubDate": "Mon, 28 Dec 2026 10:35:55 GMT",
-      "summary": "\"Know Your Hometown\": IIM Lucknow Student Shares MBA Interview Tips &nbsp;&nbsp; NDTV",
+      "pubDate": "Mon, 28 Dec 2026 06:43:52 GMT",
+      "summary": "Nigam announces 2027 as 50th stage year at Lucknow show &nbsp;&nbsp; NewsBytes",
       "severity": "medium",
       "regions": [
         "Lucknow / UP"
@@ -2419,6 +2444,20 @@
       ]
     },
     {
+      "id": "lucknow-QXNwaXJpbmcgbW",
+      "title": "Aspiring model ‘pushed to death’ from eighth floor after party in Lucknow - The Indian Express",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSkJIUElvbWM3a3pld1psOWZ1djFTSVpsVjVaQ2NEUDJwLWZGUWhBSnZHbDBSNW94Q2FkanlwYm9fNHlTZ2x0ekdsbV8tZ041S1pka3JaZGY3VE5Xb3duVkgyRjRxTW1sSUxVQ0lVRUpoTmNfakdXQWU3aWpZc3h1VGotZnliVnlaS1l5UXZraEJEdFVKQkYyc2U4Y0poNG1WbEl3UEJkR293OGRXWnItVHgwRmk3NTVaYWN0a0FwWdIBxgFBVV95cUxNUXFXc0MtblU0ZmZrcm1ZTXJSQlpta3VxM09MWnJFWDFmdWxrb1pMRGJpdWxnT2ZIVVhTYjJSdUNKS0Y4UFFVdUhGU1R5NGpCX2lJeHhBaXdINmpYRVVPMG5WWkJqSnRWWkFLaHFmVXJFZkJRSklpTnhvTmhQUTltUzJGckpWYVNTVjkwZE94SkNEdFZfZTlGWkpwdW9ibmw2SkpuV0l5cHVwVGQ5bHRYSklIemx4SVhUVllKNzRJVHVmVG50T2c?oc=5",
+      "source": "Lucknow News",
+      "bucket": "lucknow",
+      "pubDate": "Sun, 27 Dec 2026 22:58:00 GMT",
+      "summary": "Aspiring model ‘pushed to death’ from eighth floor after party in Lucknow &nbsp;&nbsp; The Indian Express",
+      "severity": "medium",
+      "regions": [
+        "Lucknow / UP",
+        "India"
+      ]
+    },
+    {
       "id": "lucknow-VXR0YXIgUHJhZG",
       "title": "Uttar Pradesh’s CM KAMAL applications exceed target by 21% in two weeks, rural women account for 82% - The Times of India",
       "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNUzJDRWFmX2VBT1FzNlNLYW1IckhqVXVaODlXcEF2Y2dOUkx6MF9waW14SWxYM1FNQUd2S3ExNUhYSUx2WnJJTFplMmg1MDJndTQzYlVPM0Q0UjVBX2JfQ01mX1NGNjd1cEZLdXFmN2NTdm5pUHdNOVdHRkQtSkhpQ3RlV3A3R21rMjNUdVRGYkpfU1M4Z1dmVmFFclNGSDBJSDNqZnVKMjM5aEFTUVRKQ183eGV2Mk1xTDJ5V3VoRXFNNjk5eERqbzUwX3dzSVFOaU04VThkNXJSYnF2cHg5d0x5bklJYmNUZk5yNjdGc3hwU0h5azA3a3RZeE1Edmdk0gGGAkFVX3lxTE8wVHA5dTl4M2d5Z3ZNX0lQeHpfUWsxM09aNS0ySGRqaWxLOE9RcmVuRVZGaWY2YWJYUkdhbHpDc0lPU1o5RTNTRzh1UGh2bWdONm1DUVBWNDJCeDR3MjVTbTE4UXZrcWYyeDJxdy1kS1l3LVZBQUJmbjBFZkU3cUNNTW5VOHotenhmTHgyV19pRHVtbzJHWGxfRHp2TElHUFpLVTZNSmJIbC1rRm43Mk14d3BVamtPY3FvUUZuRUZvSGFlNXJoVzVZZkxleUw3T3l0NXg0Z185QWNxR1BuRXJXZWVBUGd3NXE5Y0E4dmt4S0daNWx2VW1iRlhYeVpqUGkzN256Umc?oc=5",
@@ -2433,27 +2472,13 @@
       ]
     },
     {
-      "id": "lucknow-QkpQLCBTYW1han",
-      "title": "BJP, Samajwadi Party announce MLC polls candidates in Uttar Pradesh - The Indian Express",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUWNsMDR3V01xVEk3em9WYXdiaFZiYUhhNWk1V1hvTTk2MlRnY3RId3NjWVRIeUM0OGNGcFNqaU5TT1hsdzVuX2xZU0d1MVl6VkRwc2kwaGpIdjI5RDVtbU5DdHU4ZVFkV19HemlYaXRITHRNMm1oVHkwODZWWTlpQ2xnTnZ5RmRBVWpFd3BodUVPWDViUWZnR3ZUYlVIUGx4VDlxSlVrR1pDUm1xQjZGcG1iejRHUjZGWGZRZDJodTZmRlXSAcoBQVVfeXFMT2RYUlJnUUlTQ3ZNVXVDZ2ptdFlnclNyV2hFS1ZsQ2EyMFYzOFRnYkNWWURhZ0h0all2YlNyRWdlYU44MldYcHdQOVV0R19XUWlhckRqWFNkMFRLNGxSMi1POEVYdEhyLWZuMVJaaDdpaEhvUVoxM0FwcTBIbGpXQ2E0a3BFdnFkejZlTmlJWGZVeGE0bk1kNzVPNURMMktDWGVUZ01zMXZZU2I2ZVNBelZwcndHNW5QOEdpZmdUTjA0T1BJNVBXX0N3dw?oc=5",
-      "source": "Uttar Pradesh News",
+      "id": "lucknow-TW9kZWwgQXJuYX",
+      "title": "Model Arnav’s death probe in Lucknow: No signs of accidental fall, postmortem reveals 11 antemortem injuries | Hindustan Times - Hindustan Times",
+      "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQOWY5NEdEWGE0bklHX0piNnd3QWJiN1FfWkd1eHhtR1NxM0l6Wm55MWRuVVByaThLcGVLOFRmdi04ZE82XzJVM3Y0aDBJdTdBVlZSUzItUU80WWl3TWNHeE50RTNRR3RaNjk3Und2QzBQVk0yZlg1NTRmaEpwRTJPTkVPdWpXWU0tZnRpdWd6RUkteENaXzQzMmVMYTV0MUJwT2pCR2VSUlpRenVMeE5rR0Mwd1ptUkt6azExQzVWbnB5b3hHbFN6NXIwUk0wV2JlWmh5eGhDOURZZ3BlVV9GVWt0SHNNNjBfbmZrUUQwTVdDWWk3RGZiZXh4STU0Qm5nV0l0VWhaTUlMZ9IBjwJBVV95cUxPT3pSMnJaNEQ0dVBoMTF5R21kSmtJemhiNlM2dl8yQ2xGSExGdGdyN005R1dfbkZqMFI5d1NHd2xHSGhMcDBwTVQwX2JzN3NfTXMtNm01WWVKdVZ1bXlhcm41ckNOYnVaVE1JZDFoX2ZxTDZKelhYMVo1XzIza0p3UFlwaVJoSjhmQmJTQ0p5cnpiX0lmbzBtRGNQVVZIX3JTM2E1Yll1Q3pLckxXU1VLVVhvOHJoUkhCTzVNWGtIQXZYS1B4N1poRHhWTmxfS3pHRG9xSm05V1A2c004SW8zVmxJMC1KU25QbzlQOFNSazJSOHVOZFpCWE9oRHlseHFTX2ZaRzh6eVVPSmxmcVA0?oc=5",
+      "source": "Lucknow News",
       "bucket": "lucknow",
-      "pubDate": "Sat, 26 Dec 2026 23:25:50 GMT",
-      "summary": "BJP, Samajwadi Party announce MLC polls candidates in Uttar Pradesh &nbsp;&nbsp; The Indian Express",
-      "severity": "medium",
-      "regions": [
-        "Lucknow / UP",
-        "India"
-      ]
-    },
-    {
-      "id": "lucknow-VXR0YXIgUHJhZG",
-      "title": "Uttar Pradesh to Become Global GCC Hub: Yogi Government Plans New Policy, Noida and Lucknow in Focus - Dynamite News",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQendqX0pnM0UxUVpQUG90bjdNN0tqV1EtN0lJQnp4eWxZbVpfOGc3SlVBRkNENnNqSDJKcHZzWnJxZGJkY1dkWjV5ZXlXY1plNmZhdW5ORTlrM3hPdGx2T3l0ZzIyRFpRWlFqMWtNRXdKbWJfbDJQRHowM0RMSklHSjJpTFRmZDZrSllSMm1vZFJJRk00NmhXamY0M3JwLXBaamZMd0VBNldJa3gtUXM1cXVudHQ1d2duNHUxeXZncEd4cXRzOTdWVlVRRmlIcklxRTEwWWVpNVjSAd4BQVVfeXFMTkJyMTFBQnI5MTMwcFV5bjM5WHo0ekx6OVBSb3VNRUpvV3lrWDVvRk9TeXBuM0x3Qk5mSUVUd0JsR0I5SlcwZnBjbDJIR0JaRUdsclFfbWMwblVGYkhOSnY5aXlGN0RpRHl4bS1Od0Y2ZUE1ZHBOdWpVYmlQTUFUMDNvcmpHRjd4TFdlSEtJZ014Y05pNHppY0dsVnFMdjRib0RzTXcxeFhJUUdubTJsRURyRFRXWnl4M1VIRmdLTm9WQmpSN1E5OE5BOEgtN2ZEVWUtd2c0dmttUl8tM0JB?oc=5",
-      "source": "Uttar Pradesh News",
-      "bucket": "lucknow",
-      "pubDate": "Wed, 23 Dec 2026 09:32:50 GMT",
-      "summary": "Uttar Pradesh to Become Global GCC Hub: Yogi Government Plans New Policy, Noida and Lucknow in Focus &nbsp;&nbsp; Dynamite News",
+      "pubDate": "Sun, 27 Dec 2026 14:26:13 GMT",
+      "summary": "Model Arnav’s death probe in Lucknow: No signs of accidental fall, postmortem reveals 11 antemortem injuries | Hindustan Times &nbsp;&nbsp; Hindustan Times",
       "severity": "medium",
       "regions": [
         "Lucknow / UP"
@@ -2461,6 +2486,15 @@
     }
   ],
   "aiStories": [
+    {
+      "id": "51102137",
+      "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+      "url": "https://github.com/colombo-77/trapman",
+      "points": 57,
+      "comments": 4,
+      "createdAt": "2026-12-29T11:30:35Z",
+      "author": "champike"
+    },
     {
       "id": "50891739",
       "title": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
@@ -2541,22 +2575,19 @@
       "comments": 22,
       "createdAt": "2026-10-13T15:41:00Z",
       "author": "ericmags"
-    },
-    {
-      "id": "49877515",
-      "title": "Show HN: OpenAPPA – open-source deterministic guardrails that don't break agents",
-      "url": "https://www.openappa.com/",
-      "points": 25,
-      "comments": 12,
-      "createdAt": "2026-09-28T13:20:44Z",
-      "author": "motakuk"
     }
   ],
   "aiHeadlines": [
     {
+      "title": "Google Gemini AI security breach: Hacker steals code from two models using employee credentials - BusinessLine",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaG5KU2FQWmJxTzFhbGh6MWZWaVZuTlBGV1VUVVZ4RVZWMWNGc1RDV3JQM0UxSVB6RDRxUlEyRjRyUUdoZWMwOEJ2NW5hU0xvQmVndWpsemlFNnFQQTFMY2pENnFzTFhRM3JnTUFCaUVZLVpqWDI4QXhQMDFWLXNBT0ZTNmdQemdOdnlIc3RHM2ZYcHFKMkdja2Q0TmJDNFlSU1ZYWV9RcGdOMngtS3JreWhMckNLY3NXWGd3aVpaeEtmLVI0Rk9N0gHOAUFVX3lxTE5RaGxyMjBnUDZnVmpULWN1TzBXU3BDdGdTczViS1pyMWJXa2FtWk9HcjFTWDl5X3dfblVucy01R0lRQm92RHd4RTVqLXY1M211Z2JTRVR3WFhOb3kyWE9rd29RTTN5UHNtaHN4N0lEWmxUM3VRUnFjcXZhM0ZpQk1iNFB1eDFkRFdUcjFTMjViLXVzMUwtakdTYUR2dnBkVmp0WW5DNUVPVExJaFdNSXcxTW1pZXVLZGpwS2lzbWdMQWk5QjRFdWpnbGpRSF9n?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 23:25:30 GMT",
+      "source": "Google News AI Industry"
+    },
+    {
       "title": "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 18:53:10 GMT",
+      "pubDate": "Tue, 29 Dec 2026 22:13:28 GMT",
       "source": "Google News AI Industry"
     },
     {
@@ -2566,34 +2597,28 @@
       "source": "Google News AI Industry"
     },
     {
-      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
-      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-      "pubDate": "Sun, 27 Dec 2026 22:15:00 +0000",
-      "source": "TechCrunch AI"
-    },
-    {
       "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
       "pubDate": "2026-12-28T10:13:10-05:00",
       "source": "The Verge AI"
     },
     {
-      "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
-      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
-      "pubDate": "Tue, 29 Dec 2026 20:15:00 +0000",
+      "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+      "pubDate": "Wed, 30 Dec 2026 00:02:26 +0000",
       "source": "TechCrunch AI"
     },
     {
-      "title": "Google's Gemini AI models hit by cyberattack, versions of code stolen - Rediff.com",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNjNqRnJnak5hMThJWTJZbmhVUWdacWl4bW5wSFZYdXRiVGxGRS04UTlZY2EwaHlFVG96Mm9HZmVjRHpOcG5hWEo0d2ZxQ1AzYXB5OUt4SkctTGNRMVBkdUhLYmdNMVNFYWpyTmk3dVF0dWRKNWs3N3pCMDQ2ejhwaHktcFZkdDFPcmZlQmpWT3RFdERFQzRWcWpIOGxVbzhEcGpaYTJFdGpROXBWV2RFMGRRN3M5UdIBuAFBVV95cUxQVGhaTzIxeG54UGRZcWdVY3ZveEYzOW5wS1B6cnVYRXdlNlplVDFxWVNwMVVCTTVuZnVWYjh0MlNISGFTSFk2eXB2UnBlSTVCMmJTS0NCQ25KSDczUzZST3dwdGx4M0RreTJQV1BMbzg5bmZjLTExNEs1TUNDMmFtU25aZmVMdE9SVERGb0t1dmRrQkJFekp0b0V2UTllX1ZZX0tSQTYyZUw5bTN0ZF9UdVpsMEVJejEy?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 19:59:47 GMT",
-      "source": "Google News AI Industry"
+      "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+      "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+      "pubDate": "Tue, 29 Dec 2026 23:23:56 +0000",
+      "source": "TechCrunch AI"
     }
   ],
   "btcUsd": {
-    "price": 48081,
-    "change24hPct": -1.1,
-    "updatedAt": "2026-12-29T22:05:06.050Z"
+    "price": 48134,
+    "change24hPct": -1.71,
+    "updatedAt": "2026-12-30T01:27:07.129Z"
   },
   "skyToday": {
     "dateIso": "2026-12-30",
@@ -2617,7 +2642,7 @@
     {
       "id": "AUTO-LKO-WX-2026-12-31",
       "domain": "Lucknow & UP",
-      "prediction": "Lucknow winter chill/morning mist continues on 2026-12-31 (low ~8.5°C, US AQI ~179).",
+      "prediction": "Lucknow winter chill/morning mist continues on 2026-12-31 (low ~8.7°C, US AQI ~174).",
       "chancePct": 84,
       "resolvesOn": "2026-12-31",
       "basis": "Open-Meteo live Lucknow forecast (26.85°N, 80.95°E).",
@@ -2626,19 +2651,19 @@
     {
       "id": "AUTO-LKO-NEWS-2026-12-31",
       "domain": "Lucknow & UP",
-      "prediction": "Local UP/Lucknow coverage tracks follow-ups on \"Lucknow Grindr Blackmail Case: Four Arrested for Allegedly Trapping 22-Year-Old Ma\".",
+      "prediction": "Local UP/Lucknow coverage tracks follow-ups on \"UP govt plans to build biotechnology museum In Lucknow - pharma.economictimes.indi\".",
       "chancePct": 68,
       "resolvesOn": "2026-12-31",
-      "basis": "Top signal from Lucknow News.",
+      "basis": "Top signal from Uttar Pradesh News.",
       "criteria": "Follow-up story appears in Lucknow RSS feed within 24–48h."
     },
     {
       "id": "AUTO-GEO-2026-12-31",
       "domain": "Global / Geopolitics",
-      "prediction": "Escalation/diplomatic fallout continues around \"Could Havana invoke Cuba’s ‘War of the Whole People’ doctrine?\" over the next 24–48h.",
+      "prediction": "Escalation/diplomatic fallout continues around \"US defends attack on Cuba after fierce criticism from China and Russia at emergency UN\" over the next 24–48h.",
       "chancePct": 82,
       "resolvesOn": "2026-12-31",
-      "basis": "Flagged HIGH by Al Jazeera (Cuba).",
+      "basis": "Flagged HIGH by BBC World (Cuba, Ukraine / Russia, China / US).",
       "criteria": "Continued front-page updates across BBC/Guardian/Al Jazeera."
     },
     {
@@ -2653,7 +2678,7 @@
     {
       "id": "AUTO-IN-2026-12-31",
       "domain": "India",
-      "prediction": "India national/policy cycle keeps focus on \"U.S. attack on Cuba LIVE updates: Top U.S., Cuban diplomats spar over airstrikes at \" alongside 1 Jan rule readiness.",
+      "prediction": "India national/policy cycle keeps focus on \"U.S. strikes Cuba: From India to France, how the world has reacted to American attac\" alongside 1 Jan rule readiness.",
       "chancePct": 71,
       "resolvesOn": "2026-12-31",
       "basis": "Lead item from Google News India.",
@@ -2662,7 +2687,7 @@
     {
       "id": "AUTO-AI-2026-12-31",
       "domain": "AI & Models",
-      "prediction": "AI industry discourse keeps momentum around \"Google says hacker stole code of two Gemini AI models in data breach - Reuters\" & multi-agent tooling.",
+      "prediction": "AI industry discourse keeps momentum around \"Google Gemini AI security breach: Hacker steals code from two models using emplo\" & multi-agent tooling.",
       "chancePct": 72,
       "resolvesOn": "2026-12-31",
       "basis": "Top AI item from Google News AI Industry.",
@@ -2697,6 +2722,30 @@
     }
   ],
   "missedEvents": [
+    {
+      "id": "CATCH-global-WmVsZW5za3l5IH",
+      "detectedAt": "2026-12-30T01:27:07.129Z",
+      "title": "Zelenskyy warns Russia planning significant New Year’s Eve missile attack",
+      "domain": "Ukraine / Russia",
+      "url": "https://www.aljazeera.com/news/2026/12/29/zelenskyy-warns-russia-planning-massive-new-years-eve-missile-strike?traffic_source=rss",
+      "source": "Al Jazeera",
+      "reason": "Detected as high-severity breaking event outside previous cycle forecasts; auto-added for follow-up coverage.",
+      "followUpPrediction": "Follow-up reporting, official statements, or operational impact on (zelenskyy, warns, russia, planning, significant) persists over the next 24–48h.",
+      "followUpChancePct": 72,
+      "resolvesOn": "2026-12-31"
+    },
+    {
+      "id": "CATCH-global-SXJhbiB3YXIgbG",
+      "detectedAt": "2026-12-30T01:27:07.129Z",
+      "title": "Iran war live: Trump says Tehran ‘desperate’ for deal; Yemen fighting rages",
+      "domain": "Gulf / Iran",
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
+      "source": "Al Jazeera",
+      "reason": "Detected as high-severity breaking event outside previous cycle forecasts; auto-added for follow-up coverage.",
+      "followUpPrediction": "Follow-up reporting, official statements, or operational impact on (iran, trump, tehran, desperate, deal) persists over the next 24–48h.",
+      "followUpChancePct": 72,
+      "resolvesOn": "2026-12-31"
+    },
     {
       "id": "CATCH-ai-R29vZ2xlIHNheX",
       "detectedAt": "2026-12-29T22:05:06.050Z",
@@ -2905,16 +2954,16 @@
   "history": [
     {
       "dateIst": "2026-12-30",
-      "updatedAt": "2026-12-29T22:05:06.050Z",
+      "updatedAt": "2026-12-30T01:27:07.129Z",
       "maxKp": 3.67,
       "aiCount": 28,
       "alertCount": 16,
       "newsCount": 100,
       "nakshatra": "Uttara Phalguni",
       "tithi": "Krishna Paksha Saptami",
-      "lucknowTempC": 14.5,
-      "lucknowAqi": 179,
-      "btcPrice": 48081
+      "lucknowTempC": 13.1,
+      "lucknowAqi": 174,
+      "btcPrice": 48134
     },
     {
       "dateIst": "2026-12-29",
