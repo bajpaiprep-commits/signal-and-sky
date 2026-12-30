@@ -11,12 +11,15 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import type { EphemerisReport } from '../lib/ephemeris';
-import type { DailyRefreshSnapshot } from '../lib/liveSignals';
+import type { DailyRefreshSnapshot, NewsItem } from '../lib/liveSignals';
 import { buildReconScene, type BuiltScene3D } from '../lib/reconScenes3d';
 
 interface JarvisReconstructionViewProps {
   snapshot: DailyRefreshSnapshot | null;
   ephemeris: EphemerisReport;
+  onOpenDossier: (id: 'lucknow' | 'cuba' | 'gemini' | 'india') => void;
+  onOpenNews: (item: NewsItem) => void;
+  onSearchGlobal: (q: string) => void;
 }
 
 interface ReconCaseMeta {
@@ -34,7 +37,7 @@ interface ReconCaseMeta {
 const DEFAULT_CAM_POS = new THREE.Vector3(16, 12.5, 19);
 const DEFAULT_TARGET = new THREE.Vector3(0, 2.2, 0);
 
-export function JarvisReconstructionView({ snapshot, ephemeris }: JarvisReconstructionViewProps) {
+export function JarvisReconstructionView({ snapshot, ephemeris, onOpenDossier, onOpenNews, onSearchGlobal }: JarvisReconstructionViewProps) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [autoOrbit, setAutoOrbit] = useState(true);
@@ -65,44 +68,44 @@ export function JarvisReconstructionView({ snapshot, ephemeris }: JarvisReconstr
     timeline: 0.35,
   });
 
-  const lkoTemp = snapshot?.lucknowWeather?.tempC ?? 12.9;
+  const lkoTemp = snapshot?.lucknowWeather?.tempC ?? 11.8;
   const lkoLow = snapshot?.lucknowWeather?.daily?.[2]?.minC ?? snapshot?.lucknowWeather?.daily?.[1]?.minC ?? 8.9;
   const lkoAqi = snapshot?.lucknowAqi?.usAqi ?? 157;
-  const lkoPm25 = snapshot?.lucknowAqi?.pm25 ?? 55.5;
-  const lkoRh = snapshot?.lucknowWeather?.humidityPct ?? 82;
+  const lkoPm25 = snapshot?.lucknowAqi?.pm25 ?? 63.3;
+  const lkoRh = snapshot?.lucknowWeather?.humidityPct ?? 84;
   const maxKp = snapshot?.maxKp ?? 4.33;
 
   const cases: ReconCaseMeta[] = useMemo(
     () => [
       {
         id: 'lucknow',
-        tab: '01 · Lucknow Inversion',
-        code: 'CASE FILE · LKO-INV-2026',
+        tab: '01 · Lucknow Clean 3D',
+        code: 'CASE FILE · LKO-CITY-2026',
         conf: '87%',
-        title: 'Lucknow Thermal & AQI Inversion Dome',
-        summary: `Full 3D model of Gomti River, arched bridges, domed heritage palace, Hazratganj/Gomti Nagar skyline & Amausi (LKO) ATC tower under PM2.5 (${lkoPm25}) inversion (${lkoTemp}°C → ${lkoLow}°C).`,
+        title: 'Lucknow 3D City Model (Clean View)',
+        summary: `Clean architectural model of Gomti River, bridges, Bara Imambara / Vidhan Sabha, Charbagh Rail Hub, Hazratganj/Gomti Nagar skyline & Amausi (LKO) airport (PM2.5 ${lkoPm25}, ${lkoTemp}°C → ${lkoLow}°C).`,
         stats: [['TEMP NOW', `${lkoTemp}°C`], ['LOW 1 JAN', `${lkoLow}°C`], ['US AQI', `${lkoAqi}`], ['HUMIDITY', `${lkoRh}%`]],
         evidence: [
-          { tag: 'OPEN-METEO', cls: 'cyan', text: 'Live Lucknow sensor (26.85°N, 80.95°E): 0% rain, cool dawn.' },
-          { tag: 'THERMAL', cls: 'thermal', text: 'Ground cooling traps PM2.5 dome over Amausi & Charbagh.' },
+          { tag: 'OPEN-METEO', cls: 'cyan', text: 'Live Lucknow sensor (26.85°N, 80.95°E): 7-day forecast active.' },
+          { tag: 'CLEAN 3D', cls: 'amber', text: 'Yellow dome overlay removed — toggle MIST below if desired.' },
           { tag: 'PANCHANG', cls: 'amber', text: `${ephemeris.panchang.paksha} ${ephemeris.panchang.tithiName} · ${ephemeris.panchang.nakshatra}` },
         ],
-        action: 'Use +/- or mouse wheel to zoom right into Amausi ATC or Hazratganj skyline. Right-drag to pan.',
+        action: 'Click "Read Full Brief & Sources" below for Lucknow tenders, rules, cards, passes, flights & live Google search.',
       },
       {
         id: 'cuba',
-        tab: '02 · Cuba Strike & UNSC',
-        code: 'CASE FILE · HAV-STRIKE-1228',
+        tab: '02 · USA ↔ Cuba Strike',
+        code: 'CASE FILE · USA-CUBA-1228',
         conf: '76%',
-        title: 'Havana Harbor Precision Strike & UN Fallout',
-        summary: '3D naval harbor model with piers, moored vessels, fuel storage tanks, lattice gantry cranes, incoming strike vectors & expanding thermal blast rings.',
-        stats: [['STRIKE', '28 DEC'], ['AIRSPACE', 'REROUTE'], ['TAIL RISK', '24%'], ['UNSC', 'ACTIVE']],
+        title: 'USA (Florida) → Havana Harbor Strike Theater',
+        summary: 'Full geographic 3D theater showing Florida coast, Miami/Homestead, Key West (90 mi north), offshore U.S. Carrier Group, Straits of Florida & the ENTIRE island of Cuba (Havana Harbor, Santiago, Guantánamo).',
+        stats: [['STRIKE', '28 DEC'], ['THEATER', 'USA–CUBA'], ['TAIL RISK', '24%'], ['UNSC', 'ACTIVE']],
         evidence: [
-          { tag: 'VERIFIED', cls: 'thermal', text: 'Guardian & Al Jazeera (30 Dec): Cuba vows defiance; Germany questions legality.' },
-          { tag: 'VECTOR', cls: 'cyan', text: 'FAA airspace pause & rerouted Atlantic corridors persist.' },
+          { tag: 'VERIFIED', cls: 'thermal', text: '28 Dec U.S. airstrikes hit Havana Harbor naval/shipyard sites.' },
+          { tag: 'VECTOR', cls: 'cyan', text: 'Schematic strike arcs from Key West / Carrier Group + UNSC arc north.' },
           { tag: 'FORECAST', cls: 'amber', text: '58% standoff · 18% CARICOM mediation · 24% secondary escalation.' },
         ],
-        action: 'Zoom into the piers & gantry cranes or switch to Top view to inspect blast ring geometry.',
+        action: 'Zoom out to see Florida + full Cuba together, or click "Read Full Brief & Sources" for verified reporting.',
       },
       {
         id: 'gemini',
@@ -182,7 +185,7 @@ export function JarvisReconstructionView({ snapshot, ephemeris }: JarvisReconstr
     controls.zoomSpeed = 1.1;
     controls.enablePan = true;
     controls.minDistance = 7.5;
-    controls.maxDistance = 54;
+    controls.maxDistance = 68;
     controls.maxPolarAngle = Math.PI * 0.49;
     controls.autoRotate = flagsRef.current.autoOrbit;
     controls.autoRotateSpeed = 0.85;
@@ -310,6 +313,11 @@ export function JarvisReconstructionView({ snapshot, ephemeris }: JarvisReconstr
     const built = buildReconScene(c.id, { lkoTemp, lkoAqi, maxKp });
     builtRef.current = built;
     scene.add(built.group);
+    if (built.recommendedCam && cameraRef.current && controlsRef.current) {
+      cameraRef.current.position.set(...built.recommendedCam.pos);
+      controlsRef.current.target.set(...built.recommendedCam.target);
+      controlsRef.current.update();
+    }
   }, [activeIdx, cases, lkoTemp, lkoAqi, maxKp]);
 
   const zoomBy = (factor: number) => {
@@ -317,7 +325,7 @@ export function JarvisReconstructionView({ snapshot, ephemeris }: JarvisReconstr
     const controls = controlsRef.current;
     if (!camera || !controls) return;
     const dir = camera.position.clone().sub(controls.target);
-    const nextLen = Math.max(7.5, Math.min(54, dir.length() * factor));
+    const nextLen = Math.max(7.5, Math.min(68, dir.length() * factor));
     dir.setLength(nextLen);
     camera.position.copy(controls.target).add(dir);
     controls.update();
@@ -327,10 +335,18 @@ export function JarvisReconstructionView({ snapshot, ephemeris }: JarvisReconstr
     const camera = cameraRef.current;
     const controls = controlsRef.current;
     if (!camera || !controls) return;
-    controls.target.copy(DEFAULT_TARGET);
-    if (preset === 'iso') camera.position.copy(DEFAULT_CAM_POS);
-    if (preset === 'top') camera.position.set(0.1, 32, 0.1);
-    if (preset === 'side') camera.position.set(28, 4.5, 0.1);
+    const rec = builtRef.current?.recommendedCam;
+    if (rec) {
+      controls.target.set(rec.target[0], rec.target[1], rec.target[2]);
+    } else {
+      controls.target.copy(DEFAULT_TARGET);
+    }
+    if (preset === 'iso') {
+      if (rec) camera.position.set(rec.pos[0], rec.pos[1], rec.pos[2]);
+      else camera.position.copy(DEFAULT_CAM_POS);
+    }
+    if (preset === 'top') camera.position.set(0.1, 38, 0.1);
+    if (preset === 'side') camera.position.set(32, 5.5, 0.1);
     controls.update();
   };
 
@@ -461,8 +477,26 @@ export function JarvisReconstructionView({ snapshot, ephemeris }: JarvisReconstr
             </div>
           </div>
           <div className="jr-panel">
-            <div className="jr-phead mono" style={{ color: '#ff8a5c' }}><span>DIRECTIVE</span></div>
-            <p style={{ fontSize: '0.8rem', color: '#f5f5f4' }}>{current.action}</p>
+            <div className="jr-phead mono" style={{ color: '#ff8a5c' }}><span>DIRECTIVE &amp; SOURCES</span></div>
+            <p style={{ fontSize: '0.8rem', color: '#f5f5f4', marginBottom: '0.6rem' }}>{current.action}</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+              <button
+                type="button"
+                className="jr-play-btn mono"
+                style={{ width: '100%', padding: '0.46rem 0.65rem' }}
+                onClick={() => onOpenDossier(current.id)}
+              >
+                READ FULL BRIEF &amp; SOURCES ↗
+              </button>
+              <button
+                type="button"
+                className="jr-case-btn mono"
+                style={{ width: '100%' }}
+                onClick={() => onSearchGlobal(current.title)}
+              >
+                SEARCH LIVE NEWS &amp; GOOGLE
+              </button>
+            </div>
           </div>
         </aside>
       </div>
@@ -549,12 +583,11 @@ export function JarvisReconstructionView({ snapshot, ephemeris }: JarvisReconstr
                   return !q || `${n.title} ${n.source} ${n.regions.join(' ')}`.toLowerCase().includes(q);
                 })
                 .map((n) => (
-                  <a
+                  <article
                     key={n.id}
-                    href={n.url}
-                    target="_blank"
-                    rel="noreferrer"
                     className={`jr-intel-card ${n.severity === 'high' ? 'high' : ''}`}
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => onOpenNews(n)}
                   >
                     <div className="card-meta mono" style={{ fontSize: '0.67rem' }}>
                       <span style={{ color: n.severity === 'high' ? '#ff8a5c' : '#fde68a' }}>
@@ -565,10 +598,11 @@ export function JarvisReconstructionView({ snapshot, ephemeris }: JarvisReconstr
                     <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#fafaf9', lineHeight: 1.35 }}>
                       {n.title}
                     </div>
-                    <div className="mono" style={{ fontSize: '0.66rem', color: '#a8a29e', marginTop: 'auto' }}>
-                      {n.pubDate ? n.pubDate.slice(0, 22) : 'Recent'}
+                    <div className="mono" style={{ fontSize: '0.66rem', color: '#fbbf24', marginTop: 'auto', display: 'flex', justifyContent: 'space-between' }}>
+                      <span style={{ color: '#a8a29e' }}>{n.pubDate ? n.pubDate.slice(0, 16) : 'Recent'}</span>
+                      <span>Read more ↗</span>
                     </div>
-                  </a>
+                  </article>
                 ))}
         </div>
       </section>

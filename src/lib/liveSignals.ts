@@ -22,6 +22,17 @@ export interface AiHeadline {
   source?: string;
 }
 
+export type LucknowCategory =
+  | 'infra'
+  | 'tenders'
+  | 'rules'
+  | 'cards'
+  | 'vip'
+  | 'transit'
+  | 'weather'
+  | 'health_edu'
+  | 'general';
+
 export interface NewsItem {
   id: string;
   title: string;
@@ -32,6 +43,7 @@ export interface NewsItem {
   summary: string;
   severity: 'high' | 'medium' | 'info';
   regions: string[];
+  lkoCategory?: LucknowCategory;
 }
 
 export interface LucknowWeather {
@@ -73,6 +85,13 @@ export interface MissedEventItem {
   resolvesOn: string;
 }
 
+export interface ForecastFactors {
+  science: number;
+  ml: number;
+  astronomy: number;
+  astrology: number;
+}
+
 export interface AutoForecastItem {
   id: string;
   domain: string;
@@ -83,6 +102,8 @@ export interface AutoForecastItem {
   criteria: string;
   sourceUrl?: string;
   severity?: 'high' | 'medium' | 'info';
+  horizon?: '1d' | '7d' | '30d' | '1y';
+  factors?: ForecastFactors;
 }
 
 export interface DailyRefreshSnapshot {

@@ -24,6 +24,24 @@ const REGION_RULES = [
   { tag: 'Climate / Energy', re: /\b(cyclone|hurricane|typhoon|flood|drought|heatwave|cold wave|wildfire|earthquake|tsunami|oil|crude|opec|lng|climate|emissions|solar power)\b/i },
 ];
 
+const LKO_CAT_RULES = [
+  { cat: 'tenders', re: /\b(tender|e-tender|auction|contract|bid|dpr|budget|allotment|rfp|procure|sanction|crore project|lda plot)\b/i },
+  { cat: 'infra', re: /\b(road|flyover|bridge|expressway|metro|building|construction|highway|widening|corridor|smart city|lda|lmc|nagar nigam|housing|township|sewer|water pipeline|renovation|underpass|overbridge)\b/i },
+  { cat: 'rules', re: /\b(traffic|challan|rto|vehicle|car|cars|ev|helmet|rule|rules|regulation|fine|ban|no-parking|diversion|speed limit|registration|license|licence|permit|noise|curfew|section 144|order)\b/i },
+  { cat: 'cards', re: /\b(card|cards|pass|passes|ration|ayushman|aadhaar|smart card|metro card|parking pass|voter|pan|pension|scheme|subsidy|portal|camp|kiosk|certificate|wallet)\b/i },
+  { cat: 'vip', re: /\b(vip|vvip|yogi|chief minister|cm |governor|minister|pm modi|rally|convoy|visit|security|protocol|barricade|route diversion|vidhan sabha|secretariat|raj bhavan)\b/i },
+  { cat: 'transit', re: /\b(airport|amausi|ccs|flight|flights|indigo|air india|fog|train|trains|charbagh|gomti nagar station|railway|vande bharat|delay|cancelled|bus|upsrtc)\b/i },
+  { cat: 'weather', re: /\b(weather|aqi|pm2\.5|pollution|smog|cold wave|fog|heatwave|rain|storm|temperature|imd|alert|visibility)\b/i },
+  { cat: 'health_edu', re: /\b(kgmu|sgpgi|hospital|clinic|doctor|dengue|health|flu|school|college|university|aktu|lu |exam|admission|job|recruitment|startup|biotech|it city|campus)\b/i },
+];
+
+function classifyLkoCategory(text) {
+  for (const r of LKO_CAT_RULES) {
+    if (r.re.test(text)) return r.cat;
+  }
+  return 'general';
+}
+
 const norm = (d) => ((d % 360) + 360) % 360;
 const getIstIso = (offsetDays = 0) => {
   const dt = new Date(Date.now() + offsetDays * 86400000);
@@ -91,7 +109,7 @@ function parseFeed(xml, source, bucket, max = 10) {
       (block.match(/<description[^>]*>([\s\S]*?)<\/description>/i) ||
         block.match(/<summary[^>]*>([\s\S]*?)<\/summary>/i) ||
         [])[1] || '',
-    ).slice(0, 220);
+    ).slice(0, 320);
 
     if (!title || !url) continue;
     const textForTag = `${title} ${summary}`;
@@ -108,6 +126,7 @@ function parseFeed(xml, source, bucket, max = 10) {
       summary,
       severity,
       regions: regions.length ? regions : [bucket === 'global' ? 'Global' : bucket === 'india' ? 'India' : bucket === 'lucknow' ? 'Lucknow / UP' : 'AI Industry'],
+      ...(bucket === 'lucknow' ? { lkoCategory: classifyLkoCategory(textForTag) } : {}),
     });
   }
   return items;
@@ -207,11 +226,15 @@ async function main() {
     { key: 'toi_india', name: 'Times of India', bucket: 'india', max: 20, url: 'https://timesofindia.indiatimes.com/rssfeedstopstories.cms' },
     { key: 'ndtv_india', name: 'NDTV India', bucket: 'india', max: 20, url: 'https://feeds.feedburner.com/ndtvnews-india-news' },
     { key: 'gnews_india_tech', name: 'GNews India Policy/RBI', bucket: 'india', max: 20, url: 'https://news.google.com/rss/search?q=RBI+OR+UPI+OR+MeitY+OR+TRAI+OR+CERT-In+OR+ISRO+OR+India+AI+OR+SIM+binding&hl=en-IN&gl=IN&ceid=IN:en' },
-    // Lucknow & Uttar Pradesh
-    { key: 'gnews_lucknow', name: 'Lucknow News', bucket: 'lucknow', max: 25, url: 'https://news.google.com/rss/search?q=Lucknow&hl=en-IN&gl=IN&ceid=IN:en' },
-    { key: 'gnews_up', name: 'Uttar Pradesh Policy/Wx', bucket: 'lucknow', max: 22, url: 'https://news.google.com/rss/search?q=%22Uttar+Pradesh%22+weather+OR+AQI+OR+fog+OR+alert+OR+policy+OR+metro+OR+airport&hl=en-IN&gl=IN&ceid=IN:en' },
-    { key: 'gnews_lko_biz', name: 'Lucknow Biz/Tech/Infra', bucket: 'lucknow', max: 18, url: 'https://news.google.com/rss/search?q=Lucknow+airport+OR+IndiGo+OR+startup+OR+IT+OR+biotech+OR+expressway+OR+rail&hl=en-IN&gl=IN&ceid=IN:en' },
-    { key: 'gnews_up_break', name: 'UP Breaking Alerts', bucket: 'lucknow', max: 18, url: 'https://news.google.com/rss/search?q=%22Uttar+Pradesh%22+OR+Kanpur+OR+Varanasi+OR+Ayodhya+OR+Noida+breaking+OR+alert&hl=en-IN&gl=IN&ceid=IN:en' },
+    // Lucknow & Uttar Pradesh (HYPER-LOCAL — nothing missed!)
+    { key: 'gnews_lucknow', name: 'Lucknow All News', bucket: 'lucknow', max: 30, url: 'https://news.google.com/rss/search?q=Lucknow&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_lko_infra', name: 'Lucknow Roads & Infra', bucket: 'lucknow', max: 20, url: 'https://news.google.com/rss/search?q=Lucknow+(road+OR+flyover+OR+bridge+OR+metro+OR+building+OR+LDA+OR+%22Nagar+Nigam%22+OR+expressway)&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_lko_tenders', name: 'Lucknow Tenders & Contracts', bucket: 'lucknow', max: 18, url: 'https://news.google.com/rss/search?q=Lucknow+(tender+OR+auction+OR+contract+OR+DPR+OR+allotment+OR+budget+OR+project+OR+sanction)&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_lko_rules', name: 'Lucknow Traffic, Cars & Rules', bucket: 'lucknow', max: 18, url: 'https://news.google.com/rss/search?q=Lucknow+(traffic+OR+challan+OR+RTO+OR+vehicle+OR+car+OR+rule+OR+fine+OR+diversion+OR+ban)&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_lko_cards', name: 'Lucknow Cards, Passes & Schemes', bucket: 'lucknow', max: 18, url: 'https://news.google.com/rss/search?q=Lucknow+(card+OR+pass+OR+ration+OR+Ayushman+OR+Aadhaar+OR+scheme+OR+registration+OR+certificate)&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_lko_vip', name: 'Lucknow VIP & Govt Advisories', bucket: 'lucknow', max: 18, url: 'https://news.google.com/rss/search?q=Lucknow+(VIP+OR+Yogi+OR+Governor+OR+minister+OR+rally+OR+convoy+OR+security+OR+%22Vidhan+Sabha%22)&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_lko_biz', name: 'Lucknow Flights, Trains & Biz', bucket: 'lucknow', max: 20, url: 'https://news.google.com/rss/search?q=Lucknow+(airport+OR+Amausi+OR+flight+OR+Charbagh+OR+train+OR+startup+OR+biotech+OR+KGMU+OR+SGPGI)&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_up_break', name: 'UP Breaking Alerts', bucket: 'lucknow', max: 18, url: 'https://news.google.com/rss/search?q=%22Uttar+Pradesh%22+(alert+OR+weather+OR+AQI+OR+fog+OR+order+OR+policy+OR+breaking)&hl=en-IN&gl=IN&ceid=IN:en' },
     // AI, Software, Chips, Startups & Cyber
     { key: 'techcrunch_ai', name: 'TechCrunch AI', bucket: 'ai', max: 20, url: 'https://techcrunch.com/category/artificial-intelligence/feed/' },
     { key: 'verge_ai', name: 'The Verge AI', bucket: 'ai', max: 20, url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml' },
@@ -386,14 +409,15 @@ async function main() {
     sourcesOk.btc = false;
   }
 
-  // Merge & dedupe news across all 30 RSS/Atom sources
-  const newsFeed = dedupeNews(feedResults).slice(0, 350);
-  const breakingAlerts = newsFeed.filter((n) => n.severity === 'high').slice(0, 60);
-  const globalHeadlines = newsFeed.filter((n) => n.bucket === 'global').slice(0, 100);
-  const indiaHeadlines = newsFeed.filter((n) => n.bucket === 'india').slice(0, 80);
-  const lucknowHeadlines = newsFeed.filter((n) => n.bucket === 'lucknow').slice(0, 70);
-  const aiPress = newsFeed.filter((n) => n.bucket === 'ai').slice(0, 80);
-  const aiHeadlines = aiPress.slice(0, 40).map((h) => ({ title: h.title, url: h.url, pubDate: h.pubDate, source: h.source }));
+  // Merge & dedupe news across all RSS/Atom sources — keep Lucknow dedicated slice guaranteed!
+  const dedupedAll = dedupeNews(feedResults);
+  const lucknowHeadlines = dedupedAll.filter((n) => n.bucket === 'lucknow').slice(0, 150);
+  const globalHeadlines = dedupedAll.filter((n) => n.bucket === 'global').slice(0, 130);
+  const indiaHeadlines = dedupedAll.filter((n) => n.bucket === 'india').slice(0, 100);
+  const aiPress = dedupedAll.filter((n) => n.bucket === 'ai').slice(0, 90);
+  const newsFeed = dedupeNews([...lucknowHeadlines, ...globalHeadlines, ...indiaHeadlines, ...aiPress]).slice(0, 470);
+  const breakingAlerts = newsFeed.filter((n) => n.severity === 'high').slice(0, 70);
+  const aiHeadlines = aiPress.slice(0, 45).map((h) => ({ title: h.title, url: h.url, pubDate: h.pubDate, source: h.source }));
 
   // Build Retroactive Missed Events & Catch-Up Queue
   const priorForecasts = Array.isArray(prev.autoForecasts) ? prev.autoForecasts : [];
@@ -459,7 +483,19 @@ async function main() {
     const key = obj.prediction.toLowerCase().replace(/[^a-z0-9]/g, '');
     if (usedPredKeys.has(key)) return;
     usedPredKeys.add(key);
-    autoForecasts.push(obj);
+    const base = obj.chancePct;
+    const isSky = /space|astro/i.test(obj.domain);
+    const isWx = /wx|aqi|day/i.test(obj.id);
+    const science = Math.min(98, Math.max(25, isSky ? 95 : isWx ? base + 4 : base + 2));
+    const ml = Math.min(95, Math.max(30, isSky ? 88 : base - 2 + (obj.severity === 'high' ? 4 : 0)));
+    const astronomy = isSky ? 99 : maxKp !== null && maxKp >= 5 ? 62 : 52;
+    const astrology = /lucknow|india/i.test(obj.domain) ? 60 : /global|cuba/i.test(obj.domain) ? 56 : 54;
+    const horizon = obj.resolvesOn === dayAfterIst ? '1d' : obj.resolvesOn <= plus3Ist ? '7d' : '30d';
+    autoForecasts.push({
+      ...obj,
+      horizon: obj.horizon || horizon,
+      factors: obj.factors || { science, ml, astronomy, astrology },
+    });
   };
 
   // A. Lucknow 7-day weather & AQI predictions

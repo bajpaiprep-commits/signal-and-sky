@@ -15,6 +15,8 @@ import { formatIstTimestamp, type DailyRefreshSnapshot, type NewsItem } from '..
 
 interface WorldRadarViewProps {
   snapshot: DailyRefreshSnapshot | null;
+  onOpenNews?: (item: NewsItem) => void;
+  onSearchGlobal?: (q: string) => void;
 }
 
 const BUCKET_FILTERS: Array<{ id: 'all' | 'lucknow' | 'india' | 'global' | 'ai'; label: string }> = [
@@ -33,7 +35,7 @@ function aqiLabel(aqi: number): { text: string; badge: string } {
   return { text: 'Very Unhealthy', badge: 'badge-coral' };
 }
 
-export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
+export function WorldRadarView({ snapshot, onOpenNews, onSearchGlobal }: WorldRadarViewProps) {
   const [bucket, setBucket] = useState<'all' | 'lucknow' | 'india' | 'global' | 'ai'>('all');
   const [highOnly, setHighOnly] = useState(false);
   const [query, setQuery] = useState('');
@@ -215,17 +217,24 @@ export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
             </button>
           </div>
 
-          <div style={{ position: 'relative', minWidth: '230px' }}>
-            <Search size={14} style={{ position: 'absolute', left: '0.65rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--muted)' }} />
-            <input
-              type="search"
-              className="ctrl-input"
-              placeholder="Search Cuba, Lucknow, AI, cyber..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              style={{ width: '100%', paddingLeft: '2rem' }}
-              aria-label="Search all news feeds"
-            />
+          <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ position: 'relative', minWidth: '230px' }}>
+              <Search size={14} style={{ position: 'absolute', left: '0.65rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--muted)' }} />
+              <input
+                type="search"
+                className="ctrl-input"
+                placeholder="Search Cuba, Iran, AI, cyber..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                style={{ width: '100%', paddingLeft: '2rem' }}
+                aria-label="Search all news feeds"
+              />
+            </div>
+            {onSearchGlobal && (
+              <button type="button" className="seg-btn active" onClick={() => onSearchGlobal(query.trim() || 'breaking world news')}>
+                Live Web / Google Search
+              </button>
+            )}
           </div>
         </div>
 
@@ -253,11 +262,21 @@ export function WorldRadarView({ snapshot }: WorldRadarViewProps) {
                     </span>
                   </td>
                   <td style={{ maxWidth: '520px' }}>
-                    <a href={item.url} target="_blank" rel="noreferrer" style={{ color: 'var(--text)', fontWeight: 500 }}>
-                      {item.title}
-                    </a>
+                    {onOpenNews ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpenNews(item)}
+                        style={{ border: 0, background: 'transparent', color: 'var(--text)', fontWeight: 500, textAlign: 'left', padding: 0, cursor: 'pointer', fontSize: 'inherit' }}
+                      >
+                        {item.title}
+                      </button>
+                    ) : (
+                      <a href={item.url} target="_blank" rel="noreferrer" style={{ color: 'var(--text)', fontWeight: 500 }}>
+                        {item.title}
+                      </a>
+                    )}
                     <div style={{ fontSize: '0.78rem', color: 'var(--muted)', marginTop: '0.16rem' }}>
-                      {item.source}
+                      {item.source} · <a href={item.url} target="_blank" rel="noreferrer">Original ↗</a>
                     </div>
                   </td>
                   <td className="mono" style={{ whiteSpace: 'nowrap', fontSize: '0.75rem' }}>

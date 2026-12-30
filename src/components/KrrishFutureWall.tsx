@@ -7,6 +7,8 @@ interface KrrishFutureWallProps {
   snapshot: DailyRefreshSnapshot | null;
   ephemeris: EphemerisReport;
   onSwitchMode: (route: 'recon') => void;
+  onSearchGlobal: (q: string) => void;
+  onOpenDossier: (id: 'lucknow' | 'cuba' | 'gemini' | 'india') => void;
 }
 
 interface VisionItem {
@@ -90,7 +92,7 @@ function renderScene(type: VisionItem['scene'], lkoTemp: number, lkoMin: number,
   );
 }
 
-export function KrrishFutureWall({ snapshot, ephemeris, onSwitchMode }: KrrishFutureWallProps) {
+export function KrrishFutureWall({ snapshot, ephemeris, onSwitchMode, onSearchGlobal, onOpenDossier }: KrrishFutureWallProps) {
   const [idx, setIdx] = useState(0);
   const [query, setQuery] = useState('');
   const [autoPlay, setAutoPlay] = useState(true);
@@ -310,9 +312,22 @@ export function KrrishFutureWall({ snapshot, ephemeris, onSwitchMode }: KrrishFu
               <div className="kw-caption">
                 <div style={{ fontWeight: 700, fontSize: '1.02rem', color: '#fff3db' }}>{current.title}</div>
                 <p style={{ fontSize: '0.8rem', color: '#e8d9bd', marginTop: '0.2rem' }}>{current.detail}</p>
-                <div className="card-meta mono" style={{ marginTop: '0.45rem', fontSize: '0.72rem', color: '#a8ffe2' }}>
+                <div className="card-meta mono" style={{ marginTop: '0.45rem', fontSize: '0.72rem', color: '#a8ffe2', flexWrap: 'wrap', gap: '0.4rem' }}>
                   <span>BASIS: {current.basis}</span>
-                  <div style={{ display: 'flex', gap: '0.35rem' }}>
+                  <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className="kw-chip-btn"
+                      onClick={() => {
+                        const dId = current.scene === 'skyline' ? 'lucknow' : current.scene === 'globe' ? 'cuba' : current.scene === 'chip' ? 'gemini' : 'india';
+                        onOpenDossier(dId);
+                      }}
+                    >
+                      READ MORE &amp; SOURCES ↗
+                    </button>
+                    <button type="button" className="kw-chip-btn" onClick={() => onSearchGlobal(current.title)}>
+                      SEARCH WEB
+                    </button>
                     <button className="kw-chip-btn" onClick={() => setIdx((i) => (i - 1 + visions.length) % visions.length)}>◀ PREV</button>
                     <button className="kw-chip-btn" onClick={() => setIdx((i) => (i + 1) % visions.length)}>NEXT ▶</button>
                   </div>
@@ -332,7 +347,7 @@ export function KrrishFutureWall({ snapshot, ephemeris, onSwitchMode }: KrrishFu
                     onClick={() => setIdx(i)}
                   >
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{v.id} · {v.label}</span>
-                    <span className="mono">{v.tier.split(' ')[1]}</span>
+                    <span className="mono">{v.tier.match(/\d+%/)?.[0] || v.tier.split(' ').pop()}</span>
                   </button>
                 ))}
               </div>

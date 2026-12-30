@@ -2,62 +2,64 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Box,
   Compass,
-  Cpu,
   Globe2,
+  MapPin,
   Moon,
   Radio,
-  ScanEye,
-  ShieldCheck,
+  Search,
   Sparkles,
   Sun,
-  Telescope,
   Tv,
   X,
 } from 'lucide-react';
-import { FALLBACK_AI_STORIES, FALLBACK_KP_DATA } from './data/forecastData';
+import { FALLBACK_KP_DATA } from './data/forecastData';
+import { RECON_DOSSIERS } from './data/predictionLab';
 import { CITIES, computeEphemeris } from './lib/ephemeris';
 import {
   addDaysIso,
   fetchDailySnapshot,
-  fetchLiveAiStories,
   fetchNoaaKpForecast,
   formatIstTimestamp,
   getTodayIstIso,
   isSnapshotFresh,
   type DailyRefreshSnapshot,
   type KpPoint,
-  type LiveAiStory,
+  type NewsItem,
 } from './lib/liveSignals';
-import { DailyView } from './components/DailyView';
 import { KrrishFutureWall } from './components/KrrishFutureWall';
 import { JarvisReconstructionView } from './components/JarvisReconstructionView';
-import { FutureOracleView } from './components/FutureOracleView';
+import { LucknowView } from './components/LucknowView';
 import { WorldRadarView } from './components/WorldRadarView';
-import { DigitalView } from './components/DigitalView';
-import { AstronomyView } from './components/AstronomyView';
-import { AstrologyView } from './components/AstrologyView';
-import { AuditView } from './components/AuditView';
+import { PredictionsLabView } from './components/PredictionsLabView';
+import { SkyView } from './components/SkyView';
+import { SearchDrawer } from './components/SearchDrawer';
+import {
+  ReaderDrawer,
+  dossierToReaderPayload,
+  newsItemToReaderPayload,
+  type ReaderPayload,
+} from './components/ReaderDrawer';
 
-type RouteId = 'wall' | 'recon' | 'daily' | 'oracle' | 'world' | 'digital' | 'astronomy' | 'astrology' | 'audit';
+type RouteId = 'wall' | 'recon' | 'lucknow' | 'world' | 'predictions' | 'sky';
 
 const ROUTES: Array<{ id: RouteId; label: string; icon: typeof Compass }> = [
   { id: 'wall', label: 'Emerald Wall', icon: Tv },
   { id: 'recon', label: '3D Recon', icon: Box },
-  { id: 'daily', label: 'For You', icon: Compass },
-  { id: 'oracle', label: 'Future Oracle', icon: ScanEye },
-  { id: 'world', label: 'World & Lucknow', icon: Globe2 },
-  { id: 'digital', label: 'AI & Builders', icon: Cpu },
-  { id: 'astronomy', label: 'Astronomy', icon: Telescope },
-  { id: 'astrology', label: 'Astrology', icon: Sparkles },
-  { id: 'audit', label: 'Audit & Catch-Up', icon: ShieldCheck },
+  { id: 'lucknow', label: 'Lucknow', icon: MapPin },
+  { id: 'world', label: 'World', icon: Globe2 },
+  { id: 'predictions', label: 'Predictions', icon: Compass },
+  { id: 'sky', label: 'Sky', icon: Sparkles },
 ];
 
 const VALID_IDS = new Set<RouteId>(ROUTES.map((r) => r.id));
 
 function parseHashRoute(): { route: RouteId; unknownHash: string | null } {
   const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim().toLowerCase();
-  if (!raw || raw === '') return { route: 'recon', unknownHash: null };
-  if (raw === 'hud' || raw === 'krrish') return { route: 'recon', unknownHash: null };
+  if (!raw || raw === '' || raw === 'hud' || raw === 'krrish') return { route: 'recon', unknownHash: null };
+  // Redirect removed/consolidated legacy routes cleanly
+  if (raw === 'daily' || raw === 'oracle' || raw === 'audit') return { route: 'predictions', unknownHash: null };
+  if (raw === 'digital') return { route: 'world', unknownHash: null };
+  if (raw === 'astronomy' || raw === 'astrology') return { route: 'sky', unknownHash: null };
   if (VALID_IDS.has(raw as RouteId)) return { route: raw as RouteId, unknownHash: null };
   return { route: 'recon', unknownHash: raw };
 }
@@ -73,9 +75,7 @@ export default function App() {
   const [selectedDate, setSelectedDate] = useState<string>(todayIso);
   const [cityId, setCityId] = useState<string>(() => {
     try {
-      const migrated = localStorage.getItem('ss_city_v2');
-      if (migrated) return migrated;
-      return 'lucknow';
+      return localStorage.getItem('ss_city_v2') || 'lucknow';
     } catch {
       return 'lucknow';
     }
@@ -90,10 +90,12 @@ export default function App() {
 
   const [kpData, setKpData] = useState<KpPoint[]>(FALLBACK_KP_DATA);
   const [kpLive, setKpLive] = useState(false);
-  const [aiStories, setAiStories] = useState<LiveAiStory[]>(FALLBACK_AI_STORIES);
-  const [aiLive, setAiLive] = useState(false);
   const [snapshot, setSnapshot] = useState<DailyRefreshSnapshot | null>(null);
   const [snapshotSource, setSnapshotSource] = useState<'github' | 'local' | 'none'>('none');
+
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [readerPayload, setReaderPayload] = useState<ReaderPayload | null>(null);
 
   const city = useMemo(() => CITIES.find((c) => c.id === cityId) ?? CITIES[0], [cityId]);
   const ephemeris = useMemo(() => computeEphemeris(selectedDate, city), [selectedDate, city]);
@@ -121,8 +123,18 @@ export default function App() {
       setRoute(parsed.route);
       setUnknownNotice(parsed.unknownHash);
     };
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
     window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('keydown', onKey);
+    };
   }, []);
 
   useEffect(() => {
@@ -134,20 +146,11 @@ export default function App() {
       if (res.data.noaa?.length) {
         setKpData((prev) => (prev === FALLBACK_KP_DATA ? res.data!.noaa : prev));
       }
-      if (res.data.aiStories?.length) {
-        setAiStories((prev) => (prev === FALLBACK_AI_STORIES ? res.data!.aiStories : prev));
-      }
     });
     fetchNoaaKpForecast().then((res) => {
       if (active && res.live && res.data.length > 0) {
         setKpData(res.data);
         setKpLive(true);
-      }
-    });
-    fetchLiveAiStories().then((res) => {
-      if (active && res.live && res.data.length > 0) {
-        setAiStories(res.data);
-        setAiLive(true);
       }
     });
     return () => {
@@ -167,16 +170,29 @@ export default function App() {
     }
   };
 
+  const openSearch = (q = '') => {
+    setSearchQuery(q);
+    setSearchOpen(true);
+  };
+
+  const openNews = (item: NewsItem) => {
+    setReaderPayload(newsItemToReaderPayload(item, snapshot?.newsFeed || []));
+  };
+
+  const openDossier = (id: 'lucknow' | 'cuba' | 'gemini' | 'india') => {
+    setReaderPayload(dossierToReaderPayload(RECON_DOSSIERS[id], snapshot?.newsFeed || []));
+  };
+
   return (
     <div className="app-shell">
       <header className="site-header">
         <div className="header-inner">
           <a
-            href="#/daily"
+            href="#/recon"
             className="brand"
             onClick={(e) => {
               e.preventDefault();
-              navigate('daily');
+              navigate('recon');
             }}
           >
             <span className="brand-mark" aria-hidden="true">
@@ -184,7 +200,7 @@ export default function App() {
             </span>
             <span>
               Signal &amp; Sky
-              <span className="brand-sub">Lucknow · India · Global · AI · Sky</span>
+              <span className="brand-sub">Lucknow · World · AI · Predictions</span>
             </span>
           </a>
 
@@ -208,6 +224,16 @@ export default function App() {
 
           <div className="header-actions">
             <button
+              id="global-search-btn"
+              className="search-pill-btn"
+              onClick={() => openSearch('')}
+              title="Search all news, predictions, Wikipedia & Google (Ctrl+K)"
+              aria-label="Open universal search"
+            >
+              <Search size={14} />
+              <span>Search Anything</span>
+            </button>
+            <button
               id="theme-toggle"
               className="icon-btn"
               onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
@@ -220,7 +246,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="container" style={route === 'recon' || route === 'wall' ? { maxWidth: '1440px', paddingTop: '1rem' } : undefined}>
+      <main className="container" style={route === 'recon' || route === 'wall' ? { maxWidth: '1440px', paddingTop: '1rem' } : { maxWidth: '1280px' }}>
         {unknownNotice && (
           <div className="toast" role="status">
             <span>
@@ -232,20 +258,14 @@ export default function App() {
           </div>
         )}
 
-        {/* Shared Date, City & Telemetry Control Strip (hidden in full Movie Mode views) */}
-        {route !== 'recon' && route !== 'wall' && (
+        {/* Shared Date, City & Telemetry Control Strip (shown on Sky & Predictions) */}
+        {(route === 'sky' || route === 'predictions') && (
           <div className="control-strip">
             <div className="control-group">
-              <button
-                className={`seg-btn ${selectedDate === todayIso ? 'active' : ''}`}
-                onClick={() => setSelectedDate(todayIso)}
-              >
+              <button className={`seg-btn ${selectedDate === todayIso ? 'active' : ''}`} onClick={() => setSelectedDate(todayIso)}>
                 Today ({todayIso.slice(5)})
               </button>
-              <button
-                className={`seg-btn ${selectedDate === tomorrowIso ? 'active' : ''}`}
-                onClick={() => setSelectedDate(tomorrowIso)}
-              >
+              <button className={`seg-btn ${selectedDate === tomorrowIso ? 'active' : ''}`} onClick={() => setSelectedDate(tomorrowIso)}>
                 Day After ({tomorrowIso.slice(5)})
               </button>
               <input
@@ -278,14 +298,8 @@ export default function App() {
                   {snapshot.sourcesSummary.ok}/{snapshot.sourcesSummary.total} FEEDS OK
                 </span>
               )}
-              <span className={`status-chip ${kpLive || snapshot?.sourcesOk.noaa ? 'live' : 'warn'}`}>
-                NOAA {kpLive ? 'LIVE' : snapshot?.sourcesOk.noaa ? '4H' : 'SNAPSHOT'}
-              </span>
               {snapshot && (
-                <span
-                  className={`status-chip ${cronFresh ? 'live' : 'warn'}`}
-                  title={`Source: ${snapshotSource} · Scheduled every 4 hours`}
-                >
+                <span className={`status-chip ${cronFresh ? 'live' : 'warn'}`} title={`Source: ${snapshotSource} · Every 4h`}>
                   CRON {cronFresh ? 'FRESH' : 'STALE'} · {formatIstTimestamp(snapshot.updatedAt)}
                 </span>
               )}
@@ -298,44 +312,39 @@ export default function App() {
             snapshot={snapshot}
             ephemeris={ephemeris}
             onSwitchMode={(target) => navigate(target)}
+            onSearchGlobal={openSearch}
+            onOpenDossier={openDossier}
           />
         )}
         {route === 'recon' && (
-          <JarvisReconstructionView snapshot={snapshot} ephemeris={ephemeris} />
-        )}
-        {route === 'daily' && (
-          <DailyView
-            selectedDate={selectedDate}
-            todayIso={todayIso}
-            ephemeris={ephemeris}
-            kpData={kpData}
-            kpLive={kpLive}
+          <JarvisReconstructionView
             snapshot={snapshot}
-            onNavigate={navigate}
+            ephemeris={ephemeris}
+            onOpenDossier={openDossier}
+            onOpenNews={openNews}
+            onSearchGlobal={openSearch}
           />
         )}
-        {route === 'oracle' && <FutureOracleView snapshot={snapshot} ephemeris={ephemeris} />}
-        {route === 'world' && <WorldRadarView snapshot={snapshot} />}
-        {route === 'digital' && (
-          <DigitalView
-            aiStories={aiStories}
-            aiLive={aiLive}
-            aiHeadlines={snapshot?.aiHeadlines || []}
+        {route === 'lucknow' && (
+          <LucknowView
+            snapshot={snapshot}
+            onOpenNews={openNews}
+            onSearchGlobal={openSearch}
           />
         )}
-        {route === 'astronomy' && <AstronomyView ephemeris={ephemeris} kpData={kpData} kpLive={kpLive} />}
-        {route === 'astrology' && <AstrologyView ephemeris={ephemeris} kpData={kpData} />}
-        {route === 'audit' && <AuditView snapshot={snapshot} />}
+        {route === 'world' && (
+          <WorldRadarView snapshot={snapshot} onOpenNews={openNews} onSearchGlobal={openSearch} />
+        )}
+        {route === 'predictions' && (
+          <PredictionsLabView snapshot={snapshot} ephemeris={ephemeris} />
+        )}
+        {route === 'sky' && <SkyView ephemeris={ephemeris} kpData={kpData} kpLive={kpLive} />}
       </main>
 
       <footer className="site-footer">
         <div className="footer-inner">
           <div>
-            <strong>Signal &amp; Sky</strong> · Built as a live-computed, AI/digital-first upgrade to{' '}
-            <a href="https://world-forecast-six.vercel.app/#/daily" target="_blank" rel="noreferrer">
-              world-forecast-six.vercel.app
-            </a>
-            . Ephemeris computed client-side via <code>astronomy-engine</code>; astrology layers are traditional symbolic interpretations, not financial, medical, or legal advice.
+            <strong>Signal &amp; Sky</strong> · Live multi-factor intelligence across Lucknow, World, AI, Astronomy, Astrology &amp; ML base rates. Ephemeris computed client-side via <code>astronomy-engine</code>.
           </div>
           <div className="footer-links">
             <a href="https://github.com/bajpaiprep-commits/signal-and-sky" target="_blank" rel="noreferrer">GitHub</a>
@@ -344,6 +353,20 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <SearchDrawer
+        open={searchOpen}
+        initialQuery={searchQuery}
+        snapshot={snapshot}
+        onClose={() => setSearchOpen(false)}
+        onOpenNews={openNews}
+      />
+
+      <ReaderDrawer
+        payload={readerPayload}
+        onClose={() => setReaderPayload(null)}
+        onSearch={openSearch}
+      />
     </div>
   );
 }
