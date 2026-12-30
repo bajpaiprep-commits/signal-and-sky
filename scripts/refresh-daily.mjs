@@ -542,14 +542,31 @@ async function main() {
   const okCount = Object.values(sourcesOk).filter(Boolean).length;
   const totalSources = Object.keys(sourcesOk).length;
 
+  // Live 6-vector Krrish-style Future Oracle pressure scores
+  const geoHighCount = breakingAlerts.filter((b) => b.bucket === 'global').length;
+  const aiSecHits = aiPress.filter((n) => /\b(breach|hack|stole|export|bill|warns|attack|cyber|law|ban|safety)\b/i.test(n.title)).length;
+  const quakes5 = earthquakes.filter((q) => q.mag >= 5).length;
+  const lkoAqiVal = lucknowAqi?.usAqi ?? 150;
+  const lkoMinVal = lucknowWeather?.daily?.[1]?.minC ?? lucknowWeather?.tempC ?? 10;
+  const lkoRainVal = lucknowWeather?.daily?.[0]?.rainProbPct ?? 0;
+  const oracleVectors = [
+    { axis: 'Geopolitics', score: Math.min(98, Math.max(25, 42 + geoHighCount * 5)) },
+    { axis: 'AI & Chips', score: Math.min(98, Math.max(35, 58 + aiSecHits * 8 + Math.min(aiPress.length, 15))) },
+    { axis: 'Lucknow Stress', score: Math.min(98, Math.max(22, Math.round((lkoAqiVal / 240) * 55 + (lkoMinVal <= 10 ? 28 : 10) + (lkoRainVal >= 40 ? 18 : 4)))) },
+    { axis: 'India Policy', score: Math.min(96, Math.max(30, 62 + indiaHeadlines.filter((i) => i.severity !== 'info').length * 4)) },
+    { axis: 'Earth / Quakes', score: Math.min(95, Math.max(18, 28 + quakes5 * 11)) },
+    { axis: 'Space / Sky', score: Math.min(95, Math.max(15, Math.round((maxKp ?? 3.0) * 18))) },
+  ];
+
   const out = {
-    version: 2,
+    version: 3,
     updatedAt,
     todayIst,
     dayAfterIst,
     scheduleUtc: 'Every 4 hours (00:00, 04:00, 08:00, 12:00, 16:00, 20:00 UTC)',
     sourcesOk,
     sourcesSummary: { ok: okCount, total: totalSources },
+    oracleVectors,
     noaa: noaa.length ? noaa : prev.noaa || [],
     maxKp: maxKp ?? prev.maxKp ?? null,
     lucknowWeather: lucknowWeather ?? prev.lucknowWeather ?? null,

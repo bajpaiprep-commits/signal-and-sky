@@ -5,6 +5,7 @@ import {
   Globe2,
   Moon,
   Radio,
+  ScanEye,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -26,16 +27,18 @@ import {
   type LiveAiStory,
 } from './lib/liveSignals';
 import { DailyView } from './components/DailyView';
+import { FutureOracleView } from './components/FutureOracleView';
 import { WorldRadarView } from './components/WorldRadarView';
 import { DigitalView } from './components/DigitalView';
 import { AstronomyView } from './components/AstronomyView';
 import { AstrologyView } from './components/AstrologyView';
 import { AuditView } from './components/AuditView';
 
-type RouteId = 'daily' | 'world' | 'digital' | 'astronomy' | 'astrology' | 'audit';
+type RouteId = 'daily' | 'oracle' | 'world' | 'digital' | 'astronomy' | 'astrology' | 'audit';
 
 const ROUTES: Array<{ id: RouteId; label: string; icon: typeof Compass }> = [
   { id: 'daily', label: 'For You', icon: Compass },
+  { id: 'oracle', label: 'Future Oracle', icon: ScanEye },
   { id: 'world', label: 'World & Lucknow', icon: Globe2 },
   { id: 'digital', label: 'AI & Builders', icon: Cpu },
   { id: 'astronomy', label: 'Astronomy', icon: Telescope },
@@ -292,6 +295,7 @@ export default function App() {
             onNavigate={navigate}
           />
         )}
+        {route === 'oracle' && <FutureOracleView snapshot={snapshot} ephemeris={ephemeris} />}
         {route === 'world' && <WorldRadarView snapshot={snapshot} />}
         {route === 'digital' && (
           <DigitalView

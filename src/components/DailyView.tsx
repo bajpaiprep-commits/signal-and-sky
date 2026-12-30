@@ -83,6 +83,21 @@ export function DailyView({ selectedDate, todayIso, ephemeris, kpData, kpLive, s
             ? brief.lead
             : `Dynamically computed ephemeris, Panchang, and planetary aspects for ${ephemeris.city.label}, paired with December 2026 AI releases and digital builder signals.`}
         </p>
+        <div style={{ marginTop: '0.9rem', display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+          <button
+            className="oracle-submit"
+            onClick={() => onNavigate('oracle')}
+          >
+            Open Future Oracle (6h → 5y) <ArrowRight size={14} />
+          </button>
+          <button
+            className="seg-btn"
+            style={{ padding: '0.52rem 0.95rem' }}
+            onClick={() => onNavigate('world')}
+          >
+            World &amp; Lucknow Live Radar
+          </button>
+        </div>
       </section>
 
       {/* Live Breaking Alerts Strip (Global + India + Lucknow) */}

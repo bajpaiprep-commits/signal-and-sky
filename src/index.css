@@ -893,6 +893,165 @@ tr:hover td {
   gap: 0.75rem;
 }
 
+/* Future Oracle Console */
+.oracle-console {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(217, 164, 65, 0.08), transparent 46%),
+    radial-gradient(circle at 10% 90%, rgba(47, 168, 155, 0.08), transparent 44%),
+    var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.oracle-form {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.6rem 0.5rem 0.85rem;
+}
+
+.oracle-form:focus-within {
+  border-color: var(--gold);
+}
+
+.oracle-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.94rem;
+  color: var(--text);
+  outline: none;
+}
+
+.oracle-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  border: 0;
+  background: var(--gold);
+  color: #0b1220;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 0.52rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.oracle-submit:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+[data-theme='light'] .oracle-submit {
+  color: #fdfbf7;
+}
+
+.oracle-output {
+  margin-top: 1.05rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  transition: opacity 220ms ease;
+}
+
+.oracle-output.is-scanning {
+  opacity: 0.45;
+}
+
+.oracle-branch {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1rem;
+}
+
+.horizon-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.horizon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14rem;
+  padding: 0.62rem 0.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.horizon-btn:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-hover);
+}
+
+.horizon-btn.active {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+}
+
+.horizon-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.horizon-btn.active .horizon-label {
+  color: var(--gold-ink);
+}
+
+.horizon-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.cascade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cascade-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.52rem 0.7rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.cascade-tag {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  min-width: 72px;
+}
+
+.cascade-arrow {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(90deg);
+  z-index: 2;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 980px) {
   .kpi-grid {
@@ -903,6 +1062,9 @@ tr:hover td {
   }
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .horizon-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .wheel-panel {
     grid-template-columns: 1fr;
@@ -918,6 +1080,16 @@ tr:hover td {
   .grid-4,
   .kpi-grid {
     grid-template-columns: 1fr;
+  }
+  .horizon-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .oracle-form {
+    flex-wrap: wrap;
+  }
+  .oracle-submit {
+    width: 100%;
+    justify-content: center;
   }
   .sign-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
