@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ExternalLink, Globe2, Search, Sparkles, X } from 'lucide-react';
 import type { DailyRefreshSnapshot, NewsItem } from '../lib/liveSignals';
 import { LAB_HORIZON_PREDICTIONS } from '../data/predictionLab';
+import { GOVT_PROGRAMS } from '../data/govtPrograms';
 
 interface SearchDrawerProps {
   open: boolean;
@@ -118,6 +119,11 @@ export function SearchDrawer({ open, initialQuery = '', snapshot, onClose, onOpe
     return merged.filter((p) => `${p.domain} ${p.title}`.toLowerCase().includes(q)).slice(0, 12);
   }, [snapshot, q]);
 
+  const matchedGovt = useMemo(() => {
+    if (!q) return GOVT_PROGRAMS.slice(0, 4);
+    return GOVT_PROGRAMS.filter((g) => `${g.title} ${g.ministry} ${g.sector} ${g.whatTheyPayFor} ${g.payout}`.toLowerCase().includes(q)).slice(0, 8);
+  }, [q]);
+
   if (!open) return null;
 
   const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(query.trim() || 'world news today')}`;
@@ -231,6 +237,23 @@ export function SearchDrawer({ open, initialQuery = '', snapshot, onClose, onOpe
               </div>
             )}
           </div>
+
+          {/* Matching Official Government Paid Programs */}
+          {matchedGovt.length > 0 && (
+            <div className="ss-modal-box" style={{ borderColor: 'rgba(47, 168, 155, 0.42)' }}>
+              <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--teal)', marginBottom: '0.45rem' }}>
+                GOVERNMENT PROGRAMS THAT PAY YOU ({matchedGovt.length})
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', maxHeight: '150px', overflowY: 'auto' }}>
+                {matchedGovt.map((g) => (
+                  <a key={g.id} href={g.portalUrl} target="_blank" rel="noreferrer" style={{ fontSize: '0.83rem', color: 'var(--text)', display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
+                    <span><strong>{g.title}</strong> — <span style={{ color: 'var(--teal)' }}>{g.payout}</span></span>
+                    <ExternalLink size={12} style={{ flexShrink: 0 }} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Matching Predictions */}
           {localPreds.length > 0 && (

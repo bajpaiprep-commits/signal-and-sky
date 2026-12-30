@@ -235,6 +235,11 @@ async function main() {
     { key: 'gnews_lko_vip', name: 'Lucknow VIP & Govt Advisories', bucket: 'lucknow', max: 18, url: 'https://news.google.com/rss/search?q=Lucknow+(VIP+OR+Yogi+OR+Governor+OR+minister+OR+rally+OR+convoy+OR+security+OR+%22Vidhan+Sabha%22)&hl=en-IN&gl=IN&ceid=IN:en' },
     { key: 'gnews_lko_biz', name: 'Lucknow Flights, Trains & Biz', bucket: 'lucknow', max: 20, url: 'https://news.google.com/rss/search?q=Lucknow+(airport+OR+Amausi+OR+flight+OR+Charbagh+OR+train+OR+startup+OR+biotech+OR+KGMU+OR+SGPGI)&hl=en-IN&gl=IN&ceid=IN:en' },
     { key: 'gnews_up_break', name: 'UP Breaking Alerts', bucket: 'lucknow', max: 18, url: 'https://news.google.com/rss/search?q=%22Uttar+Pradesh%22+(alert+OR+weather+OR+AQI+OR+fog+OR+order+OR+policy+OR+breaking)&hl=en-IN&gl=IN&ceid=IN:en' },
+    // Government Innovation, Paid Challenges, Railways, Defence & Grants
+    { key: 'gnews_gov_rail', name: 'Govt · Railways Innovation', bucket: 'govt', max: 20, url: 'https://news.google.com/rss/search?q=(%22Startups+for+Railways%22+OR+RailTech+OR+RDSO+Lucknow+OR+%22Indian+Railways%22+innovation+OR+tender+startup)&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_gov_defence', name: 'Govt · Army / iDEX / DRDO', bucket: 'govt', max: 20, url: 'https://news.google.com/rss/search?q=(iDEX+defence+OR+ADITI+iDEX+OR+DISC+defence+startup+OR+%22DRDO+TDF%22+OR+%22Indian+Army%22+startup+challenge)&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_gov_grants', name: 'Govt · AI/Cyber/UP Grants', bucket: 'govt', max: 22, url: 'https://news.google.com/rss/search?q=(%22IndiaAI%22+challenge+OR+StartInUP+OR+CSIC+DSCI+OR+MeitY+grant+OR+%22BIRAC+BIG%22+OR+%22IN-SPACe%22+seed+fund+OR+%22NIDHI+PRAYAS%22)&hl=en-IN&gl=IN&ceid=IN:en' },
+    { key: 'gnews_gov_mygov', name: 'Govt · MyGov & Bug Bounties', bucket: 'govt', max: 18, url: 'https://news.google.com/rss/search?q=(%22InnovateIndia%22+OR+MyGov+challenge+prize+OR+%22bug+bounty%22+India+government+OR+hackathon+crore+grant+government)&hl=en-IN&gl=IN&ceid=IN:en' },
     // AI, Software, Chips, Startups & Cyber
     { key: 'techcrunch_ai', name: 'TechCrunch AI', bucket: 'ai', max: 20, url: 'https://techcrunch.com/category/artificial-intelligence/feed/' },
     { key: 'verge_ai', name: 'The Verge AI', bucket: 'ai', max: 20, url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml' },
@@ -409,14 +414,18 @@ async function main() {
     sourcesOk.btc = false;
   }
 
-  // Merge & dedupe news across all RSS/Atom sources — keep Lucknow dedicated slice guaranteed!
+  // Merge & dedupe news across all RSS/Atom sources — keep Lucknow & Govt dedicated slices guaranteed!
   const dedupedAll = dedupeNews(feedResults);
   const lucknowHeadlines = dedupedAll.filter((n) => n.bucket === 'lucknow').slice(0, 150);
+  const govtOpportunities = dedupedAll
+    .filter((n) => n.bucket === 'govt')
+    .slice(0, 80)
+    .map((n) => ({ ...n, bucket: 'india' }));
   const globalHeadlines = dedupedAll.filter((n) => n.bucket === 'global').slice(0, 130);
   const indiaHeadlines = dedupedAll.filter((n) => n.bucket === 'india').slice(0, 100);
   const aiPress = dedupedAll.filter((n) => n.bucket === 'ai').slice(0, 90);
-  const newsFeed = dedupeNews([...lucknowHeadlines, ...globalHeadlines, ...indiaHeadlines, ...aiPress]).slice(0, 470);
-  const breakingAlerts = newsFeed.filter((n) => n.severity === 'high').slice(0, 70);
+  const newsFeed = dedupeNews([...lucknowHeadlines, ...globalHeadlines, ...indiaHeadlines, ...aiPress, ...govtOpportunities]).slice(0, 520);
+  const breakingAlerts = newsFeed.filter((n) => n.severity === 'high').slice(0, 75);
   const aiHeadlines = aiPress.slice(0, 45).map((h) => ({ title: h.title, url: h.url, pubDate: h.pubDate, source: h.source }));
 
   // Build Retroactive Missed Events & Catch-Up Queue
@@ -655,6 +664,21 @@ async function main() {
     });
   }
 
+  // G2. Live Government Innovation / Railways / Defence / Grants predictions
+  govtOpportunities.slice(0, 6).forEach((item, idx) => {
+    pushPred({
+      id: `AUTO-GOV-N${idx + 1}-${dayAfterIst}`,
+      domain: 'Govt Pay / Grants',
+      severity: 'medium',
+      prediction: `Govt innovation/grant watch: "${item.title.slice(0, 92)}" opens follow-up tenders, cohort slots, or problem statements.`,
+      chancePct: 75,
+      resolvesOn: plus7Ist,
+      basis: `Live Govt RSS (${item.source}).`,
+      criteria: 'Official tender/cohort notice appears on portal or press feed within 7–30 days.',
+      sourceUrl: item.url,
+    });
+  });
+
   // G. Space, Astronomy, Earthquakes & Climate baseline forecasts
   pushPred({
     id: `AUTO-KP-${dayAfterIst}`,
@@ -758,6 +782,7 @@ async function main() {
     globalHeadlines,
     indiaHeadlines,
     lucknowHeadlines,
+    govtOpportunities,
     aiStories: aiStories.length ? aiStories : prev.aiStories || [],
     aiHeadlines: aiHeadlines.length ? aiHeadlines : prev.aiHeadlines || [],
     btcUsd: btcUsd ?? prev.btcUsd ?? null,

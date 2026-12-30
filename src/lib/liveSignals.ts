@@ -124,6 +124,7 @@ export interface DailyRefreshSnapshot {
   globalHeadlines?: NewsItem[];
   indiaHeadlines?: NewsItem[];
   lucknowHeadlines?: NewsItem[];
+  govtOpportunities?: NewsItem[];
   aiStories: LiveAiStory[];
   aiHeadlines: AiHeadline[];
   btcUsd: { price: number; change24hPct: number; updatedAt: string } | null;

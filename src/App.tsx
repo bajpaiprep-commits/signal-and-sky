@@ -3,6 +3,7 @@ import {
   Box,
   Compass,
   Globe2,
+  Landmark,
   MapPin,
   Moon,
   Radio,
@@ -30,6 +31,7 @@ import { KrrishFutureWall } from './components/KrrishFutureWall';
 import { JarvisReconstructionView } from './components/JarvisReconstructionView';
 import { LucknowView } from './components/LucknowView';
 import { WorldRadarView } from './components/WorldRadarView';
+import { GovtView } from './components/GovtView';
 import { PredictionsLabView } from './components/PredictionsLabView';
 import { SkyView } from './components/SkyView';
 import { SearchDrawer } from './components/SearchDrawer';
@@ -40,13 +42,14 @@ import {
   type ReaderPayload,
 } from './components/ReaderDrawer';
 
-type RouteId = 'wall' | 'recon' | 'lucknow' | 'world' | 'predictions' | 'sky';
+type RouteId = 'wall' | 'recon' | 'lucknow' | 'world' | 'govt' | 'predictions' | 'sky';
 
 const ROUTES: Array<{ id: RouteId; label: string; icon: typeof Compass }> = [
   { id: 'wall', label: 'Emerald Wall', icon: Tv },
   { id: 'recon', label: '3D Recon', icon: Box },
   { id: 'lucknow', label: 'Lucknow', icon: MapPin },
   { id: 'world', label: 'World', icon: Globe2 },
+  { id: 'govt', label: 'Govt Pay', icon: Landmark },
   { id: 'predictions', label: 'Predictions', icon: Compass },
   { id: 'sky', label: 'Sky', icon: Sparkles },
 ];
@@ -56,7 +59,7 @@ const VALID_IDS = new Set<RouteId>(ROUTES.map((r) => r.id));
 function parseHashRoute(): { route: RouteId; unknownHash: string | null } {
   const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim().toLowerCase();
   if (!raw || raw === '' || raw === 'hud' || raw === 'krrish') return { route: 'recon', unknownHash: null };
-  // Redirect removed/consolidated legacy routes cleanly
+  if (raw === 'grants' || raw === 'idex' || raw === 'railways' || raw === 'government') return { route: 'govt', unknownHash: null };
   if (raw === 'daily' || raw === 'oracle' || raw === 'audit') return { route: 'predictions', unknownHash: null };
   if (raw === 'digital') return { route: 'world', unknownHash: null };
   if (raw === 'astronomy' || raw === 'astrology') return { route: 'sky', unknownHash: null };
@@ -334,6 +337,9 @@ export default function App() {
         )}
         {route === 'world' && (
           <WorldRadarView snapshot={snapshot} onOpenNews={openNews} onSearchGlobal={openSearch} />
+        )}
+        {route === 'govt' && (
+          <GovtView snapshot={snapshot} onOpenNews={openNews} onSearchGlobal={openSearch} />
         )}
         {route === 'predictions' && (
           <PredictionsLabView snapshot={snapshot} ephemeris={ephemeris} />
